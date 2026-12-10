@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Project checks — run with `npm run check`
+   Verifies the Supabase integration is wired up, without needing credentials.
+   ========================================================================== */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const problems = [];
+const notes = [];
+
+function read(file) {
+  const full = path.join(root, file);
+  if (!fs.existsSync(full)) {
+    problems.push(`Missing file: ${file}`);
+    return "";
+  }
+  return fs.readFileSync(full, "utf8");
+}
+
+function requireText(file, needles) {
+  const body = read(file);
+  for (const needle of needles) {
+    if (!body.includes(needle)) problems.push(`${file} is missing: ${needle}`);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Files                                                                      */
+/* -------------------------------------------------------------------------- */
+const required = [
+  "package.json",
+  ".env.example",
+  ".gitignore",
+  "supabase/schema.sql",
+  "supabase/seed.sql",
+  "lib/supabase.ts",
+  "types/database.ts",
+  "services/index.ts",
+  "services/quotes.ts",
+  "services/orders.ts",
+  "services/contacts.ts",
+  "services/products.ts",
+  "services/projects.ts",
+  "services/testimonials.ts",
+  "services/storage.ts",
+  "src/main.ts",
+  "src/forms.ts",
+  "src/render.ts",
+  "scripts/build.mjs",
+  "js/config.js",
+  "js/dk-supabase.js",
+  "order.html",
+];
+for (const file of required) {
+  if (!fs.existsSync(path.join(root, file))) problems.push(`Missing file: ${file}`);
+}
+
+/* -------------------------------------------------------------------------- */
+/* SQL                                                                        */
+/* -------------------------------------------------------------------------- */
+const schema = read("supabase/schema.sql");
+for (const table of ["quotes", "orders", "contacts", "products", "projects", "testimonials"]) {
+  if (!schema.includes(`public.${table}`)) problems.push(`supabase/schema.sql is missing table ${table}`);
+}
+for (const fragment of [
+  "enable row level security",
+  "quotes_insert_public",
+  "orders_insert_public",
+  "contacts_insert_public",
+  "products_read_active",
+  "projects_read_active",
+  "testimonials_read_active",
+  "storage.buckets",
+  "product-images",
+  "project-images",
+  "gallery-images",
+  "public_read_media",
+]) {
+  if (!schema.includes(fragment)) problems.push(`supabase/schema.sql is missing: ${fragment}`);
+}
+const browserConfig = read("js/config.js");
+if (/service_role|SERVICE_ROLE_KEY/i.test(browserConfig)) {
+  problems.push("Never put a service_role key in the browser config.");
+}
+
+const seed = read("supabase/seed.sql");
+for (const slug of ["sharp-sand", "concrete-blocks", "chippings", "quarry-dust"]) {
+  if (!seed.includes(slug)) problems.push(`supabase/seed.sql is missing product ${slug}`);
+}
+for (const name of ["Kwame Asante", "Abena Mensah", "Joseph Okine", "Esi Frimpong"]) {
+  if (!seed.includes(name)) problems.push(`supabase/seed.sql is missing testimonial ${name}`);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Pages and forms                                                            */
+/* -------------------------------------------------------------------------- */
+const formPages = {
+  "index.html": "quote",
+  "quote.html": "quote",
+  "contact.html": "contact",
+  "order.html": "order",
+};
+for (const [page, kind] of Object.entries(formPages)) {
+  const html = read(page);
+  if (!html.includes(`data-db-form="${kind}"`)) {
+    problems.push(`${page} does not mark its form with data-db-form="${kind}"`);
+  }
+  if (!html.includes("js/config.js") || !html.includes("js/dk-supabase.js")) {
+    problems.push(`${page} is missing js/config.js or js/dk-supabase.js`);
+  }
+  if (!html.includes('class="form-status"')) problems.push(`${page} is missing a .form-status region`);
+}
+
+for (const page of ["products.html", "projects.html", "index.html"]) {
+  const html = read(page);
+  if (!html.includes("js/dk-supabase.js")) problems.push(`${page} is missing js/dk-supabase.js`);
+}
+
+const order = read("order.html");
+for (const field of ["name", "phone", "email", "location", "product", "quantity", "notes"]) {
+  if (!order.includes(`name="${field}"`)) problems.push(`order.html is missing field ${field}`);
+}
+if (!order.includes('name="product"') || !order.includes("data-slug=")) {
+  problems.push("order.html needs a product select with data-slug options.");
+}
+
+const mainJs = read("js/main.js");
+for (const hook of ["window.DKSite", "refreshLightbox", "DKBackend"]) {
+  if (!mainJs.includes(hook)) problems.push(`js/main.js is missing hook: ${hook}`);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Bundle and config                                                          */
+/* -------------------------------------------------------------------------- */
+const config = read("js/config.js");
+if (!config.includes("window.DK_SUPABASE")) problems.push("js/config.js does not define window.DK_SUPABASE");
+if (/https:\/\/YOUR-PROJECT/i.test(config)) {
+  notes.push("js/config.js still contains the placeholder URL — site runs in static mode.");
+}
+
+const bundle = read("js/dk-supabase.js");
+if (bundle.length < 50000) problems.push("js/dk-supabase.js looks too small — run `npm run build`.");
+if (!bundle.includes("SUPABASE_NOT_CONFIGURED")) {
+  problems.push("js/dk-supabase.js does not look like the built integration bundle.");
+}
+
+/* -------------------------------------------------------------------------- */
+/* Result                                                                     */
+/* -------------------------------------------------------------------------- */
+console.log("");
+if (notes.length) {
+  for (const note of notes) console.log(`  note: ${note}`);
+  console.log("");
+}
+if (problems.length) {
+  console.error(`  ${problems.length} problem(s) found:`);
+  for (const problem of problems) console.error(`   - ${problem}`);
+  console.error("");
+  process.exit(1);
+}
+console.log("  All checks passed.");
+console.log("  - SQL schema, seed, RLS and storage policies present");
+console.log("  - Quote, order and contact forms connected");
+console.log("  - Dynamic content, bundle and config in place");
+console.log("");

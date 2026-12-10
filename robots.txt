@@ -1,0 +1,10 @@
+# DK Agbo Construction Ltd — robots.txt
+# Replace the sitemap URL with your live domain before launch.
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /api/
+Disallow: /data/
+
+Sitemap: https://www.dkagboconstruction.com/sitemap.xml

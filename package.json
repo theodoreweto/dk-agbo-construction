@@ -1,0 +1,17 @@
+{
+  "name": "dk-agbo-construction-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DK Agbo Construction Ltd website — static frontend with Supabase integration",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  }
+}

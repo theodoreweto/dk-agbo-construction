@@ -1,0 +1,48 @@
+# Static hosting configuration for Netlify / Cloudflare Pages.
+# GitHub Pages uses .github/workflows/deploy-pages.yml instead.
+#
+# There is no build step here on purpose: js/config.js and js/dk-supabase.js
+# are committed. Run `npm run build` and commit them after changing .env.
+
+[build]
+  publish = "."
+  command = ""
+
+# Generated config holds the (public) Supabase credentials — never cache it.
+[[headers]]
+  for = "/js/config.js"
+  [headers.values]
+    Cache-Control = "no-store, must-revalidate"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[redirects]]
+  from = "/order"
+  to = "/order.html"
+  status = 301
+
+[[redirects]]
+  from = "/quote"
+  to = "/quote.html"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 301
+
+[[redirects]]
+  from = "/products"
+  to = "/products.html"
+  status = 301
+
+[[redirects]]
+  from = "/projects"
+  to = "/projects.html"
+  status = 301

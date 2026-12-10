@@ -1,0 +1,82 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # If repository secrets SUPABASE_URL and SUPABASE_ANON_KEY are set, the
+      # browser config is regenerated from them. Otherwise the published
+      # js/config.js in the repository is used as-is.
+      - name: Rebuild Supabase config (optional)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            npm run build
+          else
+            echo "No Supabase secrets configured — keeping committed js/config.js."
+          fi
+
+      - name: Verify integration
+        run: npm run check
+
+      # Publish only the static site. Source folders (lib, services, src,
+      # supabase, scripts) and .env stay out of the deployed artifact.
+      - name: Stage static site
+        run: |
+          mkdir -p dist
+          cp -R \
+            index.html about.html services.html products.html projects.html \
+            updates.html quote.html order.html contact.html credits.html \
+            admin.html 404.html robots.txt sitemap.xml .nojekyll \
+            css images js data \
+            dist/
+          test -f dist/js/config.js
+          test -f dist/js/dk-supabase.js
+          grep -q "DK_SUPABASE" dist/js/config.js
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
