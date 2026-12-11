@@ -515,10 +515,10 @@ strong { color: var(--ink); font-weight: 600; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 15px 2px;
+  padding: 14px 2px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
