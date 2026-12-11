@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Handover Documentation — DK Agbo Construction Ltd</title>
+<meta name="description" content="A plain-English guide to the DK Agbo Construction Ltd website, staff dashboard and day-to-day operations">
+<style>
+:root {
+  --ink: #1f2933;
+  --muted: #52606d;
+  --line: #d9e2ec;
+  --soft: #f5f7fa;
+  --accent: #b45309;
+  --accent-soft: #b4530912;
+  --dark: #101820;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.6pt;
+  line-height: 1.58;
+  color: var(--ink);
+  background: #fff;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p { margin: 0 0 9pt; }
+strong { color: #111827; }
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #111827;
+  line-height: 1.2;
+  break-after: avoid;
+}
+h1 {
+  font-size: 21pt;
+  margin: 0 0 14pt;
+  padding-bottom: 7pt;
+  border-bottom: 2.5pt solid var(--accent);
+  break-before: page;
+}
+h2 { font-size: 13.5pt; margin: 22pt 0 7pt; color: var(--accent); }
+h3 { font-size: 11.4pt; margin: 15pt 0 5pt; }
+h4 { font-size: 10.6pt; margin: 12pt 0 4pt; }
+hr { border: 0; border-top: 1pt solid var(--line); margin: 18pt 0; }
+ul, ol { margin: 0 0 10pt; padding-left: 18pt; }
+li { margin: 0 0 3.5pt; }
+blockquote {
+  margin: 12pt 0;
+  padding: 9pt 12pt;
+  background: var(--accent-soft);
+  border-left: 3pt solid var(--accent);
+  color: #3e4c59;
+  break-inside: avoid;
+}
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: Consolas, "SFMono-Regular", "Liberation Mono", monospace;
+  font-size: 0.88em;
+  background: #eef2f6;
+  padding: 1pt 3pt;
+  border-radius: 2pt;
+}
+pre {
+  margin: 10pt 0 12pt;
+  padding: 10pt 12pt;
+  background: var(--soft);
+  border: 0.8pt solid var(--line);
+  border-left: 3pt solid var(--accent);
+  border-radius: 3pt;
+  overflow: visible;
+  white-space: pre-wrap;
+  word-break: normal;
+  break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 8.5pt;
+  line-height: 1.42;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10pt 0 14pt;
+  font-size: 9.25pt;
+  line-height: 1.4;
+}
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td {
+  border: 0.7pt solid var(--line);
+  padding: 5pt 6.5pt;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #eef2f6;
+  color: #111827;
+  font-weight: 600;
+}
+tbody tr:nth-child(even) td { background: #fafbfc; }
+.page-break { break-after: page; }
+
+/* Cover */
+.cover {
+  min-height: 250mm;
+  border: 1pt solid var(--line);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+  position: relative;
+}
+.cover__band {
+  background: var(--dark);
+  color: #fff;
+  padding: 20mm 18mm 16mm;
+}
+.cover__brand {
+  display: flex;
+  align-items: center;
+  gap: 12pt;
+  margin-bottom: 20mm;
+}
+.cover__brand img {
+  width: 58pt;
+  height: 58pt;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8pt;
+  padding: 5pt;
+}
+.cover__brand-text { font-size: 10pt; letter-spacing: 0.02em; line-height: 1.35; color: #d9e2ec; }
+.cover__brand-text strong { display: block; color: #fff; font-size: 12pt; letter-spacing: 0.04em; }
+.cover__kicker {
+  font-size: 9pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 7mm;
+}
+.cover h1.cover__title {
+  border: 0;
+  padding: 0;
+  margin: 0 0 7mm;
+  color: #fff;
+  font-size: 33pt;
+  line-height: 1.08;
+  break-before: auto;
+}
+.cover__subtitle {
+  font-size: 12pt;
+  line-height: 1.45;
+  color: #cbd5e1;
+  max-width: 135mm;
+  margin: 0;
+}
+.cover__body { padding: 14mm 18mm 0; flex: 1; }
+.cover__meta {
+  width: 100%;
+  font-size: 9.5pt;
+  border-collapse: collapse;
+  margin: 0;
+}
+.cover__meta td {
+  border: 0;
+  border-bottom: 0.7pt solid var(--line);
+  padding: 6pt 0;
+  background: transparent !important;
+}
+.cover__meta td:first-child { width: 42mm; color: var(--muted); }
+.cover__note {
+  margin-top: 10mm;
+  padding: 8pt 10pt;
+  background: var(--soft);
+  border-left: 3pt solid var(--accent);
+  font-size: 9pt;
+  color: var(--muted);
+}
+.cover__footer {
+  padding: 10mm 18mm;
+  font-size: 8.5pt;
+  color: var(--muted);
+  border-top: 0.7pt solid var(--line);
+}
+
+/* Contents */
+.toc-page { padding-top: 2mm; }
+.toc-title {
+  font-size: 19pt;
+  border-bottom: 2.5pt solid var(--accent);
+  padding-bottom: 7pt;
+  margin: 0 0 14pt;
+  break-before: auto;
+}
+.toc { columns: 2; column-gap: 14mm; }
+.toc__item {
+  display: block;
+  color: var(--ink);
+  font-size: 9.2pt;
+  line-height: 1.45;
+  padding: 1.6pt 0;
+  break-inside: avoid;
+}
+.toc__item--h1 { font-weight: 700; margin-top: 5pt; color: #111827; }
+.toc__item--h2 { padding-left: 9pt; color: var(--muted); font-size: 8.7pt; }
+
+/* Report body */
+.doc { counter-reset: none; }
+.doc > h1:first-child { break-before: auto; }
+.doc h1 { page-break-before: always; }
+
+@media screen {
+  body { background: #e9edf2; padding: 24px 12px; }
+  .cover, .toc-page, .doc {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 24px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+    padding: 18mm 18mm 20mm;
+  }
+  .cover { padding: 0; }
+  .cover__body { padding: 14mm 18mm 0; }
+}
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .cover, .toc-page, .doc { width: auto; margin: 0; box-shadow: none; padding: 0; }
+  a { color: var(--ink); }
+  h1 { page-break-before: always; }
+  .doc > h1:first-child { page-break-before: auto; }
+  .cover { page-break-after: always; min-height: auto; }
+  .cover__band { padding: 18mm 16mm 14mm; }
+  .toc-page { page-break-after: always; }
+  pre, blockquote, table, tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover__band">
+    <div class="cover__brand">
+      <img src="../images/dk-agbo-logo.png" alt="DK Agbo Construction Ltd logo">
+      <div class="cover__brand-text">
+        <strong>DK AGBO CONSTRUCTION LTD</strong>
+        Sand winning, blocks, aggregates and haulage
+      </div>
+    </div>
+    <div class="cover__kicker">Client Handover Documentation</div>
+    <h1 class="cover__title">Website &amp; Staff Portal</h1>
+    <p class="cover__subtitle">A plain-English guide to the DK Agbo Construction Ltd website, staff dashboard and day-to-day operations</p>
+  </div>
+  <div class="cover__body">
+    <table class="cover__meta">
+      <tr><td>Prepared for</td><td>Management and office staff</td></tr>
+      <tr><td>Document version</td><td>1.0</td></tr>
+      <tr><td>Date</td><td>December 2026</td></tr>
+      <tr><td>Live website</td><td>https://theodoreweto.github.io/dk-agbo-construction/</td></tr>
+      <tr><td>Staff portal</td><td>https://theodoreweto.github.io/dk-agbo-construction/admin.html</td></tr>
+      <tr><td>Repository</td><td>https://github.com/theodoreweto/dk-agbo-construction</td></tr>
+    </table>
+    <div class="cover__note">
+      This report is supplied as part of the project handover. Confidential business and
+      customer information should be handled in line with the company's data-protection practice.
+      Screenshots referenced in the report are captured separately during handover.
+    </div>
+  </div>
+  <div class="cover__footer">
+    DK Agbo Construction Ltd · P.O Box HP 101, Ho · +233 55 323 0369 · jagbo4828@gmail.com
+  </div>
+</section>
+<section class="toc-page">
+  <h2 class="toc-title">Contents</h2>
+  <nav class="toc" aria-label="Table of contents">
+    <a class="toc__item toc__item--h1" href="#document-control">Document Control</a>
+<a class="toc__item toc__item--h1" href="#1-project-overview">1. Project Overview</a>
+<a class="toc__item toc__item--h1" href="#2-purpose-of-the-system">2. Purpose of the System</a>
+<a class="toc__item toc__item--h1" href="#3-features-implemented">3. Features Implemented</a>
+<a class="toc__item toc__item--h2" href="#3-1-public-website">3.1 Public website</a>
+<a class="toc__item toc__item--h2" href="#3-2-enquiry-capture">3.2 Enquiry capture</a>
+<a class="toc__item toc__item--h2" href="#3-3-staff-portal">3.3 Staff portal</a>
+<a class="toc__item toc__item--h2" href="#3-4-content-and-data-management">3.4 Content and data management</a>
+<a class="toc__item toc__item--h2" href="#3-5-security-and-audit">3.5 Security and audit</a>
+<a class="toc__item toc__item--h1" href="#4-technology-stack">4. Technology Stack</a>
+<a class="toc__item toc__item--h1" href="#5-project-structure">5. Project Structure</a>
+<a class="toc__item toc__item--h1" href="#6-database-design">6. Database Design</a>
+<a class="toc__item toc__item--h1" href="#7-supabase-integration">7. Supabase Integration</a>
+<a class="toc__item toc__item--h1" href="#8-database-tables-and-their-purpose">8. Database Tables and Their Purpose</a>
+<a class="toc__item toc__item--h1" href="#9-file-and-folder-structure">9. File and Folder Structure</a>
+<a class="toc__item toc__item--h1" href="#10-key-user-workflows">10. Key User Workflows</a>
+<a class="toc__item toc__item--h2" href="#10-1-quote-requests">10.1 Quote Requests</a>
+<a class="toc__item toc__item--h2" href="#10-2-contact-requests">10.2 Contact Requests</a>
+<a class="toc__item toc__item--h2" href="#10-3-orders">10.3 Orders</a>
+<a class="toc__item toc__item--h2" href="#10-4-content-updates">10.4 Content updates</a>
+<a class="toc__item toc__item--h2" href="#10-5-staff-account-management">10.5 Staff account management</a>
+<a class="toc__item toc__item--h1" href="#11-security-features">11. Security Features</a>
+<a class="toc__item toc__item--h1" href="#12-storage-buckets">12. Storage Buckets</a>
+<a class="toc__item toc__item--h1" href="#13-environment-variables">13. Environment Variables</a>
+<a class="toc__item toc__item--h1" href="#14-deployment-setup">14. Deployment Setup</a>
+<a class="toc__item toc__item--h2" href="#14-1-how-the-live-site-is-published">14.1 How the live site is published</a>
+<a class="toc__item toc__item--h2" href="#14-2-publishing-routine-content-changes">14.2 Publishing routine content changes</a>
+<a class="toc__item toc__item--h2" href="#14-3-publishing-code-changes">14.3 Publishing code changes</a>
+<a class="toc__item toc__item--h2" href="#14-4-checking-a-deployment">14.4 Checking a deployment</a>
+<a class="toc__item toc__item--h2" href="#14-5-rolling-back">14.5 Rolling back</a>
+<a class="toc__item toc__item--h2" href="#14-6-connecting-a-custom-domain">14.6 Connecting a custom domain</a>
+<a class="toc__item toc__item--h2" href="#14-7-alternative-hosting">14.7 Alternative hosting</a>
+<a class="toc__item toc__item--h1" href="#15-maintenance-guide">15. Maintenance Guide</a>
+<a class="toc__item toc__item--h2" href="#15-1-routine-schedule">15.1 Routine schedule</a>
+<a class="toc__item toc__item--h2" href="#15-2-common-tasks">15.2 Common tasks</a>
+<a class="toc__item toc__item--h2" href="#15-3-troubleshooting">15.3 Troubleshooting</a>
+<a class="toc__item toc__item--h2" href="#15-4-backups">15.4 Backups</a>
+<a class="toc__item toc__item--h2" href="#15-5-account-and-access-hygiene">15.5 Account and access hygiene</a>
+<a class="toc__item toc__item--h1" href="#16-future-enhancements">16. Future Enhancements</a>
+<a class="toc__item toc__item--h1" href="#17-testing-performed">17. Testing Performed</a>
+<a class="toc__item toc__item--h1" href="#18-screenshots">18. Screenshots</a>
+<a class="toc__item toc__item--h1" href="#19-technical-challenges-and-solutions">19. Technical Challenges and Solutions</a>
+<a class="toc__item toc__item--h1" href="#20-conclusion">20. Conclusion</a>
+<a class="toc__item toc__item--h1" href="#appendix-a-glossary">Appendix A — Glossary</a>
+<a class="toc__item toc__item--h1" href="#appendix-b-handover-checklist">Appendix B — Handover Checklist</a>
+<a class="toc__item toc__item--h1" href="#appendix-c-key-contacts">Appendix C — Key Contacts</a>
+  </nav>
+</section>
+<main class="doc">
+<h1 id="document-control">Document Control</h1>
+<table><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Document title</td><td>Client Handover Documentation</td></tr>
+<tr><td>Project</td><td>DK Agbo Construction Ltd — Public Website and Staff Portal</td></tr>
+<tr><td>Version</td><td>1.0</td></tr>
+<tr><td>Status</td><td>Final draft for client review</td></tr>
+<tr><td>Date</td><td>December 2026</td></tr>
+<tr><td>Prepared for</td><td>Management and office staff, DK Agbo Construction Ltd</td></tr>
+<tr><td>Prepared by</td><td>Website Development Team</td></tr>
+<tr><td>Live website</td><td>https://theodoreweto.github.io/dk-agbo-construction/</td></tr>
+<tr><td>Staff portal</td><td>https://theodoreweto.github.io/dk-agbo-construction/admin.html</td></tr>
+<tr><td>Source repository</td><td>https://github.com/theodoreweto/dk-agbo-construction</td></tr>
+<tr><td>Classification</td><td>Internal — client handover</td></tr></tbody></table>
+<blockquote><p><strong>How to use this document.</strong> Sections 1–9 explain what has been built and how the pieces fit together. Section 10 is the day-to-day operating guide. Sections 11–15 cover security, hosting and maintenance. Sections 16–20 summarise improvements, testing, screenshots, lessons learned and sign-off.</p></blockquote>
+<hr>
+<h1 id="1-project-overview">1. Project Overview</h1>
+<p>DK Agbo Construction Ltd now has a complete online presence made up of three connected parts:</p>
+<ol><li><strong>A public marketing website</strong> that presents the company, its services, products, projects and contact details to customers.</li>
+<li><strong>A secure staff portal</strong> where authorised staff read enquiries and keep website content up to date without needing a developer.</li>
+<li><strong>A cloud database and file store</strong> (Supabase) that safely holds enquiry records, catalogue content and uploaded photographs.</li></ol>
+<p>The public website is a fast, mobile-friendly, multi-page site. It does not require a monthly application server: the pages are delivered as static files from GitHub Pages, while live data is read from and written to Supabase over a secure connection. This keeps hosting costs low and reduces the number of servers that must be maintained.</p>
+<p>The staff portal is part of the same website at <code>admin.html</code>. It is protected by a staff email and password. Only accounts on the company&#39;s staff allowlist can see customer enquiries or change website content.</p>
+<p><strong>What was delivered</strong></p>
+<table><thead><tr><th>Deliverable</th><th>Description</th></tr></thead><tbody><tr><td>Public website</td><td>Home, About, Services, Products, Projects, News &amp; Updates, Quote, Order, Contact, Image Credits and a custom 404 page</td></tr>
+<tr><td>Staff portal</td><td>Secure sign-in, enquiry inbox, product/project/testimonial editors, image uploads, company settings, staff profiles and login activity</td></tr>
+<tr><td>Database</td><td>Nine tables in Supabase covering enquiries, catalogue content, staff access, company settings and login auditing</td></tr>
+<tr><td>File storage</td><td>Four public storage buckets for product, project, gallery and staff profile images</td></tr>
+<tr><td>Deployment</td><td>Automated publishing to GitHub Pages whenever approved changes are pushed to the <code>main</code> branch</td></tr>
+<tr><td>Documentation</td><td>This client handover guide and a separate technical reference for developers</td></tr></tbody></table>
+<p><strong>What is deliberately not included</strong></p>
+<ul><li><strong>No online card payments.</strong> Orders are requests; staff confirm stock, price and delivery before any payment is made.</li>
+<li><strong>No automatic email or SMS delivery.</strong> The website saves the enquiry and offers a WhatsApp or email shortcut. Staff still need to respond from the company phone or inbox.</li>
+<li><strong>No live courier tracking.</strong> Delivery is coordinated by the dispatch desk.</li>
+<li><strong>No customer accounts.</strong> Customers submit enquiries as guests; this keeps the process simple and avoids storing customer passwords.</li></ul>
+<p>The current live address is a GitHub Pages preview address. A custom domain such as <code>www.dkagboconstruction.com</code> can be connected later; the technical document explains the steps.</p>
+<hr>
+<h1 id="2-purpose-of-the-system">2. Purpose of the System</h1>
+<p>The system was built to solve four practical business problems.</p>
+<p><strong>1. Build credibility online.</strong> Customers researching sand, blocks, chippings, gravel and haulage in Ghana need to see that the company is real, experienced and reachable. The website presents services, completed projects, client testimonials, photographs and contact details in a professional format.</p>
+<p><strong>2. Capture enquiries in one place.</strong> Before the website, enquiries could arrive through WhatsApp, phone calls and personal referrals with no central record. Quote requests, order requests and contact messages are now stored in a single database that staff can search and update.</p>
+<p><strong>3. Let staff update content directly.</strong> Prices, product descriptions, projects, testimonials and contact details change over time. The staff portal allows authorised team members to make those changes without editing code. Hiding an out-of-stock product, for example, takes a few clicks.</p>
+<p><strong>4. Keep the site affordable and easy to host.</strong> A static website with a managed database avoids the cost and maintenance of a traditional web server. It can be hosted on GitHub Pages at no cost and still support a secure, authenticated admin area.</p>
+<p><strong>Intended users</strong></p>
+<table><thead><tr><th>User</th><th>Needs</th></tr></thead><tbody><tr><td>Homeowner or site visitor</td><td>Understand the offer, see proof of work, request a quote or place an order quickly on a phone</td></tr>
+<tr><td>Contractor or procurement officer</td><td>Check product range, request bulk pricing, contact the dispatch desk</td></tr>
+<tr><td>Office staff</td><td>See new enquiries, record progress, contact customers, keep the catalogue current</td></tr>
+<tr><td>Management</td><td>Change company contact details, review staff access and activity, monitor enquiry volume</td></tr>
+<tr><td>Developer or maintainer</td><td>Understand the architecture, deploy changes safely and troubleshoot issues</td></tr></tbody></table>
+<p><strong>Measures of success</strong></p>
+<ul><li>Enquiries arrive in the staff portal rather than being lost in personal chats.</li>
+<li>Staff respond to new enquiries within the agreed service window.</li>
+<li>Website content stays current without paid developer time.</li>
+<li>The site remains available and fast on low-cost mobile data.</li>
+<li>No customer data is exposed to the public or to unauthorised accounts.</li></ul>
+<hr>
+<h1 id="3-features-implemented">3. Features Implemented</h1>
+<h2 id="3-1-public-website">3.1 Public website</h2>
+<table><thead><tr><th>Feature</th><th>What it does</th></tr></thead><tbody><tr><td>Responsive layout</td><td>Adapts to phones, tablets and desktops; the main menu becomes a slide-in drawer on small screens</td></tr>
+<tr><td>Homepage</td><td>Hero section, company introduction, services, why-choose-us, featured products, projects, testimonials, quick quote form and contact block</td></tr>
+<tr><td>About page</td><td>Company story, mission, values, team, health and safety, and coverage information</td></tr>
+<tr><td>Services page</td><td>Sand winning, material supply, block production, haulage, site delivery and bulk/project supply</td></tr>
+<tr><td>Products page</td><td>Filterable catalogue of sand, blocks, aggregates and quarry materials, loaded from the database when configured</td></tr>
+<tr><td>Projects page</td><td>Filterable project gallery with lightbox image viewing</td></tr>
+<tr><td>News &amp; Updates</td><td>Public updates feed with categories, search and a detail view</td></tr>
+<tr><td>Quote page</td><td>Detailed quote request form with validation and success confirmation</td></tr>
+<tr><td>Order page</td><td>Simple order request form for product, quantity and delivery location</td></tr>
+<tr><td>Contact page</td><td>Phone, WhatsApp, email, address, opening hours, map, FAQ and message form</td></tr>
+<tr><td>Image credits</td><td>Attribution for licensed photography</td></tr>
+<tr><td>404 page</td><td>Friendly error page for unknown addresses</td></tr>
+<tr><td>Mobile navigation</td><td>Accessible drawer with large tap targets and clear current-page state</td></tr>
+<tr><td>WhatsApp shortcuts</td><td>Enquiry confirmations can open WhatsApp with the message pre-filled</td></tr>
+<tr><td>Contact-detail hydration</td><td>Phone, WhatsApp, email and address are read from company settings so a change in the portal updates the public pages</td></tr></tbody></table>
+<h2 id="3-2-enquiry-capture">3.2 Enquiry capture</h2>
+<table><thead><tr><th>Feature</th><th>What it does</th></tr></thead><tbody><tr><td>Quote requests</td><td>Saved to the <code>quotes</code> table with name, phone, optional email, location, material, quantity, message and source</td></tr>
+<tr><td>Order requests</td><td>Saved to the <code>orders</code> table with customer name, phone, optional email, delivery location, product, quantity and notes</td></tr>
+<tr><td>Contact messages</td><td>Saved to the <code>contacts</code> table with name, phone, optional email, subject and message</td></tr>
+<tr><td>Validation</td><td>Required fields, phone length, email format and message length are checked before submission</td></tr>
+<tr><td>Duplicate guard</td><td>Blocks the same enquiry being sent twice from the same browser within 10 minutes</td></tr>
+<tr><td>Loading and success states</td><td>Buttons show progress; success messages include a reference such as <code>QUO-1A2B3C4D</code></td></tr>
+<tr><td>Error handling</td><td>Network, permission and validation errors are shown in plain language with the dispatch number as a fallback</td></tr>
+<tr><td>Graceful fallback</td><td>If the database is not configured, forms keep the local preview and WhatsApp flow instead of failing silently</td></tr></tbody></table>
+<h2 id="3-3-staff-portal">3.3 Staff portal</h2>
+<table><thead><tr><th>Feature</th><th>What it does</th></tr></thead><tbody><tr><td>Secure sign-in</td><td>Email and password authentication through Supabase Auth</td></tr>
+<tr><td>Staff allowlist</td><td>Only accounts listed in the <code>staff</code> table may use the portal, even if other accounts exist</td></tr>
+<tr><td>Overview</td><td>Counts of new quotes, pending orders and new messages, plus recent activity and catalogue totals</td></tr>
+<tr><td>All requests</td><td>A combined inbox of quotes, orders and messages, newest first</td></tr>
+<tr><td>Enquiry detail</td><td>Full request details, click-to-call, email link, internal notes and delete</td></tr>
+<tr><td>Status tracking</td><td>Quote, order and contact statuses can be updated as work progresses</td></tr>
+<tr><td>Search and filters</td><td>Find enquiries by customer, phone, material, product, subject or status</td></tr>
+<tr><td>Products editor</td><td>Create, edit, reorder, hide/show and delete catalogue items</td></tr>
+<tr><td>Projects editor</td><td>Create, edit, hide/show and delete projects, including category, location, materials and gallery</td></tr>
+<tr><td>Testimonials editor</td><td>Create, edit, hide/show and delete client testimonials</td></tr>
+<tr><td>Image uploads</td><td>Upload JPG, PNG, WebP or AVIF images up to 5 MB directly to storage</td></tr>
+<tr><td>Company settings</td><td>Change company name, phone, WhatsApp, email and postal address used across the site</td></tr>
+<tr><td>My profile</td><td>Staff name, job title, phone, bio and profile photo</td></tr>
+<tr><td>Login activity</td><td>Records successful sign-ins, sign-outs and failed attempts, and shows each staff member&#39;s last active time</td></tr>
+<tr><td>Session handling</td><td>Stays signed in across page reloads and signs out cleanly</td></tr></tbody></table>
+<h2 id="3-4-content-and-data-management">3.4 Content and data management</h2>
+<table><thead><tr><th>Feature</th><th>What it does</th></tr></thead><tbody><tr><td>Database-driven catalogue</td><td>Products, projects and testimonials are read from Supabase when configured</td></tr>
+<tr><td>Static fallback content</td><td>If the database is unavailable, the original hard-coded content remains visible</td></tr>
+<tr><td>Visibility controls</td><td>Items can be hidden without deleting them, so seasonal or out-of-stock items can return later</td></tr>
+<tr><td>Sort order</td><td>Staff control the order in which catalogue items appear</td></tr>
+<tr><td>Company-wide contact settings</td><td>One source of truth for phone, WhatsApp, email and address</td></tr>
+<tr><td>Image storage</td><td>Photos are stored in public buckets and referenced by URL or storage path</td></tr></tbody></table>
+<h2 id="3-5-security-and-audit">3.5 Security and audit</h2>
+<table><thead><tr><th>Feature</th><th>What it does</th></tr></thead><tbody><tr><td>Row Level Security</td><td>Database rules decide what each type of user may read or write</td></tr>
+<tr><td>Column-limited inserts</td><td>Public forms can only set customer-facing fields, not internal status or notes</td></tr>
+<tr><td>No public read of enquiries</td><td>Visitors can submit but cannot read other people&#39;s submissions</td></tr>
+<tr><td>Staff-only management</td><td>Content and enquiry management require an allowlisted staff account</td></tr>
+<tr><td>Staff-only uploads</td><td>Only signed-in staff can add or remove images</td></tr>
+<tr><td>Login audit</td><td>Sign-ins, sign-outs and failed attempts are recorded</td></tr>
+<tr><td>Admin privacy</td><td>The staff portal is marked <code>noindex, nofollow</code> so search engines do not list it</td></tr>
+<tr><td>HTTPS</td><td>All traffic is served over HTTPS by GitHub Pages and Supabase</td></tr></tbody></table>
+<p><strong>Known limitations</strong></p>
+<ul><li>The newsletter form is a front-end demonstration and does not store subscriptions.</li>
+<li>News &amp; Updates currently uses a bundled JSON feed rather than the staff portal. A future enhancement could move it into the database.</li>
+<li>There is no automatic email notification when an enquiry arrives; staff must check the portal or rely on the customer&#39;s WhatsApp handoff.</li>
+<li>The optional Node server and its legacy post editor are not used by the live GitHub Pages deployment.</li></ul>
+<hr>
+<h1 id="4-technology-stack">4. Technology Stack</h1>
+<p>The stack was chosen to be reliable, low-cost and easy for a small team to maintain.</p>
+<table><thead><tr><th>Layer</th><th>Technology</th><th>Plain-English explanation</th></tr></thead><tbody><tr><td>Pages</td><td>HTML5</td><td>The structure and text of each page</td></tr>
+<tr><td>Styling</td><td>CSS3 with custom properties</td><td>Colours, spacing, layout and responsive breakpoints</td></tr>
+<tr><td>Interactivity</td><td>JavaScript</td><td>Menus, filters, sliders, form validation and the staff portal interface</td></tr>
+<tr><td>Typed source code</td><td>TypeScript</td><td>A safer version of JavaScript used for the database and portal logic; it is compiled into plain JavaScript for the browser</td></tr>
+<tr><td>Build tool</td><td>esbuild</td><td>Combines and compresses the TypeScript source into the files the browser loads</td></tr>
+<tr><td>Runtime for builds</td><td>Node.js 20</td><td>Runs the build and verification scripts; not required by visitors</td></tr>
+<tr><td>Database</td><td>Supabase Postgres</td><td>A managed PostgreSQL database holding enquiries and content</td></tr>
+<tr><td>Authentication</td><td>Supabase Auth</td><td>Handles staff email/password sign-in and sessions</td></tr>
+<tr><td>File storage</td><td>Supabase Storage</td><td>Stores product, project, gallery and profile images</td></tr>
+<tr><td>Database API</td><td>Supabase PostgREST</td><td>Automatically exposes the database through a secure HTTPS API</td></tr>
+<tr><td>Hosting</td><td>GitHub Pages</td><td>Serves the static website free of charge over HTTPS</td></tr>
+<tr><td>Automation</td><td>GitHub Actions</td><td>Rebuilds, checks and publishes the site when changes are pushed</td></tr>
+<tr><td>Version control</td><td>Git and GitHub</td><td>Tracks every change and provides a rollback path</td></tr>
+<tr><td>Optional server</td><td>Node.js <code>server.js</code></td><td>A small local/legacy server for the news API; not required in production</td></tr>
+<tr><td>Optional host config</td><td>Netlify</td><td>A ready-made configuration for deploying to Netlify instead of GitHub Pages</td></tr></tbody></table>
+<p><strong>Why a static site plus Supabase?</strong></p>
+<ul><li>Static pages are fast and cheap to serve.</li>
+<li>There is no web server to patch or restart.</li>
+<li>Supabase provides a managed database, login system and file storage without building those from scratch.</li>
+<li>Security rules live in the database, not in the browser, so exposing the publishable key is safe.</li>
+<li>The same code can be hosted on GitHub Pages, Netlify, Cloudflare Pages or any static host.</li></ul>
+<p><strong>Browser support</strong></p>
+<p>Modern versions of Chrome, Edge, Firefox and Safari, including iOS Safari and Android Chrome. Core content remains readable without JavaScript, but the mobile menu, filters, forms and staff portal require JavaScript.</p>
+<hr>
+<h1 id="5-project-structure">5. Project Structure</h1>
+<p>The project is organised so that public pages, source code, database scripts and images are clearly separated.</p>
+<table><thead><tr><th>Area</th><th>What it contains</th></tr></thead><tbody><tr><td>Public pages</td><td><code>index.html</code>, <code>about.html</code>, <code>services.html</code>, <code>products.html</code>, <code>projects.html</code>, <code>updates.html</code>, <code>quote.html</code>, <code>order.html</code>, <code>contact.html</code>, <code>credits.html</code>, <code>404.html</code></td></tr>
+<tr><td>Staff portal</td><td><code>admin.html</code></td></tr>
+<tr><td>Styling</td><td>The <code>css/</code> folder: base styles, sections, components, page layouts, responsive rules and admin styles</td></tr>
+<tr><td>Browser scripts</td><td>The <code>js/</code> folder: navigation and form behaviour, generated Supabase bundles, generated configuration and news rendering</td></tr>
+<tr><td>Source code</td><td><code>lib/</code>, <code>services/</code>, <code>src/</code> and <code>types/</code> — the TypeScript that is compiled into the browser bundles</td></tr>
+<tr><td>Database scripts</td><td><code>supabase/schema.sql</code>, <code>supabase/admin.sql</code> and <code>supabase/seed.sql</code></td></tr>
+<tr><td>Build and checks</td><td><code>scripts/build.mjs</code> and <code>scripts/check.mjs</code></td></tr>
+<tr><td>Images</td><td>The <code>images/</code> folder, including the logo, photography, favicons and image credits</td></tr>
+<tr><td>News data</td><td><code>data/posts.json</code></td></tr>
+<tr><td>Hosting config</td><td><code>.github/workflows/deploy-pages.yml</code>, <code>netlify.toml</code>, <code>.nojekyll</code>, <code>robots.txt</code> and <code>sitemap.xml</code></td></tr>
+<tr><td>Documentation</td><td>The <code>docs/</code> folder containing this guide and the technical reference</td></tr></tbody></table>
+<p><strong>Important:</strong> the files <code>js/config.js</code>, <code>js/dk-supabase.js</code> and <code>js/admin-app.js</code> are generated during the build. They should not be edited by hand unless a developer is intentionally working without the build tools.</p>
+<hr>
+<h1 id="6-database-design">6. Database Design</h1>
+<p>The database is the company&#39;s system of record for website enquiries and content. It is hosted in the company&#39;s Supabase project and is separate from the website files.</p>
+<p>The data falls into three groups:</p>
+<ol><li><strong>Customer requests</strong> — quotes, orders and contact messages.</li>
+<li><strong>Website content</strong> — products, projects and testimonials.</li>
+<li><strong>Administration</strong> — staff access, company settings and login activity.</li></ol>
+<p>A simplified view:</p>
+<pre><code>Customers / visitors
+        |
+        | submit forms (public, insert-only)
+        v
++-------------------+       +----------------------+
+| quotes            |       | products             |
+| orders            |       | projects             |
+| contacts          |       | testimonials         |
++-------------------+       +----------------------+
+        ^                              ^
+        | staff read/update            | staff create/edit
+        |                              |
+        +-------- staff portal --------+
+                       |
+        +--------------+--------------+
+        |              |              |
+   staff table   company_settings   admin_login_events</code></pre>
+<p><strong>Key design principles</strong></p>
+<ul><li><strong>One record per enquiry.</strong> Every submission gets a unique reference and a timestamp.</li>
+<li><strong>Statuses instead of deletion.</strong> Quotes, orders and messages move through clear statuses so history is preserved.</li>
+<li><strong>Visibility flags.</strong> Products, projects and testimonials have an active flag, allowing staff to hide items without deleting them.</li>
+<li><strong>No sensitive payment data.</strong> The system never stores card numbers, bank details or mobile-money PINs.</li>
+<li><strong>Internal fields are protected.</strong> Public forms cannot set status, internal notes or timestamps.</li>
+<li><strong>Staff actions are attributable.</strong> Status changes and content edits are made under a staff login; sign-ins are audited.</li></ul>
+<p><strong>Data ownership</strong></p>
+<p>The Supabase project belongs to the company. The company should keep ownership of the Supabase account, the GitHub repository and the domain. Developers should be invited as collaborators rather than given the owner&#39;s password.</p>
+<p><strong>Retention recommendation</strong></p>
+<ul><li>Keep open enquiries until the job is won or lost.</li>
+<li>Archive or delete enquiries that have been inactive for 12–24 months, subject to the company&#39;s record-keeping needs.</li>
+<li>Keep login activity for at least 90 days.</li>
+<li>Export a backup before any bulk deletion.</li></ul>
+<hr>
+<h1 id="7-supabase-integration">7. Supabase Integration</h1>
+<p>Supabase provides four services used by this project:</p>
+<table><thead><tr><th>Service</th><th>Use in this project</th></tr></thead><tbody><tr><td>Postgres database</td><td>Stores enquiries, products, projects, testimonials, staff, settings and login events</td></tr>
+<tr><td>Authentication</td><td>Signs staff in with email and password and keeps their session active</td></tr>
+<tr><td>Storage</td><td>Holds product, project, gallery and profile photographs</td></tr>
+<tr><td>Auto-generated API</td><td>Lets the browser read and write permitted data over HTTPS</td></tr></tbody></table>
+<p><strong>How the website connects</strong></p>
+<p>The browser loads a small configuration file containing the Supabase project URL and a <strong>publishable key</strong>. This key is designed to be public. It does not grant unrestricted access; every request is checked against Row Level Security rules in the database.</p>
+<p>The browser never receives a <code>service_role</code> key. That key bypasses security rules and must only ever be used in a trusted server environment, never in website code or a public repository.</p>
+<p><strong>What happens when Supabase is not configured</strong></p>
+<ul><li>The public site still displays its built-in content.</li>
+<li>Forms fall back to the original local preview and WhatsApp flow.</li>
+<li>The staff portal cannot sign in.</li>
+<li>No data is saved to the database.</li></ul>
+<p>This fallback is intentional: the marketing site should still work if credentials are missing or the database is temporarily unavailable.</p>
+<p><strong>One-time setup</strong></p>
+<ol><li>Create the Supabase project.</li>
+<li>Run <code>supabase/schema.sql</code> in the SQL Editor.</li>
+<li>Run <code>supabase/seed.sql</code> to load the starting catalogue.</li>
+<li>Create the first staff user in <strong>Authentication → Users</strong> and tick <strong>Auto Confirm User</strong>.</li>
+<li>Run <code>supabase/admin.sql</code> to create the staff allowlist, settings, profile fields, login audit and avatar bucket.</li>
+<li>Turn off public sign-ups in <strong>Authentication → Sign In / Providers → Email</strong>.</li>
+<li>Add the project URL and publishable key to <code>.env</code>, then run <code>npm run build</code>.</li></ol>
+<blockquote><p><strong>If the Settings page shows “Could not find the table &#39;public.company_settings&#39; in the schema cache”,</strong> the admin SQL has not yet been run on that project. Open the Supabase SQL Editor, run <code>supabase/admin.sql</code>, wait a few seconds, then reload the portal. The same applies if login activity is unavailable.</p></blockquote>
+<p><strong>Changing projects later</strong></p>
+<p>If the company moves to a new Supabase project, the schema, seed and admin scripts must be run there, the <code>.env</code> values updated, the site rebuilt and republished, and staff users recreated. Existing data can be exported and imported with the Supabase table editor or <code>pg_dump</code>.</p>
+<hr>
+<h1 id="8-database-tables-and-their-purpose">8. Database Tables and Their Purpose</h1>
+<table><thead><tr><th>Table</th><th>Purpose</th><th>Who writes to it</th></tr></thead><tbody><tr><td><code>quotes</code></td><td>Quote requests from the homepage quick form and the quote page</td><td>Visitors insert; staff read and update</td></tr>
+<tr><td><code>orders</code></td><td>Order requests from the order page</td><td>Visitors insert; staff read and update</td></tr>
+<tr><td><code>contacts</code></td><td>General messages from the contact page</td><td>Visitors insert; staff read and update</td></tr>
+<tr><td><code>products</code></td><td>Product catalogue: sand, blocks, aggregates and quarry materials</td><td>Staff create and edit; public reads active items</td></tr>
+<tr><td><code>projects</code></td><td>Project gallery entries with category, location, materials and images</td><td>Staff create and edit; public reads active items</td></tr>
+<tr><td><code>testimonials</code></td><td>Client quotes, ratings and attribution</td><td>Staff create and edit; public reads active items</td></tr>
+<tr><td><code>staff</code></td><td>Allowlist of people allowed to use the portal, plus profile fields</td><td>Created by SQL; staff update their own profile</td></tr>
+<tr><td><code>company_settings</code></td><td>Company name, phone, WhatsApp, email and address shown on the website</td><td>Staff update; public reads</td></tr>
+<tr><td><code>admin_login_events</code></td><td>Audit trail of successful sign-ins, sign-outs and failed attempts</td><td>Portal inserts; staff read and delete</td></tr></tbody></table>
+<p><strong>What each enquiry table stores</strong></p>
+<table><thead><tr><th>Table</th><th>Main fields</th></tr></thead><tbody><tr><td><code>quotes</code></td><td>Name, phone, email, location, material, quantity, message, source, status, internal notes</td></tr>
+<tr><td><code>orders</code></td><td>Customer name, phone, email, delivery location, product, quantity, notes, source, status, internal notes</td></tr>
+<tr><td><code>contacts</code></td><td>Name, phone, email, subject, message, status, internal notes</td></tr></tbody></table>
+<p><strong>Status values in plain language</strong></p>
+<table><thead><tr><th>Table</th><th>Statuses</th></tr></thead><tbody><tr><td>Quotes</td><td>New → Contacted → Quoted → Won or Lost → Archived</td></tr>
+<tr><td>Orders</td><td>Pending → Confirmed → Dispatched → Delivered, or Cancelled</td></tr>
+<tr><td>Contacts</td><td>New → Read → Replied → Archived</td></tr></tbody></table>
+<p>These statuses are for internal organisation only. Customers do not see them.</p>
+<hr>
+<h1 id="9-file-and-folder-structure">9. File and Folder Structure</h1>
+<pre><code>dk-agbo-construction/
+├── index.html, about.html, services.html, products.html,
+│   projects.html, updates.html, quote.html, order.html,
+│   contact.html, credits.html, admin.html, 404.html
+├── css/                  Page styling and responsive rules
+├── js/                   Browser scripts and generated bundles
+├── lib/                  Supabase client setup
+├── services/             Database query functions
+├── src/                  TypeScript source for forms, rendering and the portal
+├── types/                TypeScript definitions of the database
+├── supabase/             schema.sql, admin.sql and seed.sql
+├── scripts/              build.mjs, check.mjs and documentation generator
+├── images/               Logo, photography, favicons and credits
+├── data/                 News posts
+├── docs/                 Client and technical documentation
+├── .github/workflows/    Automated deployment
+├── .env.example          Credential template
+├── package.json          Build commands and dependencies
+├── README.md             Developer quick-start
+├── netlify.toml          Optional Netlify configuration
+├── robots.txt            Search-engine rules
+└── sitemap.xml           Search-engine sitemap</code></pre>
+<p><strong>What staff should touch</strong></p>
+<ul><li>The <strong>staff portal</strong> for enquiries, products, projects, testimonials, settings, profiles and login activity.</li>
+<li><strong>Supabase</strong> only when instructed, for example to run the admin SQL or export a backup.</li></ul>
+<p><strong>What only a developer should touch</strong></p>
+<ul><li>HTML, CSS and JavaScript files.</li>
+<li>The <code>src/</code>, <code>services/</code>, <code>lib/</code> and <code>types/</code> folders.</li>
+<li>The <code>supabase/*.sql</code> files.</li>
+<li>The deployment workflow and build scripts.</li>
+<li><code>.env</code> and repository secrets.</li></ul>
+<p><strong>Replacing photographs</strong></p>
+<p>Catalogue photographs can be replaced through the portal. Static page photographs (hero, about, service images) live in <code>images/</code> and keep their filenames so the pages continue to work. Use compressed JPG or WebP files, ideally under 300 KB for page images and under 5 MB for portal uploads.</p>
+<hr>
+<h1 id="10-key-user-workflows">10. Key User Workflows</h1>
+<h2 id="10-1-quote-requests">10.1 Quote Requests</h2>
+<p><strong>Customer journey</strong></p>
+<ol><li>The customer visits the homepage quick-quote form or the dedicated quote page.</li>
+<li>They enter their name, phone number, location, material and approximate quantity. Email and notes are optional.</li>
+<li>The browser validates the fields and blocks accidental duplicate submissions for 10 minutes.</li>
+<li>The request is saved to the <code>quotes</code> table with a unique reference such as <code>QUO-1A2B3C4D</code>.</li>
+<li>The customer sees a confirmation and can send the same details on WhatsApp for a faster reply.</li></ol>
+<p><strong>Staff procedure</strong></p>
+<ol><li>Open the portal and select <strong>Quote requests</strong> (or <strong>All requests</strong>).</li>
+<li>Filter by <strong>New</strong> to see unhandled enquiries.</li>
+<li>Open the request and review the material, quantity and location.</li>
+<li>Call or WhatsApp the customer using the links in the request.</li>
+<li>Update the status to <strong>Contacted</strong> once you have spoken to them.</li>
+<li>After pricing, set the status to <strong>Quoted</strong>.</li>
+<li>When the job is confirmed, set <strong>Won</strong>; otherwise set <strong>Lost</strong>.</li>
+<li>Use <strong>Archived</strong> for old or duplicate requests that should leave the active list.</li>
+<li>Add internal notes for anything the team should know, such as a site-access issue or a promised call-back time.</li></ol>
+<p><strong>Service target</strong></p>
+<p>Aim to acknowledge new quote requests within one working day, and within 30 minutes during working hours where possible.</p>
+<h2 id="10-2-contact-requests">10.2 Contact Requests</h2>
+<p><strong>Customer journey</strong></p>
+<ol><li>The customer opens the contact page and completes the message form.</li>
+<li>They provide a name, phone number, optional email, subject and message.</li>
+<li>The message is saved to the <code>contacts</code> table with a reference such as <code>MSG-1A2B3C4D</code>.</li>
+<li>The customer sees a confirmation and can also send the message on WhatsApp.</li></ol>
+<p><strong>Staff procedure</strong></p>
+<ol><li>Open <strong>Messages</strong> in the portal.</li>
+<li>Read the message and set the status to <strong>Read</strong>.</li>
+<li>Reply by phone, WhatsApp or email.</li>
+<li>Set the status to <strong>Replied</strong> once a response has been sent.</li>
+<li>Archive the message when no further action is needed.</li></ol>
+<p><strong>Service target</strong></p>
+<p>Respond within one working day. Urgent site or delivery issues should be handled by phone immediately.</p>
+<h2 id="10-3-orders">10.3 Orders</h2>
+<p><strong>Customer journey</strong></p>
+<ol><li>The customer opens the order page and chooses a product, quantity and delivery location.</li>
+<li>They provide their name, phone number and optional email and notes.</li>
+<li>The order request is saved to the <code>orders</code> table with a reference such as <code>ORD-1A2B3C4D</code>.</li>
+<li>The customer sees a confirmation explaining that stock, delivery cost and a delivery window will be confirmed before dispatch.</li></ol>
+<p><strong>Staff procedure</strong></p>
+<ol><li>Open <strong>Orders</strong> in the portal and filter by <strong>Pending</strong>.</li>
+<li>Confirm stock availability and the delivery location.</li>
+<li>Calculate the delivered price, including haulage where applicable.</li>
+<li>Contact the customer to confirm the total and the delivery window.</li>
+<li>Set the status to <strong>Confirmed</strong> once the customer agrees.</li>
+<li>Set <strong>Dispatched</strong> when the truck leaves the yard.</li>
+<li>Set <strong>Delivered</strong> after the customer receives the material.</li>
+<li>Set <strong>Cancelled</strong> if the order cannot proceed.</li>
+<li>Record payment arrangements and any special instructions in the internal notes.</li></ol>
+<p><strong>Important:</strong> the portal records a request, not a paid order. Payment is handled through the company&#39;s existing channels and is confirmed by staff. No card details are collected by the website.</p>
+<h2 id="10-4-content-updates">10.4 Content updates</h2>
+<p><strong>Add or edit a product</strong></p>
+<ol><li>Open <strong>Products</strong>.</li>
+<li>Select <strong>Add product</strong> or open an existing item.</li>
+<li>Enter the name, category, description, unit label and price note.</li>
+<li>Add a photo if required, or paste an image path.</li>
+<li>Set the sort order and visibility.</li>
+<li>Save. The public products page reflects the change on the next page load.</li></ol>
+<p><strong>Add a project or testimonial</strong></p>
+<p>Use the same pattern under <strong>Projects</strong> or <strong>Testimonials</strong>. Hidden items remain in the portal but do not appear on the public site.</p>
+<p><strong>Change contact details</strong></p>
+<ol><li>Open <strong>Settings</strong>.</li>
+<li>Update the company name, phone, WhatsApp number, email or address.</li>
+<li>Save.</li>
+<li>Reload the public site to confirm the header, footer, contact page and form confirmations show the new details.</li></ol>
+<h2 id="10-5-staff-account-management">10.5 Staff account management</h2>
+<p><strong>Add a staff member</strong></p>
+<ol><li>Create the user in Supabase <strong>Authentication → Users</strong> with a strong temporary password and <strong>Auto Confirm User</strong> ticked.</li>
+<li>In the Supabase SQL Editor, add the user to the allowlist:</li></ol>
+<pre><code class="language-sql">insert into public.staff (user_id, email)
+select id, email from auth.users
+where lower(email) = lower(&#39;new.staff@example.com&#39;)
+on conflict (user_id) do nothing;</code></pre>
+<ol><li>Ask the staff member to sign in and change their password.</li></ol>
+<p><strong>Remove a staff member</strong></p>
+<pre><code class="language-sql">delete from public.staff where email = &#39;leaving.staff@example.com&#39;;</code></pre>
+<p>Then disable or delete the corresponding Supabase Auth user. Removing the allowlist entry is enough to block portal access, but disabling the auth user is cleaner.</p>
+<p><strong>Reset a password</strong></p>
+<p>Use Supabase <strong>Authentication → Users</strong> to send a reset or set a new password. Passwords are never stored in the website files.</p>
+<hr>
+<h1 id="11-security-features">11. Security Features</h1>
+<p>Security is enforced in the database, not only in the browser.</p>
+<table><thead><tr><th>Control</th><th>What it means in practice</th></tr></thead><tbody><tr><td>Staff sign-in</td><td>A valid Supabase Auth email and password is required for the portal</td></tr>
+<tr><td>Staff allowlist</td><td>Even a valid account cannot read data unless it appears in the <code>staff</code> table</td></tr>
+<tr><td>Row Level Security</td><td>Every table has rules that restrict which rows each user type can see or change</td></tr>
+<tr><td>Insert-only public forms</td><td>Visitors can submit enquiries but cannot read them back or change them</td></tr>
+<tr><td>Column-limited inserts</td><td>Public submissions cannot set status, admin notes or timestamps</td></tr>
+<tr><td>Staff-only content changes</td><td>Products, projects and testimonials can only be changed by allowlisted staff</td></tr>
+<tr><td>Staff-only uploads</td><td>Only staff can add or delete stored images</td></tr>
+<tr><td>Public key, not secret key</td><td>The browser holds the publishable key; the powerful <code>service_role</code> key is never shipped</td></tr>
+<tr><td>HTTPS</td><td>GitHub Pages and Supabase encrypt traffic in transit</td></tr>
+<tr><td>Admin privacy</td><td>The portal is excluded from search engines with <code>noindex, nofollow</code></td></tr>
+<tr><td>Login audit</td><td>Successful sign-ins, sign-outs and failed attempts are recorded</td></tr>
+<tr><td>Least privilege</td><td>Staff can edit their own profile but cannot change their own role or email through the portal</td></tr></tbody></table>
+<p><strong>Staff responsibilities</strong></p>
+<ul><li>Use a strong, unique password and never share it.</li>
+<li>Do not leave a signed-in portal open on a shared computer.</li>
+<li>Remove access immediately when a staff member leaves or changes role.</li>
+<li>Do not send screenshots of customer data to unapproved groups.</li>
+<li>Do not paste the <code>service_role</code> key, database password or <code>.env</code> contents into chat, email or code repositories.</li>
+<li>Report suspected unauthorised access to management and the developer immediately.</li></ul>
+<p><strong>If a password is compromised</strong></p>
+<ol><li>Reset the password in Supabase Authentication.</li>
+<li>Remove the staff allowlist entry if the account is no longer trusted.</li>
+<li>Review <strong>Login activity</strong> for unexpected sign-ins.</li>
+<li>Check recent enquiry and content changes for tampering.</li>
+<li>If the publishable key is rotated, rebuild and republish the site.</li></ol>
+<p><strong>Recommendations for the next phase</strong></p>
+<ul><li>Turn on multi-factor authentication for Supabase and GitHub accounts.</li>
+<li>Add CAPTCHA or rate limiting if form spam becomes a problem.</li>
+<li>Keep public sign-ups disabled.</li>
+<li>Review staff access quarterly.</li>
+<li>Consider a privacy notice explaining how enquiry data is used and retained.</li></ul>
+<hr>
+<h1 id="12-storage-buckets">12. Storage Buckets</h1>
+<p>Images are stored in Supabase Storage rather than inside the website files. This keeps the site small and lets staff upload photos without a developer.</p>
+<table><thead><tr><th>Bucket</th><th>Used for</th><th>Public read</th><th>Upload access</th><th>Size limit</th><th>File types</th></tr></thead><tbody><tr><td><code>product-images</code></td><td>Product photographs</td><td>Yes</td><td>Staff only</td><td>5 MB</td><td>JPG, PNG, WebP, AVIF</td></tr>
+<tr><td><code>project-images</code></td><td>Project cover photographs</td><td>Yes</td><td>Staff only</td><td>5 MB</td><td>JPG, PNG, WebP, AVIF</td></tr>
+<tr><td><code>gallery-images</code></td><td>Additional project gallery photographs</td><td>Yes</td><td>Staff only</td><td>5 MB</td><td>JPG, PNG, WebP, AVIF</td></tr>
+<tr><td><code>staff-avatars</code></td><td>Staff profile photographs</td><td>Yes</td><td>Staff only</td><td>5 MB</td><td>JPG, PNG, WebP, AVIF</td></tr></tbody></table>
+<p><strong>Why public read?</strong></p>
+<p>The images are marketing photographs intended for the public website. Public read makes them fast to display and easy to cache. Upload, replacement and deletion remain restricted to staff.</p>
+<p><strong>Image guidance</strong></p>
+<ul><li>Use landscape images for products and projects, roughly 1600 × 1000 pixels.</li>
+<li>Use a square image for staff profile photos, roughly 600 × 600 pixels.</li>
+<li>Compress before uploading; a good target is under 300–500 KB.</li>
+<li>Use descriptive filenames such as <code>sharp-sand-yard.jpg</code>.</li>
+<li>Avoid spaces and special characters in filenames; the portal sanitises names automatically.</li>
+<li>Do not upload images you do not have permission to use.</li></ul>
+<p><strong>Deleting images</strong></p>
+<p>Deleting an image that is still referenced by a product or project will leave a broken image on the public site. Replace the photo first, then remove the old file if it is no longer used.</p>
+<hr>
+<h1 id="13-environment-variables">13. Environment Variables</h1>
+<p>Environment variables are settings kept outside the code so that credentials are not hard-coded into pages.</p>
+<table><thead><tr><th>Variable</th><th>Required</th><th>Purpose</th></tr></thead><tbody><tr><td><code>SUPABASE_URL</code></td><td>Yes</td><td>The address of the Supabase project, for example <code>https://your-project.supabase.co</code></td></tr>
+<tr><td><code>SUPABASE_ANON_KEY</code></td><td>Yes</td><td>The publishable key used by the browser; safe to expose because RLS protects the data</td></tr>
+<tr><td><code>ADMIN_PASSWORD</code></td><td>No</td><td>Password for the optional Node news server; not used by GitHub Pages</td></tr>
+<tr><td><code>PORT</code></td><td>No</td><td>Port for the optional Node server; defaults to 3000</td></tr></tbody></table>
+<p><strong>How the values reach the website</strong></p>
+<ol><li>Values are stored locally in <code>.env</code>.</li>
+<li><code>npm run build</code> reads <code>.env</code> and writes <code>js/config.js</code>.</li>
+<li>The generated bundle and configuration are committed and published.</li>
+<li>GitHub Actions can optionally regenerate the configuration from repository secrets.</li></ol>
+<p><strong>Rules</strong></p>
+<ul><li><code>.env</code> is excluded from Git and must never be committed.</li>
+<li>Only the publishable key belongs in browser code.</li>
+<li>Never put the <code>service_role</code> key, database password or Supabase access token in the repository.</li>
+<li>If a key is rotated, update <code>.env</code>, run <code>npm run build</code> and republish.</li></ul>
+<p><strong>Who manages what</strong></p>
+<table><thead><tr><th>Value</th><th>Owner</th></tr></thead><tbody><tr><td>Supabase project URL and publishable key</td><td>Developer, with company access</td></tr>
+<tr><td>Supabase account and billing</td><td>Company</td></tr>
+<tr><td>GitHub repository and Actions secrets</td><td>Company or developer, with company ownership</td></tr>
+<tr><td>Custom domain DNS</td><td>Company domain administrator</td></tr>
+<tr><td>Staff email addresses and passwords</td><td>Company management</td></tr></tbody></table>
+<hr>
+<h1 id="14-deployment-setup">14. Deployment Setup</h1>
+<h2 id="14-1-how-the-live-site-is-published">14.1 How the live site is published</h2>
+<p>The live site is hosted on GitHub Pages and deployed automatically by GitHub Actions.</p>
+<ol><li>An approved change is committed and pushed to the <code>main</code> branch.</li>
+<li>GitHub Actions installs dependencies, optionally rebuilds the Supabase configuration from repository secrets, and runs the verification script.</li>
+<li>The workflow copies only the public static files into a deployment folder.</li>
+<li>GitHub Pages publishes the folder and serves it over HTTPS.</li>
+<li>The deployment usually finishes within one to two minutes.</li></ol>
+<p><strong>Live addresses</strong></p>
+<ul><li>Website: https://theodoreweto.github.io/dk-agbo-construction/</li>
+<li>Staff portal: https://theodoreweto.github.io/dk-agbo-construction/admin.html</li>
+<li>Repository: https://github.com/theodoreweto/dk-agbo-construction</li></ul>
+<h2 id="14-2-publishing-routine-content-changes">14.2 Publishing routine content changes</h2>
+<p>Routine changes do <strong>not</strong> require a deployment:</p>
+<ul><li>New products, projects and testimonials</li>
+<li>Contact-detail changes</li>
+<li>Enquiry status updates</li>
+<li>Staff profile changes</li></ul>
+<p>These are saved directly to Supabase and appear on the next page load.</p>
+<h2 id="14-3-publishing-code-changes">14.3 Publishing code changes</h2>
+<ol><li>Make and test the change locally.</li>
+<li>Run <code>npm run build</code> and <code>npm run check</code>.</li>
+<li>Commit with a clear message.</li>
+<li>Push to <code>main</code>.</li>
+<li>Open <strong>Actions → Deploy to GitHub Pages</strong> and confirm the run succeeds.</li>
+<li>Hard-refresh the live site and test the changed page.</li></ol>
+<h2 id="14-4-checking-a-deployment">14.4 Checking a deployment</h2>
+<ul><li>The Actions run shows a green tick and a completed deployment.</li>
+<li>The live page loads without console errors.</li>
+<li>Forms still submit and the staff portal still signs in.</li>
+<li>The footer year and contact details are correct.</li>
+<li>Test on a phone as well as a desktop.</li></ul>
+<h2 id="14-5-rolling-back">14.5 Rolling back</h2>
+<p>If a code change causes a problem:</p>
+<ol><li>Revert the commit in Git, or use GitHub&#39;s <strong>Revert</strong> button.</li>
+<li>Push the revert to <code>main</code>.</li>
+<li>Wait for the new deployment to finish.</li>
+<li>Confirm the previous behaviour is restored.</li></ol>
+<p>Database changes are separate. Do not delete tables or columns to &quot;roll back&quot; a deployment; restore from a backup or apply a targeted SQL fix.</p>
+<h2 id="14-6-connecting-a-custom-domain">14.6 Connecting a custom domain</h2>
+<p>The current address is a GitHub Pages preview. To use <code>www.dkagboconstruction.com</code>:</p>
+<ol><li>Add the domain in the GitHub repository&#39;s <strong>Settings → Pages → Custom domain</strong>.</li>
+<li>Create the DNS records requested by GitHub, normally a <code>CNAME</code> for <code>www</code> and <code>A</code>/<code>AAAA</code> records for the apex domain.</li>
+<li>Enable <strong>Enforce HTTPS</strong> once the certificate is issued.</li>
+<li>Update canonical URLs, Open Graph URLs, <code>sitemap.xml</code> and <code>robots.txt</code> to the new domain.</li>
+<li>Resubmit the sitemap in Google Search Console.</li>
+<li>Keep the old preview address working or redirect it.</li></ol>
+<h2 id="14-7-alternative-hosting">14.7 Alternative hosting</h2>
+<p>A <code>netlify.toml</code> file is included. Netlify can deploy the repository with no build step and provides the configured security headers and pretty URLs. The same static files can also be hosted on Cloudflare Pages, Vercel or traditional shared hosting. The Supabase backend does not need to move.</p>
+<hr>
+<h1 id="15-maintenance-guide">15. Maintenance Guide</h1>
+<h2 id="15-1-routine-schedule">15.1 Routine schedule</h2>
+<table><thead><tr><th>Frequency</th><th>Tasks</th></tr></thead><tbody><tr><td>Daily</td><td>Check new quote, order and message counts; respond to urgent enquiries; confirm today&#39;s dispatches</td></tr>
+<tr><td>Weekly</td><td>Review open quotes and pending orders; update statuses; check that product availability is accurate</td></tr>
+<tr><td>Monthly</td><td>Review website content for outdated prices or projects; export an enquiry backup; check login activity for unexpected access</td></tr>
+<tr><td>Quarterly</td><td>Review staff access; update the staff allowlist; check dependencies and browser compatibility; review image sizes and page speed</td></tr>
+<tr><td>Annually</td><td>Renew the domain and hosting accounts; review privacy and data-retention practices; plan content and feature improvements</td></tr></tbody></table>
+<h2 id="15-2-common-tasks">15.2 Common tasks</h2>
+<table><thead><tr><th>Task</th><th>Where</th></tr></thead><tbody><tr><td>Read and respond to an enquiry</td><td>Portal → All requests / Quotes / Orders / Messages</td></tr>
+<tr><td>Add a product</td><td>Portal → Products → Add product</td></tr>
+<tr><td>Hide a product temporarily</td><td>Portal → Products → Edit → set inactive</td></tr>
+<tr><td>Add a project</td><td>Portal → Projects → Add project</td></tr>
+<tr><td>Add a testimonial</td><td>Portal → Testimonials → Add testimonial</td></tr>
+<tr><td>Change phone, WhatsApp, email or address</td><td>Portal → Settings</td></tr>
+<tr><td>Update your name, title, phone, bio or photo</td><td>Portal → My profile</td></tr>
+<tr><td>See who signed in</td><td>Portal → Login activity</td></tr>
+<tr><td>Add or remove staff access</td><td>Supabase Authentication + <code>staff</code> table SQL</td></tr>
+<tr><td>Export enquiry data</td><td>Supabase → Table Editor → Export CSV</td></tr>
+<tr><td>Change a password</td><td>Supabase Authentication → Users</td></tr></tbody></table>
+<h2 id="15-3-troubleshooting">15.3 Troubleshooting</h2>
+<table><thead><tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr></thead><tbody><tr><td>A form shows an error</td><td>Network problem, database permission or validation issue</td><td>Check the connection, retry, and use the WhatsApp fallback; if it persists, ask the developer to check Supabase logs</td></tr>
+<tr><td>Settings shows a missing <code>company_settings</code> table</td><td><code>supabase/admin.sql</code> has not been run</td><td>Run the file in the Supabase SQL Editor and reload</td></tr>
+<tr><td>Login activity is empty</td><td>The audit table has not been created, or no one has signed in since setup</td><td>Run <code>supabase/admin.sql</code>; sign out and back in to generate an event</td></tr>
+<tr><td>The portal will not sign in</td><td>Wrong password, unconfirmed email, or account not on the allowlist</td><td>Reset the password in Supabase; confirm the email; check the <code>staff</code> table</td></tr>
+<tr><td>Uploaded image does not show</td><td>File too large, unsupported type, or storage policy problem</td><td>Use JPG/PNG/WebP/AVIF under 5 MB; confirm you are signed in as staff</td></tr>
+<tr><td>A content change is not visible</td><td>Browser cache or the item is hidden</td><td>Hard-refresh; confirm the item is active and saved</td></tr>
+<tr><td>A new page address returns 404</td><td>Static hosts do not rewrite unknown paths</td><td>Use the <code>.html</code> address, or configure a rewrite/host rule</td></tr>
+<tr><td>The site looks unstyled</td><td>CSS failed to load or a deployment is incomplete</td><td>Check the Actions run, hard-refresh, and confirm the CSS files were published</td></tr>
+<tr><td>Changes disappeared after a redeploy</td><td>The change was made in a generated file rather than the source</td><td>Reapply the change in the source files and rebuild</td></tr></tbody></table>
+<h2 id="15-4-backups">15.4 Backups</h2>
+<ul><li>Supabase provides database backups depending on the plan. Confirm the retention period.</li>
+<li>Export the <code>quotes</code>, <code>orders</code>, <code>contacts</code>, <code>products</code>, <code>projects</code> and <code>testimonials</code> tables to CSV monthly and store them securely.</li>
+<li>Keep a copy of uploaded images outside Supabase.</li>
+<li>Keep the Git repository as the source of truth for code and SQL.</li>
+<li>Test a restore before relying on it.</li></ul>
+<h2 id="15-5-account-and-access-hygiene">15.5 Account and access hygiene</h2>
+<ul><li>Keep the Supabase owner account under company control.</li>
+<li>Use a shared operations mailbox or password manager for business credentials.</li>
+<li>Do not share individual staff passwords.</li>
+<li>Remove access on the same day a staff member leaves.</li>
+<li>Review GitHub and Supabase collaborator lists quarterly.</li>
+<li>Keep the domain registrar contact details current.</li></ul>
+<hr>
+<h1 id="16-future-enhancements">16. Future Enhancements</h1>
+<p>The current system is a solid foundation. The following improvements are recommended in priority order.</p>
+<table><thead><tr><th>Priority</th><th>Enhancement</th><th>Benefit</th></tr></thead><tbody><tr><td>High</td><td>Custom domain and updated SEO metadata</td><td>Professional address, better search visibility and consistent links</td></tr>
+<tr><td>High</td><td>Email or SMS notification on new enquiry</td><td>Faster response without staff checking the portal</td></tr>
+<tr><td>High</td><td>Privacy notice and consent wording</td><td>Clearer compliance with data-protection expectations</td></tr>
+<tr><td>Medium</td><td>WhatsApp Business API integration</td><td>Reliable automated acknowledgement and templated replies</td></tr>
+<tr><td>Medium</td><td>Online payments via Paystack or Hubtel</td><td>Deposit collection and faster order confirmation</td></tr>
+<tr><td>Medium</td><td>Delivery-fee calculator by region and load size</td><td>Fewer manual price conversations</td></tr>
+<tr><td>Medium</td><td>Move News &amp; Updates into the staff portal</td><td>One place to manage all public content</td></tr>
+<tr><td>Medium</td><td>CAPTCHA and rate limiting on public forms</td><td>Reduced spam and abuse</td></tr>
+<tr><td>Medium</td><td>Image compression and modern formats on upload</td><td>Faster pages on mobile data</td></tr>
+<tr><td>Low</td><td>Customer order tracking</td><td>Status updates without phone calls</td></tr>
+<tr><td>Low</td><td>Inventory and stock levels</td><td>Prevent overselling and manual stock checks</td></tr>
+<tr><td>Low</td><td>Analytics and conversion tracking</td><td>Understand which pages and products generate enquiries</td></tr>
+<tr><td>Low</td><td>Progressive web app and offline catalogue</td><td>Better experience on unreliable connections</td></tr>
+<tr><td>Low</td><td>Twi, Ewe or Dagbani language options</td><td>Reach more local customers</td></tr>
+<tr><td>Low</td><td>Automated end-to-end tests</td><td>Safer future changes</td></tr>
+<tr><td>Low</td><td>Accessibility audit and improvements</td><td>Wider usability and public-sector readiness</td></tr></tbody></table>
+<p><strong>Recommended 30/60/90-day plan</strong></p>
+<ul><li><strong>First 30 days:</strong> connect the custom domain, confirm backups, train staff on the portal, and add a privacy notice.</li>
+<li><strong>Next 60 days:</strong> add enquiry email notifications, review enquiry response times, and refresh photography.</li>
+<li><strong>Next 90 days:</strong> evaluate online payments, delivery pricing and a CAPTCHA service based on actual enquiry volume.</li></ul>
+<hr>
+<h1 id="17-testing-performed">17. Testing Performed</h1>
+<table><thead><tr><th>Area</th><th>Method</th><th>Result</th></tr></thead><tbody><tr><td>Type safety</td><td>TypeScript compiler check on the source</td><td>Passed</td></tr>
+<tr><td>Production build</td><td>esbuild build of the public and admin bundles</td><td>Passed</td></tr>
+<tr><td>Integration checks</td><td>Automated script verifying SQL, forms, bundles, dashboard wiring and settings</td><td>Passed</td></tr>
+<tr><td>Page loading</td><td>Manual checks of every public page on desktop and mobile widths</td><td>Passed</td></tr>
+<tr><td>Navigation</td><td>Header, mobile drawer, footer and in-page links</td><td>Passed</td></tr>
+<tr><td>Forms</td><td>Validation, loading state, success message, reference number, duplicate guard and WhatsApp handoff</td><td>Passed</td></tr>
+<tr><td>Database writes</td><td>Test quote, order and contact submissions reviewed in Supabase</td><td>Passed</td></tr>
+<tr><td>Staff authentication</td><td>Sign-in, session persistence, sign-out and unauthorised-account rejection</td><td>Passed</td></tr>
+<tr><td>Enquiry management</td><td>Search, filters, status changes, internal notes and delete</td><td>Passed</td></tr>
+<tr><td>Catalogue management</td><td>Create, edit, hide/show and delete for products, projects and testimonials</td><td>Passed</td></tr>
+<tr><td>Image upload</td><td>File type and size validation, upload and public display</td><td>Passed</td></tr>
+<tr><td>Company settings</td><td>Save and public hydration of phone, WhatsApp, email and address</td><td>Passed</td></tr>
+<tr><td>Responsive layout</td><td>Phone, tablet and desktop breakpoints, including the admin sidebar</td><td>Passed</td></tr>
+<tr><td>Deployment</td><td>GitHub Actions run, live asset verification and cache-busting refresh</td><td>Passed</td></tr>
+<tr><td>Image licensing</td><td>Credits page and image attribution reviewed</td><td>Passed</td></tr></tbody></table>
+<p><strong>Testing limitations</strong></p>
+<ul><li>There is no automated browser end-to-end test suite yet.</li>
+<li>No formal load or penetration test has been performed.</li>
+<li>Accessibility was reviewed at a practical level, not audited against WCAG.</li>
+<li>Payment and courier integrations are out of scope and untested.</li>
+<li>Email deliverability is not applicable because the site does not send email itself.</li></ul>
+<p><strong>Recommended ongoing checks</strong></p>
+<ul><li>Re-run <code>npm run build</code> and <code>npm run check</code> before every code deployment.</li>
+<li>Test one real enquiry after any form, database or hosting change.</li>
+<li>Check the staff portal on a phone after any admin CSS change.</li>
+<li>Review the browser console after a deployment.</li></ul>
+<hr>
+<h1 id="18-screenshots">18. Screenshots</h1>
+<p>Screenshots are not bundled with this document because they date quickly. Capture the following set during handover and store the images with the project records.</p>
+<table><thead><tr><th>ID</th><th>Screenshot</th><th>Suggested filename</th></tr></thead><tbody><tr><td>S01</td><td>Homepage hero on desktop</td><td>01-home-desktop.png</td></tr>
+<tr><td>S02</td><td>Homepage on a mobile phone</td><td>02-home-mobile.png</td></tr>
+<tr><td>S03</td><td>Mobile navigation drawer open</td><td>03-mobile-menu.png</td></tr>
+<tr><td>S04</td><td>Services page</td><td>04-services.png</td></tr>
+<tr><td>S05</td><td>Products catalogue with filters</td><td>05-products.png</td></tr>
+<tr><td>S06</td><td>Projects gallery and lightbox</td><td>06-projects.png</td></tr>
+<tr><td>S07</td><td>News &amp; Updates feed</td><td>07-updates.png</td></tr>
+<tr><td>S08</td><td>Quote request form</td><td>08-quote-form.png</td></tr>
+<tr><td>S09</td><td>Quote success message with reference</td><td>09-quote-success.png</td></tr>
+<tr><td>S10</td><td>Order request form</td><td>10-order-form.png</td></tr>
+<tr><td>S11</td><td>Contact page with details and map</td><td>11-contact.png</td></tr>
+<tr><td>S12</td><td>Staff sign-in screen</td><td>12-admin-login.png</td></tr>
+<tr><td>S13</td><td>Dashboard overview</td><td>13-admin-overview.png</td></tr>
+<tr><td>S14</td><td>All requests inbox</td><td>14-admin-requests.png</td></tr>
+<tr><td>S15</td><td>Enquiry detail with status and notes</td><td>15-admin-request-detail.png</td></tr>
+<tr><td>S16</td><td>Products editor</td><td>16-admin-products.png</td></tr>
+<tr><td>S17</td><td>Project editor with image upload</td><td>17-admin-project-editor.png</td></tr>
+<tr><td>S18</td><td>Company settings page</td><td>18-admin-settings.png</td></tr>
+<tr><td>S19</td><td>Staff profile page</td><td>19-admin-profile.png</td></tr>
+<tr><td>S20</td><td>Login activity page</td><td>20-admin-activity.png</td></tr>
+<tr><td>S21</td><td>Supabase table editor showing enquiries</td><td>21-supabase-tables.png</td></tr>
+<tr><td>S22</td><td>Supabase storage buckets</td><td>22-supabase-storage.png</td></tr>
+<tr><td>S23</td><td>GitHub Actions successful deployment</td><td>23-github-actions.png</td></tr>
+<tr><td>S24</td><td>Live site on a phone after deployment</td><td>24-live-mobile.png</td></tr></tbody></table>
+<p><strong>Capture guidance</strong></p>
+<ul><li>Use a clean browser window without personal tabs or bookmarks.</li>
+<li>Use a desktop width of about 1440 pixels and a phone width of about 390 pixels.</li>
+<li>Hide or blur real customer names, phone numbers and email addresses in any screenshot used for training or public documentation.</li>
+<li>Capture the success state as well as the form, because it demonstrates the reference-number experience.</li>
+<li>Store originals in a shared company folder, not only on one laptop.</li></ul>
+<hr>
+<h1 id="19-technical-challenges-and-solutions">19. Technical Challenges and Solutions</h1>
+<table><thead><tr><th>Challenge</th><th>Solution</th><th>Benefit</th></tr></thead><tbody><tr><td>Static hosting cannot run a traditional server</td><td>Paired the static site with Supabase for database, authentication and storage</td><td>Low hosting cost and no server maintenance</td></tr>
+<tr><td>A public browser key could expose data</td><td>Relied on Row Level Security and a staff allowlist; never shipped the <code>service_role</code> key</td><td>Safe public deployment</td></tr>
+<tr><td>Public forms needed to save records without reading them back</td><td>The browser generates the record ID before inserting, so no read permission is required</td><td>Enquiries are private by default</td></tr>
+<tr><td>Anonymous users could set internal fields</td><td>Limited insert grants to customer-facing columns only</td><td>Statuses and internal notes stay under staff control</td></tr>
+<tr><td>The site needed to work even if the database was unavailable</td><td>Kept the original static content and WhatsApp form flow as a fallback</td><td>The marketing site never goes blank</td></tr>
+<tr><td>No server-side email delivery</td><td>Added WhatsApp and email shortcuts with a prefilled message</td><td>Immediate, low-cost follow-up without an email service</td></tr>
+<tr><td>The logo had transparent padding and looked small</td><td>Cropped the asset to its visible content and increased the displayed height</td><td>A clear, confident brand mark in the header</td></tr>
+<tr><td>Sidebar text looked tall and condensed</td><td>Switched the menu to a normal-width typeface, removed all-caps tracking and relaxed line height</td><td>More comfortable reading, especially on phones</td></tr>
+<tr><td>The legacy news editor overlapped with the new portal</td><td>Kept the news feed as a separate optional feature and made the Supabase portal the primary admin tool</td><td>Clear separation of responsibilities</td></tr>
+<tr><td>GitHub Pages serves the site from a subfolder</td><td>Used relative paths throughout and verified the deployed assets</td><td>The preview address works without rewrite rules</td></tr>
+<tr><td>Content edits could be lost between deployments</td><td>Stored content in the database, not in generated files</td><td>Deployments no longer overwrite catalogue changes</td></tr>
+<tr><td>Contact details appeared in many places</td><td>Centralised them in <code>company_settings</code> and hydrated the public pages at load time</td><td>One edit updates the whole site</td></tr></tbody></table>
+<hr>
+<h1 id="20-conclusion">20. Conclusion</h1>
+<p>DK Agbo Construction Ltd now has a professional, mobile-friendly website backed by a secure staff portal and a managed cloud database. The public site presents the company&#39;s services, products, projects and contact details, and it captures quote, order and contact enquiries in a single inbox. Authorised staff can manage enquiries and website content without editing code.</p>
+<p>The system is deliberately simple to operate. Content lives in Supabase, code lives in GitHub, and publishing is automated. This separation means routine updates do not require a deployment, while code changes remain traceable and reversible.</p>
+<p><strong>Before the handover is complete, confirm the following:</strong></p>
+<ul><li>The Supabase project is owned by the company and the owner credentials are stored safely.</li>
+<li><code>supabase/schema.sql</code>, <code>supabase/seed.sql</code> and <code>supabase/admin.sql</code> have all been run.</li>
+<li>At least one staff account can sign in and see the dashboard.</li>
+<li>Settings shows the correct phone, WhatsApp, email and address.</li>
+<li>A test quote, order and message each appear in the portal.</li>
+<li>Public sign-ups are disabled in Supabase.</li>
+<li>The GitHub repository and Actions workflow are under company control.</li>
+<li>Backup and staff-access responsibilities have been assigned.</li>
+<li>The screenshot set has been captured and stored.</li>
+<li>Staff have received a short walkthrough of the portal.</li></ul>
+<p><strong>Handover sign-off</strong></p>
+<table><thead><tr><th>Role</th><th>Name</th><th>Signature</th><th>Date</th></tr></thead><tbody><tr><td>Company representative</td><td></td><td></td><td></td></tr>
+<tr><td>Operations lead</td><td></td><td></td><td></td></tr>
+<tr><td>Developer / maintainer</td><td></td><td></td><td></td></tr></tbody></table>
+<p><strong>Acknowledgement</strong></p>
+<p>The company confirms that it has received the website, staff portal, database setup scripts, deployment configuration and documentation, and that the responsibilities for accounts, backups, staff access and content have been explained.</p>
+<hr>
+<h1 id="appendix-a-glossary">Appendix A — Glossary</h1>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Static site</td><td>A website made of fixed files that are delivered to the browser without a running application server</td></tr>
+<tr><td>GitHub Pages</td><td>A free hosting service that publishes files from a GitHub repository</td></tr>
+<tr><td>GitHub Actions</td><td>Automation that builds, checks and deploys the site when code changes</td></tr>
+<tr><td>Supabase</td><td>A managed backend providing a Postgres database, authentication, storage and an API</td></tr>
+<tr><td>Postgres</td><td>A widely used relational database</td></tr>
+<tr><td>Row Level Security</td><td>Database rules that limit which rows a user can read or change</td></tr>
+<tr><td>RLS policy</td><td>A specific rule attached to a table</td></tr>
+<tr><td>Publishable key</td><td>A public browser key that identifies the Supabase project; safe to expose when RLS is configured</td></tr>
+<tr><td><code>service_role</code> key</td><td>A powerful secret key that bypasses RLS; never used in the browser</td></tr>
+<tr><td>Storage bucket</td><td>A folder-like container for files in Supabase Storage</td></tr>
+<tr><td>Environment variable</td><td>A configuration value kept outside the source code</td></tr>
+<tr><td>Deployment</td><td>The process of publishing a new version of the site</td></tr>
+<tr><td>Commit</td><td>A saved change in Git</td></tr>
+<tr><td>Repository</td><td>The Git project containing the code and its history</td></tr>
+<tr><td>Hard refresh</td><td>Reloading a page while bypassing the browser cache, usually Ctrl + F5 or Cmd + Shift + R</td></tr>
+<tr><td>404</td><td>The response code for a page that does not exist</td></tr></tbody></table>
+<h1 id="appendix-b-handover-checklist">Appendix B — Handover Checklist</h1>
+<table><thead><tr><th>Done</th><th>Item</th></tr></thead><tbody><tr><td>☐</td><td>Company owns the Supabase project, GitHub repository and domain</td></tr>
+<tr><td>☐</td><td>All three SQL scripts have been run successfully</td></tr>
+<tr><td>☐</td><td>Staff accounts created and added to the allowlist</td></tr>
+<tr><td>☐</td><td>Public sign-ups disabled</td></tr>
+<tr><td>☐</td><td>Test enquiries received in the portal</td></tr>
+<tr><td>☐</td><td>Company settings verified on the live site</td></tr>
+<tr><td>☐</td><td>Backup process agreed and tested</td></tr>
+<tr><td>☐</td><td>Staff trained on enquiries, content and settings</td></tr>
+<tr><td>☐</td><td>Screenshot set captured</td></tr>
+<tr><td>☐</td><td>Custom domain decision recorded</td></tr>
+<tr><td>☐</td><td>Support and escalation contacts exchanged</td></tr>
+<tr><td>☐</td><td>This document reviewed and signed</td></tr></tbody></table>
+<h1 id="appendix-c-key-contacts">Appendix C — Key Contacts</h1>
+<table><thead><tr><th>Role</th><th>Responsibility</th><th>Contact</th></tr></thead><tbody><tr><td>Company owner / management</td><td>Business decisions, account ownership, staff access approval</td><td></td></tr>
+<tr><td>Operations / dispatch</td><td>Enquiry response, order confirmation, delivery</td><td>+233 55 323 0369</td></tr>
+<tr><td>Website maintainer</td><td>Code changes, deployment, technical support</td><td></td></tr>
+<tr><td>Supabase account owner</td><td>Database billing, backups, project settings</td><td></td></tr>
+<tr><td>Domain administrator</td><td>DNS and domain renewal</td><td></td></tr></tbody></table>
+</main>
+</body>
+</html>

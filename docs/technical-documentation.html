@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical Documentation — DK Agbo Construction Ltd</title>
+<meta name="description" content="Architecture, schema, security model, build pipeline and maintenance reference for developers">
+<style>
+:root {
+  --ink: #1f2933;
+  --muted: #52606d;
+  --line: #d9e2ec;
+  --soft: #f5f7fa;
+  --accent: #0f766e;
+  --accent-soft: #0f766e12;
+  --dark: #101820;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.6pt;
+  line-height: 1.58;
+  color: var(--ink);
+  background: #fff;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p { margin: 0 0 9pt; }
+strong { color: #111827; }
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #111827;
+  line-height: 1.2;
+  break-after: avoid;
+}
+h1 {
+  font-size: 21pt;
+  margin: 0 0 14pt;
+  padding-bottom: 7pt;
+  border-bottom: 2.5pt solid var(--accent);
+  break-before: page;
+}
+h2 { font-size: 13.5pt; margin: 22pt 0 7pt; color: var(--accent); }
+h3 { font-size: 11.4pt; margin: 15pt 0 5pt; }
+h4 { font-size: 10.6pt; margin: 12pt 0 4pt; }
+hr { border: 0; border-top: 1pt solid var(--line); margin: 18pt 0; }
+ul, ol { margin: 0 0 10pt; padding-left: 18pt; }
+li { margin: 0 0 3.5pt; }
+blockquote {
+  margin: 12pt 0;
+  padding: 9pt 12pt;
+  background: var(--accent-soft);
+  border-left: 3pt solid var(--accent);
+  color: #3e4c59;
+  break-inside: avoid;
+}
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: Consolas, "SFMono-Regular", "Liberation Mono", monospace;
+  font-size: 0.88em;
+  background: #eef2f6;
+  padding: 1pt 3pt;
+  border-radius: 2pt;
+}
+pre {
+  margin: 10pt 0 12pt;
+  padding: 10pt 12pt;
+  background: var(--soft);
+  border: 0.8pt solid var(--line);
+  border-left: 3pt solid var(--accent);
+  border-radius: 3pt;
+  overflow: visible;
+  white-space: pre-wrap;
+  word-break: normal;
+  break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 8.5pt;
+  line-height: 1.42;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10pt 0 14pt;
+  font-size: 9.25pt;
+  line-height: 1.4;
+}
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td {
+  border: 0.7pt solid var(--line);
+  padding: 5pt 6.5pt;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #eef2f6;
+  color: #111827;
+  font-weight: 600;
+}
+tbody tr:nth-child(even) td { background: #fafbfc; }
+.page-break { break-after: page; }
+
+/* Cover */
+.cover {
+  min-height: 250mm;
+  border: 1pt solid var(--line);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+  position: relative;
+}
+.cover__band {
+  background: var(--dark);
+  color: #fff;
+  padding: 20mm 18mm 16mm;
+}
+.cover__brand {
+  display: flex;
+  align-items: center;
+  gap: 12pt;
+  margin-bottom: 20mm;
+}
+.cover__brand img {
+  width: 58pt;
+  height: 58pt;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8pt;
+  padding: 5pt;
+}
+.cover__brand-text { font-size: 10pt; letter-spacing: 0.02em; line-height: 1.35; color: #d9e2ec; }
+.cover__brand-text strong { display: block; color: #fff; font-size: 12pt; letter-spacing: 0.04em; }
+.cover__kicker {
+  font-size: 9pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 7mm;
+}
+.cover h1.cover__title {
+  border: 0;
+  padding: 0;
+  margin: 0 0 7mm;
+  color: #fff;
+  font-size: 33pt;
+  line-height: 1.08;
+  break-before: auto;
+}
+.cover__subtitle {
+  font-size: 12pt;
+  line-height: 1.45;
+  color: #cbd5e1;
+  max-width: 135mm;
+  margin: 0;
+}
+.cover__body { padding: 14mm 18mm 0; flex: 1; }
+.cover__meta {
+  width: 100%;
+  font-size: 9.5pt;
+  border-collapse: collapse;
+  margin: 0;
+}
+.cover__meta td {
+  border: 0;
+  border-bottom: 0.7pt solid var(--line);
+  padding: 6pt 0;
+  background: transparent !important;
+}
+.cover__meta td:first-child { width: 42mm; color: var(--muted); }
+.cover__note {
+  margin-top: 10mm;
+  padding: 8pt 10pt;
+  background: var(--soft);
+  border-left: 3pt solid var(--accent);
+  font-size: 9pt;
+  color: var(--muted);
+}
+.cover__footer {
+  padding: 10mm 18mm;
+  font-size: 8.5pt;
+  color: var(--muted);
+  border-top: 0.7pt solid var(--line);
+}
+
+/* Contents */
+.toc-page { padding-top: 2mm; }
+.toc-title {
+  font-size: 19pt;
+  border-bottom: 2.5pt solid var(--accent);
+  padding-bottom: 7pt;
+  margin: 0 0 14pt;
+  break-before: auto;
+}
+.toc { columns: 2; column-gap: 14mm; }
+.toc__item {
+  display: block;
+  color: var(--ink);
+  font-size: 9.2pt;
+  line-height: 1.45;
+  padding: 1.6pt 0;
+  break-inside: avoid;
+}
+.toc__item--h1 { font-weight: 700; margin-top: 5pt; color: #111827; }
+.toc__item--h2 { padding-left: 9pt; color: var(--muted); font-size: 8.7pt; }
+
+/* Report body */
+.doc { counter-reset: none; }
+.doc > h1:first-child { break-before: auto; }
+.doc h1 { page-break-before: always; }
+
+@media screen {
+  body { background: #e9edf2; padding: 24px 12px; }
+  .cover, .toc-page, .doc {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 24px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+    padding: 18mm 18mm 20mm;
+  }
+  .cover { padding: 0; }
+  .cover__body { padding: 14mm 18mm 0; }
+}
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .cover, .toc-page, .doc { width: auto; margin: 0; box-shadow: none; padding: 0; }
+  a { color: var(--ink); }
+  h1 { page-break-before: always; }
+  .doc > h1:first-child { page-break-before: auto; }
+  .cover { page-break-after: always; min-height: auto; }
+  .cover__band { padding: 18mm 16mm 14mm; }
+  .toc-page { page-break-after: always; }
+  pre, blockquote, table, tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover__band">
+    <div class="cover__brand">
+      <img src="../images/dk-agbo-logo.png" alt="DK Agbo Construction Ltd logo">
+      <div class="cover__brand-text">
+        <strong>DK AGBO CONSTRUCTION LTD</strong>
+        Sand winning, blocks, aggregates and haulage
+      </div>
+    </div>
+    <div class="cover__kicker">Technical Documentation</div>
+    <h1 class="cover__title">Website, Database &amp; Deployment</h1>
+    <p class="cover__subtitle">Architecture, schema, security model, build pipeline and maintenance reference for developers</p>
+  </div>
+  <div class="cover__body">
+    <table class="cover__meta">
+      <tr><td>Prepared for</td><td>Developers and technical administrators</td></tr>
+      <tr><td>Document version</td><td>1.0</td></tr>
+      <tr><td>Date</td><td>December 2026</td></tr>
+      <tr><td>Live website</td><td>https://theodoreweto.github.io/dk-agbo-construction/</td></tr>
+      <tr><td>Staff portal</td><td>https://theodoreweto.github.io/dk-agbo-construction/admin.html</td></tr>
+      <tr><td>Repository</td><td>https://github.com/theodoreweto/dk-agbo-construction</td></tr>
+    </table>
+    <div class="cover__note">
+      This report is supplied as part of the project handover. Confidential business and
+      customer information should be handled in line with the company's data-protection practice.
+      Screenshots referenced in the report are captured separately during handover.
+    </div>
+  </div>
+  <div class="cover__footer">
+    DK Agbo Construction Ltd · P.O Box HP 101, Ho · +233 55 323 0369 · jagbo4828@gmail.com
+  </div>
+</section>
+<section class="toc-page">
+  <h2 class="toc-title">Contents</h2>
+  <nav class="toc" aria-label="Table of contents">
+    <a class="toc__item toc__item--h1" href="#document-control">Document Control</a>
+<a class="toc__item toc__item--h1" href="#1-project-overview">1. Project Overview</a>
+<a class="toc__item toc__item--h2" href="#1-1-summary">1.1 Summary</a>
+<a class="toc__item toc__item--h2" href="#1-2-architecture">1.2 Architecture</a>
+<a class="toc__item toc__item--h2" href="#1-3-environments">1.3 Environments</a>
+<a class="toc__item toc__item--h2" href="#1-4-current-status">1.4 Current status</a>
+<a class="toc__item toc__item--h1" href="#2-purpose-of-the-system">2. Purpose of the System</a>
+<a class="toc__item toc__item--h2" href="#2-1-functional-requirements">2.1 Functional requirements</a>
+<a class="toc__item toc__item--h2" href="#2-2-non-functional-requirements">2.2 Non-functional requirements</a>
+<a class="toc__item toc__item--h2" href="#2-3-constraints">2.3 Constraints</a>
+<a class="toc__item toc__item--h1" href="#3-features-implemented">3. Features Implemented</a>
+<a class="toc__item toc__item--h2" href="#3-1-public-site">3.1 Public site</a>
+<a class="toc__item toc__item--h2" href="#3-2-staff-portal">3.2 Staff portal</a>
+<a class="toc__item toc__item--h2" href="#3-3-legacy-and-optional-features">3.3 Legacy and optional features</a>
+<a class="toc__item toc__item--h2" href="#3-4-explicit-non-features">3.4 Explicit non-features</a>
+<a class="toc__item toc__item--h1" href="#4-technology-stack">4. Technology Stack</a>
+<a class="toc__item toc__item--h2" href="#4-1-runtime-and-dependencies">4.1 Runtime and dependencies</a>
+<a class="toc__item toc__item--h2" href="#4-2-why-these-choices">4.2 Why these choices</a>
+<a class="toc__item toc__item--h2" href="#4-3-build-outputs">4.3 Build outputs</a>
+<a class="toc__item toc__item--h2" href="#4-4-configuration-detection">4.4 Configuration detection</a>
+<a class="toc__item toc__item--h1" href="#5-project-structure">5. Project Structure</a>
+<a class="toc__item toc__item--h2" href="#5-1-top-level">5.1 Top level</a>
+<a class="toc__item toc__item--h2" href="#5-2-source-dependency-graph">5.2 Source dependency graph</a>
+<a class="toc__item toc__item--h2" href="#5-3-source-of-truth-rules">5.3 Source-of-truth rules</a>
+<a class="toc__item toc__item--h1" href="#6-database-design">6. Database Design</a>
+<a class="toc__item toc__item--h2" href="#6-1-entity-relationship-model">6.1 Entity relationship model</a>
+<a class="toc__item toc__item--h2" href="#6-2-keys-and-constraints">6.2 Keys and constraints</a>
+<a class="toc__item toc__item--h2" href="#6-3-indexes">6.3 Indexes</a>
+<a class="toc__item toc__item--h2" href="#6-4-triggers-and-helper-functions">6.4 Triggers and helper functions</a>
+<a class="toc__item toc__item--h2" href="#6-5-timestamps-and-ordering">6.5 Timestamps and ordering</a>
+<a class="toc__item toc__item--h2" href="#6-6-data-types">6.6 Data types</a>
+<a class="toc__item toc__item--h1" href="#7-supabase-integration">7. Supabase Integration</a>
+<a class="toc__item toc__item--h2" href="#7-1-client-initialisation">7.1 Client initialisation</a>
+<a class="toc__item toc__item--h2" href="#7-2-service-layer">7.2 Service layer</a>
+<a class="toc__item toc__item--h2" href="#7-3-read-patterns">7.3 Read patterns</a>
+<a class="toc__item toc__item--h2" href="#7-4-write-patterns">7.4 Write patterns</a>
+<a class="toc__item toc__item--h2" href="#7-5-error-handling">7.5 Error handling</a>
+<a class="toc__item toc__item--h2" href="#7-6-fallback-behaviour">7.6 Fallback behaviour</a>
+<a class="toc__item toc__item--h1" href="#8-database-tables-and-their-purpose">8. Database Tables and Their Purpose</a>
+<a class="toc__item toc__item--h2" href="#8-1-quotes">8.1 <code>quotes</code></a>
+<a class="toc__item toc__item--h2" href="#8-2-orders">8.2 <code>orders</code></a>
+<a class="toc__item toc__item--h2" href="#8-3-contacts">8.3 <code>contacts</code></a>
+<a class="toc__item toc__item--h2" href="#8-4-products">8.4 <code>products</code></a>
+<a class="toc__item toc__item--h2" href="#8-5-projects">8.5 <code>projects</code></a>
+<a class="toc__item toc__item--h2" href="#8-6-testimonials">8.6 <code>testimonials</code></a>
+<a class="toc__item toc__item--h2" href="#8-7-staff">8.7 <code>staff</code></a>
+<a class="toc__item toc__item--h2" href="#8-8-company-settings">8.8 <code>company_settings</code></a>
+<a class="toc__item toc__item--h2" href="#8-9-adminloginevents">8.9 <code>admin_login_events</code></a>
+<a class="toc__item toc__item--h1" href="#9-file-and-folder-structure">9. File and Folder Structure</a>
+<a class="toc__item toc__item--h2" href="#9-1-complete-tree">9.1 Complete tree</a>
+<a class="toc__item toc__item--h2" href="#9-2-published-versus-source-only">9.2 Published versus source-only</a>
+<a class="toc__item toc__item--h2" href="#9-3-generated-files">9.3 Generated files</a>
+<a class="toc__item toc__item--h2" href="#9-4-adding-a-page">9.4 Adding a page</a>
+<a class="toc__item toc__item--h1" href="#10-key-user-workflows">10. Key User Workflows</a>
+<a class="toc__item toc__item--h2" href="#10-1-quote-request-sequence">10.1 Quote request sequence</a>
+<a class="toc__item toc__item--h2" href="#10-2-order-request-sequence">10.2 Order request sequence</a>
+<a class="toc__item toc__item--h2" href="#10-3-contact-request-sequence">10.3 Contact request sequence</a>
+<a class="toc__item toc__item--h2" href="#10-4-staff-authentication-flow">10.4 Staff authentication flow</a>
+<a class="toc__item toc__item--h2" href="#10-5-enquiry-management-flow">10.5 Enquiry management flow</a>
+<a class="toc__item toc__item--h2" href="#10-6-catalogue-management-flow">10.6 Catalogue management flow</a>
+<a class="toc__item toc__item--h2" href="#10-7-company-settings-flow">10.7 Company settings flow</a>
+<a class="toc__item toc__item--h2" href="#10-8-login-activity-flow">10.8 Login activity flow</a>
+<a class="toc__item toc__item--h1" href="#11-security-features">11. Security Features</a>
+<a class="toc__item toc__item--h2" href="#11-1-threat-model">11.1 Threat model</a>
+<a class="toc__item toc__item--h2" href="#11-2-authentication-and-session-handling">11.2 Authentication and session handling</a>
+<a class="toc__item toc__item--h2" href="#11-3-row-level-security-matrix">11.3 Row Level Security matrix</a>
+<a class="toc__item toc__item--h2" href="#11-4-grants">11.4 Grants</a>
+<a class="toc__item toc__item--h2" href="#11-5-storage-security">11.5 Storage security</a>
+<a class="toc__item toc__item--h2" href="#11-6-secrets-and-repository-hygiene">11.6 Secrets and repository hygiene</a>
+<a class="toc__item toc__item--h2" href="#11-7-headers-and-transport">11.7 Headers and transport</a>
+<a class="toc__item toc__item--h2" href="#11-8-hardening-recommendations">11.8 Hardening recommendations</a>
+<a class="toc__item toc__item--h1" href="#12-storage-buckets">12. Storage Buckets</a>
+<a class="toc__item toc__item--h2" href="#12-1-configuration">12.1 Configuration</a>
+<a class="toc__item toc__item--h2" href="#12-2-path-convention">12.2 Path convention</a>
+<a class="toc__item toc__item--h2" href="#12-3-upload-validation">12.3 Upload validation</a>
+<a class="toc__item toc__item--h2" href="#12-4-url-resolution">12.4 URL resolution</a>
+<a class="toc__item toc__item--h2" href="#12-5-lifecycle-and-cleanup">12.5 Lifecycle and cleanup</a>
+<a class="toc__item toc__item--h2" href="#12-6-caching">12.6 Caching</a>
+<a class="toc__item toc__item--h1" href="#13-environment-variables">13. Environment Variables</a>
+<a class="toc__item toc__item--h2" href="#13-1-variables">13.1 Variables</a>
+<a class="toc__item toc__item--h2" href="#13-2-precedence">13.2 Precedence</a>
+<a class="toc__item toc__item--h2" href="#13-3-generated-config">13.3 Generated config</a>
+<a class="toc__item toc__item--h2" href="#13-4-github-actions-secrets">13.4 GitHub Actions secrets</a>
+<a class="toc__item toc__item--h2" href="#13-5-rotation-procedure">13.5 Rotation procedure</a>
+<a class="toc__item toc__item--h1" href="#14-deployment-setup">14. Deployment Setup</a>
+<a class="toc__item toc__item--h2" href="#14-1-github-pages-workflow">14.1 GitHub Pages workflow</a>
+<a class="toc__item toc__item--h2" href="#14-2-what-the-check-script-verifies">14.2 What the check script verifies</a>
+<a class="toc__item toc__item--h2" href="#14-3-manual-deployment">14.3 Manual deployment</a>
+<a class="toc__item toc__item--h2" href="#14-4-custom-domain">14.4 Custom domain</a>
+<a class="toc__item toc__item--h2" href="#14-5-netlify-and-cloudflare-pages">14.5 Netlify and Cloudflare Pages</a>
+<a class="toc__item toc__item--h2" href="#14-6-other-static-hosts">14.6 Other static hosts</a>
+<a class="toc__item toc__item--h2" href="#14-7-node-hosting">14.7 Node hosting</a>
+<a class="toc__item toc__item--h2" href="#14-8-rollback">14.8 Rollback</a>
+<a class="toc__item toc__item--h2" href="#14-9-post-deployment-verification">14.9 Post-deployment verification</a>
+<a class="toc__item toc__item--h1" href="#15-maintenance-guide">15. Maintenance Guide</a>
+<a class="toc__item toc__item--h2" href="#15-1-routine-operations">15.1 Routine operations</a>
+<a class="toc__item toc__item--h2" href="#15-2-adding-a-staff-member">15.2 Adding a staff member</a>
+<a class="toc__item toc__item--h2" href="#15-3-removing-a-staff-member">15.3 Removing a staff member</a>
+<a class="toc__item toc__item--h2" href="#15-4-schema-changes">15.4 Schema changes</a>
+<a class="toc__item toc__item--h2" href="#15-5-updating-dependencies">15.5 Updating dependencies</a>
+<a class="toc__item toc__item--h2" href="#15-6-rebuilding-after-credential-changes">15.6 Rebuilding after credential changes</a>
+<a class="toc__item toc__item--h2" href="#15-7-backups-and-restore">15.7 Backups and restore</a>
+<a class="toc__item toc__item--h2" href="#15-8-monitoring">15.8 Monitoring</a>
+<a class="toc__item toc__item--h2" href="#15-9-troubleshooting-reference">15.9 Troubleshooting reference</a>
+<a class="toc__item toc__item--h2" href="#15-10-security-maintenance">15.10 Security maintenance</a>
+<a class="toc__item toc__item--h1" href="#16-future-enhancements">16. Future Enhancements</a>
+<a class="toc__item toc__item--h1" href="#17-testing-performed">17. Testing Performed</a>
+<a class="toc__item toc__item--h2" href="#17-1-automated-checks">17.1 Automated checks</a>
+<a class="toc__item toc__item--h2" href="#17-2-manual-test-matrix">17.2 Manual test matrix</a>
+<a class="toc__item toc__item--h2" href="#17-3-test-data">17.3 Test data</a>
+<a class="toc__item toc__item--h2" href="#17-4-limitations">17.4 Limitations</a>
+<a class="toc__item toc__item--h2" href="#17-5-recommended-automation">17.5 Recommended automation</a>
+<a class="toc__item toc__item--h1" href="#18-screenshots">18. Screenshots</a>
+<a class="toc__item toc__item--h1" href="#19-technical-challenges-and-solutions">19. Technical Challenges and Solutions</a>
+<a class="toc__item toc__item--h2" href="#19-1-static-hosting-with-a-secure-backend">19.1 Static hosting with a secure backend</a>
+<a class="toc__item toc__item--h2" href="#19-2-protecting-a-public-key">19.2 Protecting a public key</a>
+<a class="toc__item toc__item--h2" href="#19-3-public-inserts-without-public-reads">19.3 Public inserts without public reads</a>
+<a class="toc__item toc__item--h2" href="#19-4-preventing-anonymous-users-from-setting-internal-fields">19.4 Preventing anonymous users from setting internal fields</a>
+<a class="toc__item toc__item--h2" href="#19-5-staff-only-access-without-recursive-policies">19.5 Staff-only access without recursive policies</a>
+<a class="toc__item toc__item--h2" href="#19-6-no-server-side-email">19.6 No server-side email</a>
+<a class="toc__item toc__item--h2" href="#19-7-content-fallback">19.7 Content fallback</a>
+<a class="toc__item toc__item--h2" href="#19-8-logo-and-typography-polish">19.8 Logo and typography polish</a>
+<a class="toc__item toc__item--h2" href="#19-9-dual-admin-generations">19.9 Dual admin generations</a>
+<a class="toc__item toc__item--h2" href="#19-10-github-pages-subpath">19.10 GitHub Pages subpath</a>
+<a class="toc__item toc__item--h2" href="#19-11-reproducible-configuration">19.11 Reproducible configuration</a>
+<a class="toc__item toc__item--h2" href="#19-12-schema-drift">19.12 Schema drift</a>
+<a class="toc__item toc__item--h1" href="#20-conclusion">20. Conclusion</a>
+<a class="toc__item toc__item--h1" href="#appendix-a-sql-execution-order-and-verification">Appendix A — SQL Execution Order and Verification</a>
+<a class="toc__item toc__item--h2" href="#a-1-order">A.1 Order</a>
+<a class="toc__item toc__item--h2" href="#a-2-verification-queries">A.2 Verification queries</a>
+<a class="toc__item toc__item--h2" href="#a-3-negative-security-checks">A.3 Negative security checks</a>
+<a class="toc__item toc__item--h1" href="#appendix-b-service-function-reference">Appendix B — Service Function Reference</a>
+<a class="toc__item toc__item--h2" href="#b-1-public-services">B.1 Public services</a>
+<a class="toc__item toc__item--h2" href="#b-2-admin-services">B.2 Admin services</a>
+<a class="toc__item toc__item--h2" href="#b-3-browser-globals">B.3 Browser globals</a>
+<a class="toc__item toc__item--h1" href="#appendix-c-rls-policy-summary">Appendix C — RLS Policy Summary</a>
+<a class="toc__item toc__item--h1" href="#appendix-d-glossary">Appendix D — Glossary</a>
+<a class="toc__item toc__item--h1" href="#appendix-e-developer-handover-checklist">Appendix E — Developer Handover Checklist</a>
+  </nav>
+</section>
+<main class="doc">
+<h1 id="document-control">Document Control</h1>
+<table><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Document title</td><td>Technical Documentation</td></tr>
+<tr><td>Project</td><td>DK Agbo Construction Ltd — Public Website and Staff Portal</td></tr>
+<tr><td>Version</td><td>1.0</td></tr>
+<tr><td>Status</td><td>Final draft</td></tr>
+<tr><td>Date</td><td>December 2026</td></tr>
+<tr><td>Audience</td><td>Developers, maintainers and technical administrators</td></tr>
+<tr><td>Live website</td><td>https://theodoreweto.github.io/dk-agbo-construction/</td></tr>
+<tr><td>Staff portal</td><td>https://theodoreweto.github.io/dk-agbo-construction/admin.html</td></tr>
+<tr><td>Repository</td><td>https://github.com/theodoreweto/dk-agbo-construction</td></tr>
+<tr><td>Supabase project</td><td>https://rhzxzlmblyovzgowqclq.supabase.co</td></tr>
+<tr><td>Related document</td><td>Client Handover Documentation (<code>docs/client-handover.md</code>)</td></tr></tbody></table>
+<p><strong>Scope of this document</strong></p>
+<p>This is the developer reference for the codebase, database, security model, build process, deployment pipeline and maintenance procedures. It assumes familiarity with HTML, CSS, JavaScript or TypeScript, Git and relational databases. It does not replace the vendor documentation for GitHub, Supabase or the hosting provider.</p>
+<p><strong>Repository conventions</strong></p>
+<ul><li>The default branch is <code>main</code>.</li>
+<li>Pushing to <code>main</code> triggers production deployment through GitHub Actions.</li>
+<li>Generated files are committed so the site can be deployed without a build step on static hosts.</li>
+<li>SQL files are idempotent and safe to re-run unless a note says otherwise.</li></ul>
+<hr>
+<h1 id="1-project-overview">1. Project Overview</h1>
+<h2 id="1-1-summary">1.1 Summary</h2>
+<p>The project is a multi-page static marketing website with an optional Supabase backend and a staff administration single-page application. It targets sand winning, sand supply, concrete blocks, chippings, gravel, quarry materials and tipper haulage customers in Ghana.</p>
+<p>The public site is plain HTML, CSS and JavaScript. TypeScript source in <code>src/</code>, <code>services/</code>, <code>lib/</code> and <code>types/</code> is bundled by esbuild into two browser artefacts: <code>js/dk-supabase.js</code> for the public site and <code>js/admin-app.js</code> for the staff portal. Supabase supplies Postgres, Auth, Storage and an auto-generated REST API. GitHub Pages hosts the static output; GitHub Actions builds, verifies and deploys it.</p>
+<h2 id="1-2-architecture">1.2 Architecture</h2>
+<pre><code>                         +---------------------------+
+                         |        Developer          |
+                         |  edits source, runs build |
+                         +-------------+-------------+
+                                       |
+                                  git push main
+                                       |
+                                       v
+                         +---------------------------+
+                         |       GitHub Actions      |
+                         |  npm ci -&gt; build -&gt; check |
+                         |  stage static files       |
+                         +-------------+-------------+
+                                       |
+                                       v
+                         +---------------------------+
+                         |       GitHub Pages        |
+                         |  HTML, CSS, JS, images    |
+                         +------+-------------+------+
+                                |             |
+                   public pages |             | admin.html
+                                v             v
+                    +------------------------------------+
+                    |              Supabase              |
+                    |  Postgres + RLS                    |
+                    |  Auth (email/password)             |
+                    |  Storage (public image buckets)    |
+                    |  PostgREST API over HTTPS          |
+                    +------------------------------------+</code></pre>
+<h2 id="1-3-environments">1.3 Environments</h2>
+<table><thead><tr><th>Environment</th><th>Purpose</th><th>Host</th><th>Data</th></tr></thead><tbody><tr><td>Local static</td><td>Design and public-page work</td><td><code>npx serve .</code> or <code>python -m http.server</code></td><td>Static fallback, or the configured Supabase project</td></tr>
+<tr><td>Local Node</td><td>Optional news API development</td><td><code>node server.js</code> on port 3000</td><td><code>data/posts.json</code></td></tr>
+<tr><td>Production</td><td>Live website and staff portal</td><td>GitHub Pages</td><td>Live Supabase project</td></tr></tbody></table>
+<p>The public site and the staff portal share one Supabase project. There is no separate staging database by default. If a staging environment is required, create a second Supabase project, run all three SQL files, and point a local <code>.env</code> at it. Never test destructive SQL against production.</p>
+<h2 id="1-4-current-status">1.4 Current status</h2>
+<ul><li>Public site deployed and reachable over HTTPS.</li>
+<li>Staff portal deployed and backed by Supabase Auth.</li>
+<li>Schema, seed and admin SQL are present in the repository.</li>
+<li>The live project may still require <code>supabase/admin.sql</code> if the Settings page reports a missing <code>company_settings</code> table or Login Activity is unavailable.</li>
+<li>Custom-domain metadata still references <code>www.dkagboconstruction.com</code>; the GitHub Pages URL is a preview.</li></ul>
+<hr>
+<h1 id="2-purpose-of-the-system">2. Purpose of the System</h1>
+<h2 id="2-1-functional-requirements">2.1 Functional requirements</h2>
+<table><thead><tr><th>ID</th><th>Requirement</th><th>Implementation</th></tr></thead><tbody><tr><td>FR-01</td><td>Present company, services, products, projects and contact information</td><td>Static pages plus database-driven catalogue</td></tr>
+<tr><td>FR-02</td><td>Capture quote requests</td><td>Homepage quick quote and <code>quote.html</code> → <code>quotes</code></td></tr>
+<tr><td>FR-03</td><td>Capture order requests</td><td><code>order.html</code> → <code>orders</code></td></tr>
+<tr><td>FR-04</td><td>Capture general messages</td><td><code>contact.html</code> → <code>contacts</code></td></tr>
+<tr><td>FR-05</td><td>Provide a secure staff inbox</td><td><code>admin.html</code> SPA with Supabase Auth and RLS</td></tr>
+<tr><td>FR-06</td><td>Allow staff to manage catalogue content</td><td>Product, project and testimonial editors</td></tr>
+<tr><td>FR-07</td><td>Allow staff to edit company contact details once</td><td><code>company_settings</code> and public hydration</td></tr>
+<tr><td>FR-08</td><td>Restrict access to allowlisted staff</td><td><code>staff</code> table plus <code>public.is_staff()</code></td></tr>
+<tr><td>FR-09</td><td>Record authentication activity</td><td><code>admin_login_events</code> audit table</td></tr>
+<tr><td>FR-10</td><td>Continue to work without a backend</td><td>Static fallback content and WhatsApp form flow</td></tr>
+<tr><td>FR-11</td><td>Deploy automatically from version control</td><td>GitHub Actions workflow</td></tr>
+<tr><td>FR-12</td><td>Provide handover and maintenance documentation</td><td><code>docs/</code> and this document</td></tr></tbody></table>
+<h2 id="2-2-non-functional-requirements">2.2 Non-functional requirements</h2>
+<table><thead><tr><th>Area</th><th>Requirement</th><th>Notes</th></tr></thead><tbody><tr><td>Performance</td><td>Fast first load on mobile data</td><td>Static HTML/CSS/JS, compressed bundles, lazy images</td></tr>
+<tr><td>Availability</td><td>Resilient to backend outage</td><td>Content fallback; forms degrade to WhatsApp</td></tr>
+<tr><td>Security</td><td>No privileged secrets in the browser</td><td>Publishable key only; RLS on every table</td></tr>
+<tr><td>Privacy</td><td>Enquiries not readable by anonymous visitors</td><td>Insert-only public grants, no anon select policy</td></tr>
+<tr><td>Maintainability</td><td>Content editable without code</td><td>Staff portal and database-backed content</td></tr>
+<tr><td>Portability</td><td>Host on any static provider</td><td>Relative paths, no server-side rendering</td></tr>
+<tr><td>Accessibility</td><td>Keyboard-operable navigation and forms</td><td>Native controls, focus states, reduced-motion support</td></tr>
+<tr><td>Browser support</td><td>Modern evergreen browsers</td><td>Chrome, Edge, Firefox, Safari, iOS and Android</td></tr></tbody></table>
+<h2 id="2-3-constraints">2.3 Constraints</h2>
+<ul><li>GitHub Pages is static: no server-side rendering, no <code>/api</code>, no custom response headers.</li>
+<li>The Supabase publishable key is public by design.</li>
+<li>The browser cannot be trusted; all authorisation must be enforced in Postgres.</li>
+<li>The optional Node server is unsuitable for production as-is because it stores sessions in memory and keeps data in a JSON file.</li>
+<li>Email and SMS delivery are outside the current architecture.</li></ul>
+<hr>
+<h1 id="3-features-implemented">3. Features Implemented</h1>
+<h2 id="3-1-public-site">3.1 Public site</h2>
+<table><thead><tr><th>Feature</th><th>Implementation</th><th>Files</th></tr></thead><tbody><tr><td>Responsive multi-page layout</td><td>Shared header/footer and CSS tokens</td><td><code>*.html</code>, <code>css/style.css</code>, <code>css/responsive.css</code></td></tr>
+<tr><td>Mobile drawer</td><td>Toggle, focus handling, body scroll lock</td><td><code>js/main.js</code>, <code>css/style.css</code></td></tr>
+<tr><td>Product catalogue</td><td>Database load, category filters, fallback markup</td><td><code>src/main.ts</code>, <code>services/products.ts</code>, <code>src/render.ts</code></td></tr>
+<tr><td>Project gallery</td><td>Database load, category filters, lightbox</td><td><code>src/main.ts</code>, <code>services/projects.ts</code></td></tr>
+<tr><td>Testimonials</td><td>Database load and slider</td><td><code>src/main.ts</code>, <code>services/testimonials.ts</code></td></tr>
+<tr><td>Contact-detail hydration</td><td>Applies <code>company_settings</code> to marked elements</td><td><code>src/site-settings.ts</code></td></tr>
+<tr><td>Forms</td><td>Validation, submission, duplicate guard, status UI</td><td><code>src/forms.ts</code>, <code>js/main.js</code></td></tr>
+<tr><td>News feed</td><td>JSON/local fallback, filters, search, detail modal</td><td><code>js/news.js</code>, <code>js/posts-store.js</code>, <code>data/posts.json</code></td></tr>
+<tr><td>SEO metadata</td><td>Per-page title, description, canonical, Open Graph</td><td><code>*.html</code></td></tr>
+<tr><td>Image credits</td><td>Attribution page and credits file</td><td><code>credits.html</code>, <code>images/CREDITS.md</code></td></tr>
+<tr><td>404 page</td><td>Static not-found page</td><td><code>404.html</code></td></tr></tbody></table>
+<h2 id="3-2-staff-portal">3.2 Staff portal</h2>
+<table><thead><tr><th>Feature</th><th>Implementation</th><th>Authorisation</th></tr></thead><tbody><tr><td>Sign-in</td><td><code>signIn()</code> using <code>auth.signInWithPassword</code></td><td>Supabase Auth</td></tr>
+<tr><td>Session restore</td><td><code>hasSession()</code> / <code>currentStaff()</code> on boot</td><td>Auth session plus <code>staff</code> row</td></tr>
+<tr><td>Overview counts</td><td>Parallel reads of quotes, orders, contacts and catalogue</td><td>RLS staff policies</td></tr>
+<tr><td>Unified inbox</td><td>Merged, sorted list of the three enquiry tables</td><td>RLS staff policies</td></tr>
+<tr><td>Enquiry detail</td><td>Dialog with click-to-call, mailto, source and notes</td><td>RLS staff policies</td></tr>
+<tr><td>Status updates</td><td><code>updateQuote</code>, <code>updateOrder</code>, <code>updateContact</code></td><td>RLS staff policies</td></tr>
+<tr><td>Internal notes</td><td><code>admin_notes</code> column</td><td>RLS staff policies</td></tr>
+<tr><td>Delete enquiry</td><td><code>deleteQuote</code>, <code>deleteOrder</code>, <code>deleteContact</code></td><td>RLS staff policies</td></tr>
+<tr><td>Product CRUD</td><td><code>saveProduct</code>, <code>deleteProduct</code>, <code>setProductActive</code></td><td>RLS staff policies</td></tr>
+<tr><td>Project CRUD</td><td><code>saveProject</code>, <code>deleteProject</code>, <code>setProjectActive</code></td><td>RLS staff policies</td></tr>
+<tr><td>Testimonial CRUD</td><td><code>saveTestimonial</code>, <code>deleteTestimonial</code>, <code>setTestimonialActive</code></td><td>RLS staff policies</td></tr>
+<tr><td>Image upload</td><td><code>uploadPublicImage</code> with client-side validation</td><td>Staff storage policy</td></tr>
+<tr><td>Company settings</td><td><code>fetchCompanySettings</code>, <code>saveCompanySettings</code></td><td>Public read, staff write</td></tr>
+<tr><td>Staff profile</td><td><code>updateStaffProfile</code>, avatar upload</td><td>Own-row update policy</td></tr>
+<tr><td>Login activity</td><td><code>recordLoginEvent</code>, <code>listLoginEvents</code>, <code>touchStaffPresence</code></td><td>Staff read, scoped insert</td></tr></tbody></table>
+<h2 id="3-3-legacy-and-optional-features">3.3 Legacy and optional features</h2>
+<table><thead><tr><th>Feature</th><th>Status</th><th>Notes</th></tr></thead><tbody><tr><td>Node posts API (<code>server.js</code>)</td><td>Optional, not used in production</td><td>Serves and edits <code>data/posts.json</code>; password from <code>ADMIN_PASSWORD</code></td></tr>
+<tr><td>Browser posts store (<code>js/posts-store.js</code>)</td><td>Fallback</td><td>Powers Updates when no API or Supabase is present</td></tr>
+<tr><td>Legacy editor (<code>js/admin.js</code>)</td><td>Superseded</td><td>Not loaded by <code>admin.html</code></td></tr>
+<tr><td>Netlify configuration</td><td>Optional</td><td>Static publish, headers, pretty-URL redirects</td></tr></tbody></table>
+<h2 id="3-4-explicit-non-features">3.4 Explicit non-features</h2>
+<ul><li>Online payments or deposits.</li>
+<li>Automatic transactional email or SMS.</li>
+<li>Customer accounts or order tracking.</li>
+<li>Inventory quantities or stock reservation.</li>
+<li>Multi-language content.</li>
+<li>Server-side image optimisation.</li>
+<li>Automated end-to-end or visual regression tests.</li></ul>
+<hr>
+<h1 id="4-technology-stack">4. Technology Stack</h1>
+<h2 id="4-1-runtime-and-dependencies">4.1 Runtime and dependencies</h2>
+<table><thead><tr><th>Component</th><th>Version</th><th>Role</th></tr></thead><tbody><tr><td>Node.js</td><td>20 in CI; 18+ documented</td><td>Build and check scripts</td></tr>
+<tr><td>npm</td><td>Bundled with Node</td><td>Dependency installation</td></tr>
+<tr><td><code>@supabase/supabase-js</code></td><td><code>^2.49.1</code> (installed 2.120.0)</td><td>Browser client for database, auth and storage</td></tr>
+<tr><td><code>esbuild</code></td><td><code>^0.25.0</code> (installed 0.25.12)</td><td>TypeScript bundling and minification</td></tr>
+<tr><td><code>typescript</code></td><td><code>^5.8.2</code> (installed 5.9.3)</td><td>Type checking</td></tr>
+<tr><td>Supabase platform</td><td>Managed</td><td>Postgres, Auth, Storage, PostgREST</td></tr>
+<tr><td>GitHub Actions</td><td><code>actions/checkout@v4</code>, <code>setup-node@v4</code>, <code>configure-pages@v5</code>, <code>upload-pages-artifact@v3</code>, <code>deploy-pages@v4</code></td><td>CI/CD</td></tr>
+<tr><td>GitHub Pages</td><td>Managed</td><td>Static hosting</td></tr></tbody></table>
+<p>No client-side framework is used. The staff portal is a small hand-written SPA built with template strings and DOM APIs.</p>
+<h2 id="4-2-why-these-choices">4.2 Why these choices</h2>
+<table><thead><tr><th>Choice</th><th>Rationale</th><th>Trade-off</th></tr></thead><tbody><tr><td>Static HTML/CSS/JS</td><td>Fast, cheap, portable, easy to inspect</td><td>Repetition across pages; no server rendering</td></tr>
+<tr><td>TypeScript for integration code</td><td>Catches schema and API mistakes at build time</td><td>Adds a build step</td></tr>
+<tr><td>esbuild</td><td>Very fast, minimal configuration</td><td>Limited plugin ecosystem compared with webpack</td></tr>
+<tr><td>Supabase</td><td>Managed Postgres, Auth, Storage and REST in one platform</td><td>Vendor dependency; plan limits apply</td></tr>
+<tr><td>Row Level Security</td><td>Authorisation close to the data</td><td>Policies must be maintained with schema changes</td></tr>
+<tr><td>GitHub Pages + Actions</td><td>Free HTTPS hosting and simple CI/CD</td><td>Static only; no custom headers; preview subpath</td></tr>
+<tr><td>Relative asset paths</td><td>Works on project pages and custom domains</td><td>Must be preserved in new pages</td></tr></tbody></table>
+<h2 id="4-3-build-outputs">4.3 Build outputs</h2>
+<table><thead><tr><th>File</th><th>Source</th><th>Purpose</th></tr></thead><tbody><tr><td><code>js/config.js</code></td><td>Generated from <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code></td><td>Sets <code>window.DK_SUPABASE</code></td></tr>
+<tr><td><code>js/dk-supabase.js</code></td><td><code>src/main.ts</code> and imported services</td><td>Public hydration and form submissions</td></tr>
+<tr><td><code>js/admin-app.js</code></td><td><code>src/admin.ts</code> and imported services</td><td>Staff portal SPA</td></tr></tbody></table>
+<p>The bundles are IIFEs targeting ES2019, minified, with no source maps and no legal comments.</p>
+<h2 id="4-4-configuration-detection">4.4 Configuration detection</h2>
+<p><code>lib/supabase.ts</code> treats Supabase as configured only when:</p>
+<ul><li>the URL matches <code>^https?://</code> and does not contain <code>your-project</code> or <code>example.com</code>;</li>
+<li>the key is longer than 20 characters and does not match a placeholder such as <code>your-anon</code> or <code>your-publishable</code>.</li></ul>
+<p>When not configured, <code>getSupabase()</code> returns <code>null</code>, public content falls back to static markup, and forms use the non-database flow.</p>
+<hr>
+<h1 id="5-project-structure">5. Project Structure</h1>
+<h2 id="5-1-top-level">5.1 Top level</h2>
+<table><thead><tr><th>Path</th><th>Responsibility</th></tr></thead><tbody><tr><td><code>*.html</code></td><td>Public pages, staff portal and 404</td></tr>
+<tr><td><code>css/</code></td><td>Design tokens, layout, components, responsive rules and admin styles</td></tr>
+<tr><td><code>js/</code></td><td>Hand-written browser scripts and generated bundles</td></tr>
+<tr><td><code>lib/</code></td><td>Supabase client singleton, config detection and storage URL helpers</td></tr>
+<tr><td><code>services/</code></td><td>Reusable data-access functions</td></tr>
+<tr><td><code>src/</code></td><td>Application entry points and UI logic</td></tr>
+<tr><td><code>types/</code></td><td>TypeScript mirror of the database schema</td></tr>
+<tr><td><code>supabase/</code></td><td>Schema, admin hardening and seed SQL</td></tr>
+<tr><td><code>scripts/</code></td><td>Build, verification and documentation generation</td></tr>
+<tr><td><code>images/</code></td><td>Logo, photography, favicons and credits</td></tr>
+<tr><td><code>data/</code></td><td>News feed JSON</td></tr>
+<tr><td><code>docs/</code></td><td>Client and technical documentation</td></tr>
+<tr><td><code>.github/workflows/</code></td><td>Deployment workflow</td></tr>
+<tr><td><code>server.js</code></td><td>Optional zero-dependency Node server</td></tr>
+<tr><td><code>netlify.toml</code></td><td>Optional Netlify/Cloudflare configuration</td></tr></tbody></table>
+<h2 id="5-2-source-dependency-graph">5.2 Source dependency graph</h2>
+<pre><code>src/main.ts
+  ├── src/forms.ts
+  │     ├── services/index.ts
+  │     │     ├── services/quotes.ts
+  │     │     ├── services/orders.ts
+  │     │     ├── services/contacts.ts
+  │     │     ├── services/products.ts
+  │     │     ├── services/projects.ts
+  │     │     ├── services/testimonials.ts
+  │     │     ├── services/storage.ts
+  │     │     └── services/settings.ts
+  │     └── src/site-settings.ts
+  ├── src/render.ts
+  └── src/site-settings.ts
+
+src/admin.ts
+  ├── services/admin.ts
+  ├── services/settings.ts
+  └── types/database.ts
+
+Both entry points
+  └── lib/supabase.ts
+        └── @supabase/supabase-js</code></pre>
+<h2 id="5-3-source-of-truth-rules">5.3 Source-of-truth rules</h2>
+<table><thead><tr><th>Concern</th><th>Source of truth</th><th>Do not edit</th></tr></thead><tbody><tr><td>Public markup</td><td><code>*.html</code></td><td>—</td></tr>
+<tr><td>Styling</td><td><code>css/*.css</code></td><td>—</td></tr>
+<tr><td>Browser behaviour</td><td><code>src/*.ts</code>, <code>js/main.js</code>, <code>js/news.js</code></td><td>Generated bundles</td></tr>
+<tr><td>Data access</td><td><code>services/*.ts</code></td><td>—</td></tr>
+<tr><td>Database structure</td><td><code>supabase/*.sql</code> and the live Supabase project</td><td><code>types/database.ts</code> without a rebuild</td></tr>
+<tr><td>Supabase credentials</td><td><code>.env</code> and repository secrets</td><td><code>js/config.js</code> by hand</td></tr>
+<tr><td>Content</td><td>Supabase tables</td><td>Generated bundles</td></tr>
+<tr><td>Deployment</td><td><code>.github/workflows/deploy-pages.yml</code></td><td>—</td></tr></tbody></table>
+<hr>
+<h1 id="6-database-design">6. Database Design</h1>
+<h2 id="6-1-entity-relationship-model">6.1 Entity relationship model</h2>
+<pre><code>auth.users (Supabase managed)
+    | 1
+    | 0..1
+public.staff --------------------------+
+    |                                   |
+    |                                   |
+    | (updated_by)                      | (user_id)
+    v                                   v
+public.company_settings        public.admin_login_events
+
+public.quotes          public.products
+public.orders          public.projects
+public.contacts        public.testimonials</code></pre>
+<p>The three enquiry tables and the three content tables are independent. There are no foreign keys between them. <code>staff</code> references <code>auth.users</code> and cascades on user deletion. <code>company_settings.updated_by</code> and <code>admin_login_events.user_id</code> reference <code>auth.users</code> with <code>on delete set null</code>.</p>
+<p>A deliberate design choice is that enquiry records keep a copy of the customer&#39;s name, phone and email rather than referencing a customer table. This preserves the request as submitted and avoids collecting more personal data than necessary.</p>
+<h2 id="6-2-keys-and-constraints">6.2 Keys and constraints</h2>
+<table><thead><tr><th>Table</th><th>Primary key</th><th>Unique constraints</th><th>Check constraints</th></tr></thead><tbody><tr><td><code>quotes</code></td><td><code>id</code> UUID</td><td>—</td><td>name 1–120, phone 7–40, location 2–200, material 1–120, quantity 1–160, message ≤4000, email format, status enum</td></tr>
+<tr><td><code>orders</code></td><td><code>id</code> UUID</td><td>—</td><td>customer name 1–120, phone 7–40, delivery location 2–200, product 1–120, quantity 1–160, notes ≤4000, email format, status enum</td></tr>
+<tr><td><code>contacts</code></td><td><code>id</code> UUID</td><td>—</td><td>name 1–120, phone 7–40, subject 1–120, message 1–4000, email format, status enum</td></tr>
+<tr><td><code>products</code></td><td><code>id</code> UUID</td><td><code>slug</code></td><td>slug <code>^[a-z0-9-]+$</code>, category enum, name length</td></tr>
+<tr><td><code>projects</code></td><td><code>id</code> UUID</td><td><code>slug</code></td><td>slug pattern, category enum, status <code>Completed</code>/<code>Ongoing</code></td></tr>
+<tr><td><code>testimonials</code></td><td><code>id</code> UUID</td><td><code>name</code></td><td>rating 1–5, quote 1–1200, initials 1–3</td></tr>
+<tr><td><code>staff</code></td><td><code>user_id</code> UUID → <code>auth.users</code></td><td><code>email</code></td><td>role <code>admin</code>/<code>editor</code></td></tr>
+<tr><td><code>company_settings</code></td><td><code>id</code> text = <code>main</code></td><td>—</td><td><code>id = &#39;main&#39;</code></td></tr>
+<tr><td><code>admin_login_events</code></td><td><code>id</code> UUID</td><td>—</td><td>event <code>login</code>/<code>logout</code>/<code>failed_login</code></td></tr></tbody></table>
+<h2 id="6-3-indexes">6.3 Indexes</h2>
+<table><thead><tr><th>Index</th><th>Table</th><th>Columns</th></tr></thead><tbody><tr><td><code>quotes_created_at_idx</code></td><td><code>quotes</code></td><td><code>created_at desc</code></td></tr>
+<tr><td><code>quotes_status_idx</code></td><td><code>quotes</code></td><td><code>status</code></td></tr>
+<tr><td><code>orders_created_at_idx</code></td><td><code>orders</code></td><td><code>created_at desc</code></td></tr>
+<tr><td><code>orders_status_idx</code></td><td><code>orders</code></td><td><code>status</code></td></tr>
+<tr><td><code>contacts_created_at_idx</code></td><td><code>contacts</code></td><td><code>created_at desc</code></td></tr>
+<tr><td><code>contacts_status_idx</code></td><td><code>contacts</code></td><td><code>status</code></td></tr>
+<tr><td><code>products_active_sort_idx</code></td><td><code>products</code></td><td><code>is_active, sort_order</code></td></tr>
+<tr><td><code>products_category_idx</code></td><td><code>products</code></td><td><code>category</code></td></tr>
+<tr><td><code>projects_active_sort_idx</code></td><td><code>projects</code></td><td><code>is_active, sort_order</code></td></tr>
+<tr><td><code>projects_category_idx</code></td><td><code>projects</code></td><td><code>category</code></td></tr>
+<tr><td><code>testimonials_active_sort_idx</code></td><td><code>testimonials</code></td><td><code>is_active, sort_order</code></td></tr>
+<tr><td><code>admin_login_events_created_idx</code></td><td><code>admin_login_events</code></td><td><code>created_at desc</code></td></tr></tbody></table>
+<h2 id="6-4-triggers-and-helper-functions">6.4 Triggers and helper functions</h2>
+<p><strong><code>public.set_updated_at()</code></strong></p>
+<p>A PL/pgSQL trigger function that sets <code>new.updated_at = now()</code> on update. It uses <code>security invoker</code> and an empty <code>search_path</code>. It is attached to all six content/enquiry tables, <code>staff</code> and <code>company_settings</code>.</p>
+<p><strong><code>public.is_staff()</code></strong></p>
+<p>A <code>security definer</code> SQL function with an empty <code>search_path</code>. It returns true when <code>auth.uid()</code> exists in <code>public.staff</code>. Execute is revoked from <code>public</code> and granted only to <code>authenticated</code>. Every staff policy calls this function, which avoids recursive policy evaluation on <code>staff</code>.</p>
+<p><strong>Why security definer is safe here</strong></p>
+<ul><li>The function only reads a boolean from a controlled table.</li>
+<li><code>search_path</code> is fixed to an empty string and objects are schema-qualified.</li>
+<li>Execute permission is limited to authenticated users.</li>
+<li>It does not accept user input.</li></ul>
+<h2 id="6-5-timestamps-and-ordering">6.5 Timestamps and ordering</h2>
+<ul><li>All records have <code>created_at</code> and <code>updated_at</code> with timezone.</li>
+<li>Enquiry lists order by <code>created_at desc</code> so the newest request appears first.</li>
+<li>Catalogue lists order by <code>sort_order</code> ascending, then a stable secondary field (name or title).</li>
+<li><code>created_at</code> is set by the database, not the browser.</li></ul>
+<h2 id="6-6-data-types">6.6 Data types</h2>
+<table><thead><tr><th>Domain</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td>Identifiers</td><td><code>uuid</code></td><td>Generated by <code>gen_random_uuid()</code> or client-side <code>crypto.randomUUID()</code></td></tr>
+<tr><td>Text</td><td><code>text</code> with check constraints</td><td>Avoids arbitrary length input</td></tr>
+<tr><td>Enumerations</td><td><code>text</code> with <code>check</code></td><td>Easier to extend than native enums</td></tr>
+<tr><td>Arrays</td><td><code>text[]</code></td><td><code>best_for</code>, <code>ordering_options</code>, <code>gallery</code></td></tr>
+<tr><td>Ratings</td><td><code>smallint</code></td><td>1–5</td></tr>
+<tr><td>Timestamps</td><td><code>timestamptz</code></td><td>UTC storage, local display</td></tr>
+<tr><td>Booleans</td><td><code>boolean</code></td><td>Visibility and featured flags</td></tr></tbody></table>
+<hr>
+<h1 id="7-supabase-integration">7. Supabase Integration</h1>
+<h2 id="7-1-client-initialisation">7.1 Client initialisation</h2>
+<p><code>lib/supabase.ts</code> exports:</p>
+<table><thead><tr><th>Function</th><th>Behaviour</th></tr></thead><tbody><tr><td><code>getSupabaseConfig()</code></td><td>Reads <code>window.DK_SUPABASE</code>, trims values and removes trailing slashes</td></tr>
+<tr><td><code>isSupabaseConfigured()</code></td><td>Validates URL and key shape</td></tr>
+<tr><td><code>getSupabase()</code></td><td>Returns a cached typed client or <code>null</code></td></tr>
+<tr><td><code>createId()</code></td><td>Generates a UUID using <code>crypto.randomUUID()</code> with a manual fallback</td></tr>
+<tr><td><code>resolveImageUrl()</code></td><td>Converts storage paths to public URLs; passes absolute and <code>images/</code> paths through</td></tr>
+<tr><td><code>STORAGE_BUCKETS</code></td><td>Maps product, project, gallery and avatar bucket names</td></tr></tbody></table>
+<p>Client options:</p>
+<pre><code class="language-ts">createClient&lt;Database&gt;(url, anonKey, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: false,
+  },
+  global: {
+    headers: { &quot;x-application-name&quot;: &quot;dk-agbo-website&quot; },
+  },
+});</code></pre>
+<p><code>persistSession</code> allows the staff portal to survive reloads. <code>detectSessionInUrl</code> is false because the portal does not use magic-link or OAuth redirects.</p>
+<h2 id="7-2-service-layer">7.2 Service layer</h2>
+<table><thead><tr><th>Module</th><th>Exports</th><th>Access</th></tr></thead><tbody><tr><td><code>services/quotes.ts</code></td><td><code>createQuote</code></td><td>Anonymous insert</td></tr>
+<tr><td><code>services/orders.ts</code></td><td><code>createOrder</code></td><td>Anonymous insert</td></tr>
+<tr><td><code>services/contacts.ts</code></td><td><code>createContact</code></td><td>Anonymous insert</td></tr>
+<tr><td><code>services/products.ts</code></td><td><code>listProducts</code>, <code>getProductBySlug</code></td><td>Public read of active rows</td></tr>
+<tr><td><code>services/projects.ts</code></td><td><code>listProjects</code></td><td>Public read of active rows</td></tr>
+<tr><td><code>services/testimonials.ts</code></td><td><code>listTestimonials</code></td><td>Public read of active rows</td></tr>
+<tr><td><code>services/storage.ts</code></td><td><code>uploadPublicImage</code>, <code>removePublicImage</code></td><td>Staff upload</td></tr>
+<tr><td><code>services/settings.ts</code></td><td><code>fetchCompanySettings</code>, <code>getCompanySettingsSafe</code>, <code>saveCompanySettings</code></td><td>Public read, staff write</td></tr>
+<tr><td><code>services/admin.ts</code></td><td>Auth, inbox, CRUD, profiles, login events</td><td>Staff</td></tr></tbody></table>
+<p>The public services return <code>[]</code> or a default when Supabase is not configured. Create functions throw <code>SUPABASE_NOT_CONFIGURED</code> so the caller can fall back.</p>
+<h2 id="7-3-read-patterns">7.3 Read patterns</h2>
+<ul><li>Public catalogue reads filter <code>is_active = true</code> and order by <code>sort_order</code>, then name/title.</li>
+<li>Staff catalogue reads include inactive rows so hidden items can be restored.</li>
+<li>Enquiry reads order newest first.</li>
+<li>Settings use <code>maybeSingle()</code> because the table should contain exactly one row with <code>id = &#39;main&#39;</code>.</li>
+<li>Login events use an explicit limit (default 100) to cap payload size.</li></ul>
+<h2 id="7-4-write-patterns">7.4 Write patterns</h2>
+<ul><li>Public forms create the UUID in the browser, then insert only customer-facing columns. This avoids needing a <code>select</code> policy just to read the inserted row back.</li>
+<li>All strings are trimmed before insertion.</li>
+<li>Empty optional email is written as <code>null</code>.</li>
+<li>Status changes use targeted updates by <code>id</code>.</li>
+<li>Catalogue saves normalise arrays and slugs before writing.</li>
+<li><code>updated_at</code> is set by the database trigger, and settings updates also send a timestamp explicitly.</li></ul>
+<h2 id="7-5-error-handling">7.5 Error handling</h2>
+<table><thead><tr><th>Situation</th><th>Behaviour</th></tr></thead><tbody><tr><td>Supabase not configured</td><td>Public fallback; forms use local preview/WhatsApp; admin cannot sign in</td></tr>
+<tr><td>Network failure</td><td>Form shows an error and offers the WhatsApp fallback</td></tr>
+<tr><td>RLS denial</td><td>Error surfaced to the user; staff portal shows a permission message</td></tr>
+<tr><td>Missing table</td><td><code>PGRST205</code> surfaced with setup guidance, especially for <code>company_settings</code> and <code>admin_login_events</code></td></tr>
+<tr><td>Missing staff row</td><td>Portal signs the user out and explains that the allowlist is not configured</td></tr>
+<tr><td>Storage rejection</td><td>Upload shows the server error; client-side validation catches type and size first</td></tr></tbody></table>
+<h2 id="7-6-fallback-behaviour">7.6 Fallback behaviour</h2>
+<p><code>src/main.ts</code> checks whether Supabase is configured before hydrating. If not, it leaves the existing markup untouched. <code>src/forms.ts</code> is only delegated to when the client exists; otherwise <code>js/main.js</code> runs the original preview flow. This is why the site remains usable with no backend.</p>
+<hr>
+<h1 id="8-database-tables-and-their-purpose">8. Database Tables and Their Purpose</h1>
+<h2 id="8-1-quotes">8.1 <code>quotes</code></h2>
+<p>Purpose: quote requests from the homepage quick form and the dedicated quote page.</p>
+<table><thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>uuid</td><td>Primary key; generated by the browser</td></tr>
+<tr><td><code>created_at</code></td><td>timestamptz</td><td>Default <code>now()</code></td></tr>
+<tr><td><code>updated_at</code></td><td>timestamptz</td><td>Trigger-maintained</td></tr>
+<tr><td><code>name</code></td><td>text</td><td>1–120 characters</td></tr>
+<tr><td><code>phone</code></td><td>text</td><td>7–40 characters</td></tr>
+<tr><td><code>email</code></td><td>text</td><td>Optional, format checked</td></tr>
+<tr><td><code>location</code></td><td>text</td><td>Delivery or site location</td></tr>
+<tr><td><code>material</code></td><td>text</td><td>Requested material</td></tr>
+<tr><td><code>quantity</code></td><td>text</td><td>From the form, or extracted from notes</td></tr>
+<tr><td><code>message</code></td><td>text</td><td>Optional, up to 4000 characters</td></tr>
+<tr><td><code>source</code></td><td>text</td><td>Form subject, for attribution</td></tr>
+<tr><td><code>status</code></td><td>text</td><td><code>new</code>, <code>contacted</code>, <code>quoted</code>, <code>won</code>, <code>lost</code>, <code>archived</code></td></tr>
+<tr><td><code>admin_notes</code></td><td>text</td><td>Internal only</td></tr></tbody></table>
+<p>The homepage form has no quantity field. <code>quantityForQuote()</code> extracts up to three quantity phrases from the notes, or falls back to <code>As described in message</code> or <code>To be confirmed</code>.</p>
+<h2 id="8-2-orders">8.2 <code>orders</code></h2>
+<p>Purpose: simple order requests. Payment and dispatch are confirmed offline.</p>
+<table><thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>uuid</td><td>Primary key</td></tr>
+<tr><td><code>created_at</code> / <code>updated_at</code></td><td>timestamptz</td><td>As above</td></tr>
+<tr><td><code>customer_name</code></td><td>text</td><td>1–120 characters</td></tr>
+<tr><td><code>phone</code></td><td>text</td><td>7–40 characters</td></tr>
+<tr><td><code>email</code></td><td>text</td><td>Optional</td></tr>
+<tr><td><code>delivery_location</code></td><td>text</td><td>2–200 characters</td></tr>
+<tr><td><code>product</code></td><td>text</td><td>Product name from the form</td></tr>
+<tr><td><code>quantity</code></td><td>text</td><td>Requested quantity</td></tr>
+<tr><td><code>notes</code></td><td>text</td><td>Optional, up to 4000 characters</td></tr>
+<tr><td><code>source</code></td><td>text</td><td>Form subject</td></tr>
+<tr><td><code>status</code></td><td>text</td><td><code>pending</code>, <code>confirmed</code>, <code>dispatched</code>, <code>delivered</code>, <code>cancelled</code></td></tr>
+<tr><td><code>admin_notes</code></td><td>text</td><td>Internal only</td></tr></tbody></table>
+<h2 id="8-3-contacts">8.3 <code>contacts</code></h2>
+<p>Purpose: general messages from the contact page.</p>
+<table><thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>uuid</td><td>Primary key</td></tr>
+<tr><td><code>created_at</code> / <code>updated_at</code></td><td>timestamptz</td><td>As above</td></tr>
+<tr><td><code>name</code></td><td>text</td><td>1–120 characters</td></tr>
+<tr><td><code>phone</code></td><td>text</td><td>7–40 characters</td></tr>
+<tr><td><code>email</code></td><td>text</td><td>Optional</td></tr>
+<tr><td><code>subject</code></td><td>text</td><td>1–120 characters</td></tr>
+<tr><td><code>message</code></td><td>text</td><td>1–4000 characters</td></tr>
+<tr><td><code>status</code></td><td>text</td><td><code>new</code>, <code>read</code>, <code>replied</code>, <code>archived</code></td></tr>
+<tr><td><code>admin_notes</code></td><td>text</td><td>Internal only</td></tr></tbody></table>
+<h2 id="8-4-products">8.4 <code>products</code></h2>
+<p>Purpose: catalogue displayed on the products page and used for order prefill.</p>
+<table><thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>uuid</td><td>Primary key</td></tr>
+<tr><td><code>slug</code></td><td>text</td><td>Unique, lowercase letters, digits and hyphens</td></tr>
+<tr><td><code>name</code></td><td>text</td><td>Display name</td></tr>
+<tr><td><code>category</code></td><td>text</td><td><code>sand</code>, <code>blocks</code>, <code>aggregates</code>, <code>quarry</code></td></tr>
+<tr><td><code>tagline</code></td><td>text</td><td>Short supporting line</td></tr>
+<tr><td><code>description</code></td><td>text</td><td>Required</td></tr>
+<tr><td><code>image_url</code></td><td>text</td><td>Root-relative path or storage path</td></tr>
+<tr><td><code>best_for</code></td><td>text[]</td><td>Bullet list</td></tr>
+<tr><td><code>ordering_options</code></td><td>text[]</td><td>Load/trip options</td></tr>
+<tr><td><code>unit_label</code></td><td>text</td><td>Default <code>Per trip</code></td></tr>
+<tr><td><code>price_note</code></td><td>text</td><td>Default <code>Price on request</code></td></tr>
+<tr><td><code>sort_order</code></td><td>integer</td><td>Ascending display order</td></tr>
+<tr><td><code>is_active</code></td><td>boolean</td><td>Public visibility</td></tr>
+<tr><td><code>featured</code></td><td>boolean</td><td>Homepage emphasis</td></tr></tbody></table>
+<h2 id="8-5-projects">8.5 <code>projects</code></h2>
+<p>Purpose: project gallery for the homepage and projects page.</p>
+<table><thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>uuid</td><td>Primary key</td></tr>
+<tr><td><code>slug</code></td><td>text</td><td>Unique</td></tr>
+<tr><td><code>title</code></td><td>text</td><td>Display title</td></tr>
+<tr><td><code>category</code></td><td>text</td><td><code>residential</code>, <code>commercial</code>, <code>roads</code>, <code>infrastructure</code></td></tr>
+<tr><td><code>location</code></td><td>text</td><td>Project location</td></tr>
+<tr><td><code>materials</code></td><td>text</td><td>Materials supplied</td></tr>
+<tr><td><code>description</code></td><td>text</td><td>Optional narrative</td></tr>
+<tr><td><code>image_url</code></td><td>text</td><td>Cover image</td></tr>
+<tr><td><code>status</code></td><td>text</td><td><code>Completed</code> or <code>Ongoing</code></td></tr>
+<tr><td><code>gallery</code></td><td>text[]</td><td>Optional additional image paths</td></tr>
+<tr><td><code>sort_order</code></td><td>integer</td><td>Display order</td></tr>
+<tr><td><code>is_active</code></td><td>boolean</td><td>Public visibility</td></tr></tbody></table>
+<h2 id="8-6-testimonials">8.6 <code>testimonials</code></h2>
+<p>Purpose: client quotes in the homepage slider.</p>
+<table><thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>uuid</td><td>Primary key</td></tr>
+<tr><td><code>name</code></td><td>text</td><td>Unique client name</td></tr>
+<tr><td><code>role</code></td><td>text</td><td>Job title or company</td></tr>
+<tr><td><code>location</code></td><td>text</td><td>Client location</td></tr>
+<tr><td><code>quote</code></td><td>text</td><td>1–1200 characters</td></tr>
+<tr><td><code>rating</code></td><td>smallint</td><td>1–5</td></tr>
+<tr><td><code>avatar_initials</code></td><td>text</td><td>1–3 characters</td></tr>
+<tr><td><code>sort_order</code></td><td>integer</td><td>Display order</td></tr>
+<tr><td><code>is_active</code></td><td>boolean</td><td>Public visibility</td></tr></tbody></table>
+<h2 id="8-7-staff">8.7 <code>staff</code></h2>
+<p>Purpose: allowlist and profile data for portal users.</p>
+<table><thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>user_id</code></td><td>uuid</td><td>Primary key, references <code>auth.users</code> with cascade delete</td></tr>
+<tr><td><code>email</code></td><td>text</td><td>Unique</td></tr>
+<tr><td><code>role</code></td><td>text</td><td><code>admin</code> or <code>editor</code></td></tr>
+<tr><td><code>created_at</code></td><td>timestamptz</td><td>Default <code>now()</code></td></tr>
+<tr><td><code>full_name</code></td><td>text</td><td>Added by <code>admin.sql</code></td></tr>
+<tr><td><code>job_title</code></td><td>text</td><td>Added by <code>admin.sql</code></td></tr>
+<tr><td><code>phone</code></td><td>text</td><td>Added by <code>admin.sql</code></td></tr>
+<tr><td><code>avatar_url</code></td><td>text</td><td>Storage path or URL</td></tr>
+<tr><td><code>bio</code></td><td>text</td><td>Short biography</td></tr>
+<tr><td><code>last_seen_at</code></td><td>timestamptz</td><td>Updated by the portal presence helper</td></tr>
+<tr><td><code>updated_at</code></td><td>timestamptz</td><td>Trigger-maintained</td></tr></tbody></table>
+<p>Staff may update only profile columns, not <code>role</code> or <code>email</code>.</p>
+<h2 id="8-8-company-settings">8.8 <code>company_settings</code></h2>
+<p>Purpose: single source of truth for public contact details.</p>
+<table><thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>text</td><td>Primary key, fixed to <code>main</code></td></tr>
+<tr><td><code>company_name</code></td><td>text</td><td>Default <code>DK Agbo Construction Ltd</code></td></tr>
+<tr><td><code>email</code></td><td>text</td><td>Default <code>jagbo4828@gmail.com</code></td></tr>
+<tr><td><code>phone</code></td><td>text</td><td>Default <code>+233 55 323 0369</code></td></tr>
+<tr><td><code>whatsapp</code></td><td>text</td><td>Default <code>233553230369</code></td></tr>
+<tr><td><code>address</code></td><td>text</td><td>Default <code>P.O Box HP 101, Ho</code></td></tr>
+<tr><td><code>updated_by</code></td><td>uuid</td><td>References <code>auth.users</code>, <code>on delete set null</code></td></tr>
+<tr><td><code>updated_at</code></td><td>timestamptz</td><td>Trigger-maintained</td></tr></tbody></table>
+<p>The row is inserted with defaults by <code>admin.sql</code> and can be read anonymously.</p>
+<h2 id="8-9-adminloginevents">8.9 <code>admin_login_events</code></h2>
+<p>Purpose: audit trail for authentication.</p>
+<table><thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>uuid</td><td>Primary key</td></tr>
+<tr><td><code>user_id</code></td><td>uuid</td><td>Nullable for failed attempts; references <code>auth.users</code> with <code>on delete set null</code></td></tr>
+<tr><td><code>email</code></td><td>text</td><td>Email attempted or authenticated</td></tr>
+<tr><td><code>event</code></td><td>text</td><td><code>login</code>, <code>logout</code>, <code>failed_login</code></td></tr>
+<tr><td><code>user_agent</code></td><td>text</td><td>Browser user agent</td></tr>
+<tr><td><code>created_at</code></td><td>timestamptz</td><td>Default <code>now()</code></td></tr></tbody></table>
+<p>Anonymous inserts are allowed only for <code>failed_login</code> with <code>user_id is null</code>. Staff inserts must match <code>auth.uid()</code> and pass <code>is_staff()</code>. Staff can read and delete.</p>
+<hr>
+<h1 id="9-file-and-folder-structure">9. File and Folder Structure</h1>
+<h2 id="9-1-complete-tree">9.1 Complete tree</h2>
+<pre><code>dk-agbo-construction/
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml
+├── css/
+│   ├── style.css
+│   ├── sections.css
+│   ├── components.css
+│   ├── pages.css
+│   ├── responsive.css
+│   └── admin.css
+├── data/
+│   └── posts.json
+├── docs/
+│   ├── client-handover.md
+│   ├── technical-documentation.md
+│   ├── client-handover.html
+│   ├── technical-documentation.html
+│   └── index.html
+├── images/
+│   ├── dk-agbo-logo.png
+│   ├── company logo.png
+│   ├── hero.jpg
+│   ├── about.jpg
+│   ├── services and project photography
+│   ├── product photography
+│   ├── favicons
+│   └── CREDITS.md
+├── js/
+│   ├── main.js
+│   ├── news.js
+│   ├── posts-store.js
+│   ├── icons.js
+│   ├── admin.js
+│   ├── config.js          generated
+│   ├── dk-supabase.js     generated
+│   └── admin-app.js       generated
+├── lib/
+│   └── supabase.ts
+├── scripts/
+│   ├── build.mjs
+│   ├── check.mjs
+│   └── build-docs.mjs
+├── services/
+│   ├── index.ts
+│   ├── admin.ts
+│   ├── contacts.ts
+│   ├── orders.ts
+│   ├── products.ts
+│   ├── projects.ts
+│   ├── quotes.ts
+│   ├── settings.ts
+│   ├── storage.ts
+│   └── testimonials.ts
+├── src/
+│   ├── main.ts
+│   ├── forms.ts
+│   ├── render.ts
+│   ├── site-settings.ts
+│   └── admin.ts
+├── supabase/
+│   ├── schema.sql
+│   ├── admin.sql
+│   └── seed.sql
+├── types/
+│   └── database.ts
+├── .env                   local only, ignored
+├── .env.example
+├── .gitignore
+├── .nojekyll
+├── 404.html
+├── about.html
+├── admin.html
+├── contact.html
+├── credits.html
+├── index.html
+├── netlify.toml
+├── order.html
+├── package.json
+├── package-lock.json
+├── products.html
+├── projects.html
+├── quote.html
+├── README.md
+├── robots.txt
+├── server.js
+├── services.html
+├── sitemap.xml
+├── tsconfig.json
+└── updates.html</code></pre>
+<h2 id="9-2-published-versus-source-only">9.2 Published versus source-only</h2>
+<p>The GitHub Actions workflow stages only:</p>
+<pre><code>index.html about.html services.html products.html projects.html
+updates.html quote.html order.html contact.html credits.html
+admin.html 404.html robots.txt sitemap.xml .nojekyll
+css/ images/ js/ data/</code></pre>
+<p>The following remain in the repository but are <strong>not</strong> published:</p>
+<ul><li><code>lib/</code>, <code>services/</code>, <code>src/</code>, <code>types/</code></li>
+<li><code>supabase/</code>, <code>scripts/</code></li>
+<li><code>server.js</code>, <code>package.json</code>, <code>package-lock.json</code></li>
+<li><code>.env</code>, <code>.github/</code>, <code>docs/</code>, <code>README.md</code>, <code>netlify.toml</code></li></ul>
+<p>The workflow asserts that <code>dist/js/config.js</code>, <code>dist/js/dk-supabase.js</code> and <code>dist/js/admin-app.js</code> exist before publishing.</p>
+<h2 id="9-3-generated-files">9.3 Generated files</h2>
+<table><thead><tr><th>File</th><th>Generator</th><th>Safe to hand-edit?</th></tr></thead><tbody><tr><td><code>js/config.js</code></td><td><code>scripts/build.mjs</code></td><td>No; edit <code>.env</code> and rebuild</td></tr>
+<tr><td><code>js/dk-supabase.js</code></td><td>esbuild from <code>src/main.ts</code></td><td>No</td></tr>
+<tr><td><code>js/admin-app.js</code></td><td>esbuild from <code>src/admin.ts</code></td><td>No</td></tr></tbody></table>
+<h2 id="9-4-adding-a-page">9.4 Adding a page</h2>
+<ol><li>Copy an existing page and update the title, description, canonical URL and content.</li>
+<li>Use root-relative paths for CSS, JS and images.</li>
+<li>Add the page to <code>sitemap.xml</code> if it should be indexed.</li>
+<li>Add it to the <code>cp</code> list in the deployment workflow, otherwise it will not be published.</li>
+<li>Run <code>npm run build</code> and <code>npm run check</code>.</li>
+<li>Test on desktop and mobile before pushing.</li></ol>
+<hr>
+<h1 id="10-key-user-workflows">10. Key User Workflows</h1>
+<h2 id="10-1-quote-request-sequence">10.1 Quote request sequence</h2>
+<pre><code>Visitor                Browser                    Supabase
+   |                      |                          |
+   | fill quick form      |                          |
+   |---------------------&gt;|                          |
+   |                      | validate + fingerprint   |
+   |                      | check duplicate guard    |
+   |                      | create UUID               |
+   |                      | insert quotes -----------&gt;|
+   |                      |                          | RLS insert grant
+   |                      |                          | column check
+   |                      |&lt;-------- id -------------|
+   | success + reference  |                          |
+   |&lt;---------------------|                          |
+   | optional WhatsApp    |                          |</code></pre>
+<p><strong>Steps</strong></p>
+<ol><li><code>js/main.js</code> intercepts the form and calls <code>window.DKBackend.submit(form)</code> when Supabase is configured.</li>
+<li><code>src/forms.ts</code> reads <code>FormData</code>, determines the kind from <code>data-db-form</code>, and builds a typed payload.</li>
+<li><code>quantityForQuote()</code> derives a quantity from the form or notes.</li>
+<li>The duplicate guard hashes the customer-visible fields and checks <code>localStorage</code> for a submission within 10 minutes.</li>
+<li><code>createQuote()</code> generates a UUID and inserts the allowed columns.</li>
+<li>Success shows a reference <code>QUO-</code> plus the first eight UUID characters and a WhatsApp action.</li>
+<li>Errors show a plain-language message and the dispatch number.</li></ol>
+<p><strong>Database result:</strong> a <code>quotes</code> row with <code>status = &#39;new&#39;</code>, no <code>admin_notes</code>, and database-set timestamps.</p>
+<h2 id="10-2-order-request-sequence">10.2 Order request sequence</h2>
+<ol><li><code>order.html</code> submits with <code>data-db-form=&quot;order&quot;</code>.</li>
+<li><code>src/forms.ts</code> maps <code>name</code> to <code>customer_name</code>, <code>location</code> to <code>delivery_location</code>, and includes product, quantity and notes.</li>
+<li><code>createOrder()</code> inserts the row.</li>
+<li>The success message explains that stock, delivery cost and a window will be confirmed.</li>
+<li>Staff move the order through <code>pending → confirmed → dispatched → delivered</code>, or <code>cancelled</code>.</li></ol>
+<h2 id="10-3-contact-request-sequence">10.3 Contact request sequence</h2>
+<ol><li><code>contact.html</code> submits with <code>data-db-form=&quot;contact&quot;</code>.</li>
+<li><code>src/forms.ts</code> maps name, phone, email, subject and message.</li>
+<li><code>createContact()</code> inserts the row with <code>status = &#39;new&#39;</code>.</li>
+<li>Staff read, reply, and move the message to <code>read</code>, <code>replied</code> or <code>archived</code>.</li></ol>
+<h2 id="10-4-staff-authentication-flow">10.4 Staff authentication flow</h2>
+<pre><code>admin.html
+   |
+   | load js/config.js + js/admin-app.js
+   v
+boot: hasSession()
+   |
+   +-- no session --&gt; login form
+   |                     |
+   |                     | signIn(email, password)
+   |                     v
+   |                Supabase Auth
+   |                     |
+   |                     | success
+   |                     v
+   +-- session -------&gt; currentStaff()
+                         |
+                         | select staff row for auth.uid()
+                         +-- no row --&gt; signOut + &quot;run admin.sql&quot;
+                         +-- row -----&gt; enterApp()
+                                         |
+                                         +-- render route from hash</code></pre>
+<p><strong>Notes</strong></p>
+<ul><li><code>currentStaff()</code> distinguishes a missing <code>staff</code> table from a missing row.</li>
+<li>Failed sign-ins attempt to record a <code>failed_login</code> event anonymously.</li>
+<li>Successful sign-ins and sign-outs record events scoped to the authenticated user.</li>
+<li><code>touchStaffPresence()</code> updates <code>last_seen_at</code> so the activity view can show recent presence.</li>
+<li>The portal uses hash routes such as <code>#/overview</code>, <code>#/quotes</code> and <code>#/settings</code>.</li></ul>
+<h2 id="10-5-enquiry-management-flow">10.5 Enquiry management flow</h2>
+<ol><li><code>renderRequests()</code> loads all three tables in parallel and merges them by <code>created_at</code>.</li>
+<li><code>updateCounts()</code> updates sidebar badges for new quotes, pending orders and new messages.</li>
+<li>Opening a row displays a dialog with request fields, contact links and internal notes.</li>
+<li>Status changes call the relevant update function, then refresh the current view.</li>
+<li>Delete requires confirmation and removes the row permanently.</li>
+<li>Internal notes are saved separately from customer-visible data.</li></ol>
+<h2 id="10-6-catalogue-management-flow">10.6 Catalogue management flow</h2>
+<ol><li><code>renderCatalogue(kind)</code> loads all rows, including inactive ones for staff.</li>
+<li>Search and visibility filters operate client-side.</li>
+<li>The editor dialog builds a form for the selected kind.</li>
+<li>Save normalises the slug, arrays and optional values, then calls the insert or update service.</li>
+<li>Delete requires confirmation and removes the row.</li>
+<li>Public pages reload active rows on their next load; no deployment is required.</li></ol>
+<h2 id="10-7-company-settings-flow">10.7 Company settings flow</h2>
+<ol><li>The public site calls <code>getCompanySettingsSafe()</code> during hydration.</li>
+<li>If the table is missing or the request fails, <code>DEFAULT_COMPANY_SETTINGS</code> is used.</li>
+<li><code>src/site-settings.ts</code> updates marked elements for phone, WhatsApp, email and address.</li>
+<li>The staff Settings page calls <code>fetchCompanySettings()</code> and renders a form.</li>
+<li>Save updates the single <code>main</code> row and records <code>updated_by</code>.</li>
+<li>Public pages show the new details on the next load.</li></ol>
+<h2 id="10-8-login-activity-flow">10.8 Login activity flow</h2>
+<ol><li>The portal records <code>login</code>, <code>logout</code> and <code>failed_login</code> events in <code>admin_login_events</code>.</li>
+<li>The Activity view calls <code>listLoginEvents(limit)</code> and renders the newest events.</li>
+<li>Failed attempts can be inserted anonymously but only with <code>event = &#39;failed_login&#39;</code> and <code>user_id is null</code>.</li>
+<li>Authenticated inserts must match <code>auth.uid()</code> and pass <code>is_staff()</code>.</li>
+<li>Staff can delete events; there is no automatic retention policy yet.</li></ol>
+<hr>
+<h1 id="11-security-features">11. Security Features</h1>
+<h2 id="11-1-threat-model">11.1 Threat model</h2>
+<table><thead><tr><th>Threat</th><th>Impact</th><th>Control</th></tr></thead><tbody><tr><td>Public user reads enquiries</td><td>Privacy breach</td><td>No anon select policy on enquiry tables</td></tr>
+<tr><td>Public user writes content</td><td>Website defacement</td><td>No anon write grants on content tables</td></tr>
+<tr><td>Public user sets status or notes</td><td>Data integrity loss</td><td>Column-limited insert grants</td></tr>
+<tr><td>Unauthenticated upload</td><td>Storage abuse</td><td>Staff-only storage policies</td></tr>
+<tr><td>Authenticated non-staff account reads data</td><td>Privacy breach</td><td><code>staff</code> allowlist and <code>is_staff()</code></td></tr>
+<tr><td>Stolen publishable key</td><td>Limited; key is public by design</td><td>RLS, no service key in browser</td></tr>
+<tr><td>Stolen staff password</td><td>Unauthorised access</td><td>Strong passwords, password reset, audit log, MFA recommendation</td></tr>
+<tr><td>XSS through content fields</td><td>Script execution</td><td>HTML escaping in render helpers and template interpolation</td></tr>
+<tr><td>Clickjacking</td><td>UI redress</td><td><code>X-Frame-Options: SAMEORIGIN</code> on Netlify; GitHub Pages defaults</td></tr>
+<tr><td>MIME sniffing</td><td>Content-type confusion</td><td><code>X-Content-Type-Options: nosniff</code> on Netlify</td></tr>
+<tr><td>Search engine indexing of admin</td><td>Information exposure</td><td><code>noindex, nofollow</code> meta tag</td></tr></tbody></table>
+<h2 id="11-2-authentication-and-session-handling">11.2 Authentication and session handling</h2>
+<ul><li>Supabase Auth email/password is the only sign-in method.</li>
+<li>Sessions persist in the browser and refresh automatically.</li>
+<li>The portal checks <code>currentStaff()</code> on every boot; a valid session without a staff row is rejected.</li>
+<li>Sign-out clears the session and records a logout event.</li>
+<li>Password resets are handled in the Supabase dashboard, not in the portal.</li></ul>
+<h2 id="11-3-row-level-security-matrix">11.3 Row Level Security matrix</h2>
+<table><thead><tr><th>Table</th><th>anon select</th><th>anon insert</th><th>authenticated select</th><th>authenticated write</th></tr></thead><tbody><tr><td><code>quotes</code></td><td>No</td><td>Yes, customer columns only</td><td>Staff only</td><td>Staff only</td></tr>
+<tr><td><code>orders</code></td><td>No</td><td>Yes, customer columns only</td><td>Staff only</td><td>Staff only</td></tr>
+<tr><td><code>contacts</code></td><td>No</td><td>Yes, customer columns only</td><td>Staff only</td><td>Staff only</td></tr>
+<tr><td><code>products</code></td><td>Active rows</td><td>No</td><td>Staff all rows</td><td>Staff only</td></tr>
+<tr><td><code>projects</code></td><td>Active rows</td><td>No</td><td>Staff all rows</td><td>Staff only</td></tr>
+<tr><td><code>testimonials</code></td><td>Active rows</td><td>No</td><td>Staff all rows</td><td>Staff only</td></tr>
+<tr><td><code>staff</code></td><td>No</td><td>No</td><td>Own row</td><td>Own profile columns</td></tr>
+<tr><td><code>company_settings</code></td><td>Yes</td><td>No</td><td>Yes</td><td>Staff only</td></tr>
+<tr><td><code>admin_login_events</code></td><td>No</td><td>Failed logins only</td><td>Staff only</td><td>Staff insert/delete</td></tr>
+<tr><td><code>storage.objects</code></td><td>Public buckets</td><td>No</td><td>Public read</td><td>Staff buckets only</td></tr></tbody></table>
+<p><code>supabase/admin.sql</code> replaces the original blanket <code>authenticated</code> policies with <code>public.is_staff()</code> policies. Running <code>schema.sql</code> alone is not sufficient for production; <code>admin.sql</code> is mandatory for staff-only enforcement.</p>
+<h2 id="11-4-grants">11.4 Grants</h2>
+<p>Key grants from <code>schema.sql</code>:</p>
+<pre><code class="language-sql">grant insert (id, name, phone, email, location, material, quantity, message, source)
+  on public.quotes to anon, authenticated;
+grant insert (id, customer_name, phone, email, delivery_location, product, quantity, notes, source)
+  on public.orders to anon, authenticated;
+grant insert (id, name, phone, email, subject, message)
+  on public.contacts to anon, authenticated;
+
+grant select on public.products, public.projects, public.testimonials to anon, authenticated;
+grant select, insert, update, delete on public.quotes, public.orders, public.contacts to authenticated;
+grant select, insert, update, delete on public.products, public.projects, public.testimonials to authenticated;</code></pre>
+<p><code>admin.sql</code> additionally revokes broad access to <code>staff</code>, <code>company_settings</code> and <code>admin_login_events</code>, then grants only the minimum required operations. Staff update permission is column-scoped:</p>
+<pre><code class="language-sql">grant update (full_name, job_title, phone, avatar_url, bio, last_seen_at)
+  on public.staff to authenticated;</code></pre>
+<h2 id="11-5-storage-security">11.5 Storage security</h2>
+<ul><li>Public read is allowed only for the four named buckets.</li>
+<li>Write operations require <code>authenticated</code> plus <code>public.is_staff()</code>.</li>
+<li>Uploads are limited to 5 MB and JPEG, PNG, WebP or AVIF.</li>
+<li>Client-side validation runs before upload, but the storage policy is the real control.</li>
+<li>The avatar bucket has its own staff-only manage policy.</li></ul>
+<h2 id="11-6-secrets-and-repository-hygiene">11.6 Secrets and repository hygiene</h2>
+<ul><li><code>.env</code> is ignored by Git.</li>
+<li><code>js/config.js</code> contains only the project URL and publishable key.</li>
+<li>The <code>service_role</code> key must never appear in the repository, browser bundles or screenshots.</li>
+<li>GitHub Actions can read <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> from repository secrets.</li>
+<li>The optional <code>ADMIN_PASSWORD</code> must not be committed.</li></ul>
+<h2 id="11-7-headers-and-transport">11.7 Headers and transport</h2>
+<p>GitHub Pages provides HTTPS but limited custom headers. The optional Netlify configuration adds:</p>
+<pre><code>Cache-Control: no-store, must-revalidate   (for /js/config.js)
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: geolocation=(), microphone=(), camera=()</code></pre>
+<p>If the site moves to Netlify or Cloudflare Pages, consider adding a Content-Security-Policy after testing Supabase, Google Fonts and inline SVG usage.</p>
+<h2 id="11-8-hardening-recommendations">11.8 Hardening recommendations</h2>
+<ol><li>Disable public sign-ups in Supabase.</li>
+<li>Enable MFA on Supabase and GitHub owner accounts.</li>
+<li>Add CAPTCHA or rate limiting to public forms if spam appears.</li>
+<li>Review staff access quarterly and remove leavers immediately.</li>
+<li>Add a privacy notice and define a retention period.</li>
+<li>Add automated tests for RLS policies.</li>
+<li>Consider a staging Supabase project for schema changes.</li>
+<li>Monitor Supabase logs for unusual insert or auth patterns.</li>
+<li>Keep dependencies updated and rebuild bundles.</li>
+<li>Use a custom domain with HSTS once HTTPS is stable.</li></ol>
+<hr>
+<h1 id="12-storage-buckets">12. Storage Buckets</h1>
+<h2 id="12-1-configuration">12.1 Configuration</h2>
+<table><thead><tr><th>Bucket</th><th>Public</th><th>Size limit</th><th>MIME types</th><th>Policies</th></tr></thead><tbody><tr><td><code>product-images</code></td><td>Yes</td><td>5 MB</td><td>JPEG, PNG, WebP, AVIF</td><td>Public read; staff manage</td></tr>
+<tr><td><code>project-images</code></td><td>Yes</td><td>5 MB</td><td>JPEG, PNG, WebP, AVIF</td><td>Public read; staff manage</td></tr>
+<tr><td><code>gallery-images</code></td><td>Yes</td><td>5 MB</td><td>JPEG, PNG, WebP, AVIF</td><td>Public read; staff manage</td></tr>
+<tr><td><code>staff-avatars</code></td><td>Yes</td><td>5 MB</td><td>JPEG, PNG, WebP, AVIF</td><td>Public read; staff manage</td></tr></tbody></table>
+<p><code>schema.sql</code> creates the first three buckets and their policies. <code>admin.sql</code> creates <code>staff-avatars</code> and its policies. Both files update bucket settings on conflict, so re-running them is safe.</p>
+<h2 id="12-2-path-convention">12.2 Path convention</h2>
+<p><code>uploadPublicImage()</code> builds a path as:</p>
+<pre><code>[folder]/&lt;timestamp&gt;-&lt;sanitised-file-name&gt;</code></pre>
+<p>The filename is lowercased, non-alphanumeric characters become hyphens, and repeated hyphens collapse. <code>upsert</code> is false, so an upload never silently overwrites an existing file.</p>
+<p>Examples:</p>
+<pre><code>products/1712345678901-sharp-sand-yard.jpg
+projects/1712345678901-east-legon-site.webp
+avatars/1712345678901-jane-doe.png</code></pre>
+<h2 id="12-3-upload-validation">12.3 Upload validation</h2>
+<p>Client-side checks in <code>services/storage.ts</code>:</p>
+<ul><li>MIME type must be one of JPEG, PNG, WebP or AVIF.</li>
+<li>File size must be at most 5 MB.</li></ul>
+<p>Server-side checks:</p>
+<ul><li>Bucket policy requires an authenticated staff user.</li>
+<li>Bucket configuration enforces the same size and MIME limits.</li>
+<li>The storage API returns an error for rejected files, which the portal displays.</li></ul>
+<h2 id="12-4-url-resolution">12.4 URL resolution</h2>
+<p><code>resolveImageUrl(value, bucket)</code>:</p>
+<ul><li>returns an empty string for empty input;</li>
+<li>passes through absolute URLs, <code>data:</code> URLs and <code>images/</code> paths;</li>
+<li>converts other values to a public storage URL.</li></ul>
+<p>This allows a mix of repository images and uploaded images without changing the renderer.</p>
+<h2 id="12-5-lifecycle-and-cleanup">12.5 Lifecycle and cleanup</h2>
+<ul><li>Deleting a catalogue row does not automatically delete its image.</li>
+<li>Replacing an image leaves the old file unless <code>removePublicImage()</code> is called.</li>
+<li>Before deleting a file, confirm no other row references it.</li>
+<li>Periodically list bucket contents and remove orphans.</li>
+<li>Keep original photography outside Supabase as a backup.</li></ul>
+<h2 id="12-6-caching">12.6 Caching</h2>
+<p>Uploads use <code>cacheControl: &quot;31536000&quot;</code> (one year). Because filenames include a timestamp, replacing an image creates a new URL and avoids stale caches. Do not reuse the same filename for different content unless you also change the cache strategy.</p>
+<hr>
+<h1 id="13-environment-variables">13. Environment Variables</h1>
+<h2 id="13-1-variables">13.1 Variables</h2>
+<table><thead><tr><th>Name</th><th>Required</th><th>Scope</th><th>Description</th></tr></thead><tbody><tr><td><code>SUPABASE_URL</code></td><td>Yes</td><td>Build</td><td>Project URL, for example <code>https://project.supabase.co</code></td></tr>
+<tr><td><code>SUPABASE_ANON_KEY</code></td><td>Yes</td><td>Build</td><td>Publishable/anon key used by the browser</td></tr>
+<tr><td><code>ADMIN_PASSWORD</code></td><td>No</td><td>Node server</td><td>Password for the optional posts API</td></tr>
+<tr><td><code>PORT</code></td><td>No</td><td>Node server</td><td>HTTP port, default 3000</td></tr></tbody></table>
+<h2 id="13-2-precedence">13.2 Precedence</h2>
+<p><code>scripts/build.mjs</code> reads:</p>
+<pre><code class="language-js">const fileEnv = readEnvFile(path.join(root, &quot;.env&quot;));
+const read = (key) =&gt; String(process.env[key] ?? fileEnv[key] ?? &quot;&quot;).trim();</code></pre>
+<p><code>process.env</code> takes precedence over <code>.env</code>, which is convenient in CI. Quoted values are unquoted. Empty values are allowed and cause the site to run in static mode.</p>
+<h2 id="13-3-generated-config">13.3 Generated config</h2>
+<pre><code class="language-js">window.DK_SUPABASE = {
+  url: &quot;https://project.supabase.co&quot;,
+  anonKey: &quot;public-publishable-key&quot;
+};</code></pre>
+<p>The file is deliberately readable and is served with <code>no-store</code> on Netlify. On GitHub Pages, the file is part of the deployment artifact and may be cached by browsers; a hard refresh resolves stale credentials after a rotation.</p>
+<h2 id="13-4-github-actions-secrets">13.4 GitHub Actions secrets</h2>
+<p>Optional repository secrets:</p>
+<ul><li><code>SUPABASE_URL</code></li>
+<li><code>SUPABASE_ANON_KEY</code></li></ul>
+<p>If both exist, the workflow runs <code>npm run build</code> and regenerates the config. If either is missing, it keeps the committed <code>js/config.js</code>. Never add a <code>service_role</code> key as a secret used in the build.</p>
+<h2 id="13-5-rotation-procedure">13.5 Rotation procedure</h2>
+<ol><li>Generate or copy the new publishable key in Supabase.</li>
+<li>Update <code>.env</code>.</li>
+<li>Run <code>npm run build</code>.</li>
+<li>Run <code>npm run check</code>.</li>
+<li>Commit <code>js/config.js</code> and the rebuilt bundles.</li>
+<li>Push to <code>main</code>.</li>
+<li>Verify the live site and portal.</li>
+<li>Revoke the old key in Supabase after confirming the new deployment.</li></ol>
+<p>If a key is compromised at the <code>service_role</code> level, treat it as a full database incident: rotate immediately, review logs, and check for data changes.</p>
+<hr>
+<h1 id="14-deployment-setup">14. Deployment Setup</h1>
+<h2 id="14-1-github-pages-workflow">14.1 GitHub Pages workflow</h2>
+<p>File: <code>.github/workflows/deploy-pages.yml</code></p>
+<p>Triggers:</p>
+<ul><li>push to <code>main</code></li>
+<li>manual <code>workflow_dispatch</code></li></ul>
+<p>Permissions:</p>
+<pre><code class="language-yaml">contents: read
+pages: write
+id-token: write</code></pre>
+<p>Concurrency: one deployment at a time; in-progress runs are cancelled.</p>
+<p><strong>Build job</strong></p>
+<ol><li>Checkout the repository.</li>
+<li>Set up Node 20 with npm caching.</li>
+<li><code>npm ci</code>.</li>
+<li>If <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> secrets exist, run <code>npm run build</code>.</li>
+<li>Run <code>npm run check</code>.</li>
+<li>Create <code>dist/</code> and copy the static allowlist.</li>
+<li>Assert the three generated JS files exist and <code>config.js</code> contains <code>DK_SUPABASE</code>.</li>
+<li>Configure Pages and upload the artifact.</li></ol>
+<p><strong>Deploy job</strong></p>
+<ol><li>Deploy the artifact with <code>actions/deploy-pages@v4</code>.</li>
+<li>Expose the deployment URL through the <code>github-pages</code> environment.</li></ol>
+<h2 id="14-2-what-the-check-script-verifies">14.2 What the check script verifies</h2>
+<p><code>scripts/check.mjs</code> validates, without needing credentials:</p>
+<ul><li>required SQL schema, seed, staff allowlist, RLS and storage policy statements;</li>
+<li>quote, order and contact form wiring;</li>
+<li>dynamic content hydration and the presence of generated bundles/config;</li>
+<li>staff dashboard auth, inbox, catalogue and upload wiring;</li>
+<li>company settings, staff profiles and login activity wiring.</li></ul>
+<p>It exits non-zero on failure, blocking deployment.</p>
+<h2 id="14-3-manual-deployment">14.3 Manual deployment</h2>
+<pre><code class="language-bash">npm ci
+npm run build
+npm run check
+git add -A
+git commit -m &quot;Describe the change&quot;
+git push origin main</code></pre>
+<p>Watch <strong>Actions → Deploy to GitHub Pages</strong>. A typical run takes one to two minutes.</p>
+<h2 id="14-4-custom-domain">14.4 Custom domain</h2>
+<ol><li>Add the domain under <strong>Settings → Pages → Custom domain</strong>.</li>
+<li>Create the DNS records GitHub specifies.</li>
+<li>Wait for the certificate and enable <strong>Enforce HTTPS</strong>.</li>
+<li>Update canonical and Open Graph URLs in every HTML page.</li>
+<li>Update <code>sitemap.xml</code> and <code>robots.txt</code>.</li>
+<li>Submit the new sitemap to Google Search Console.</li>
+<li>Optionally add a <code>CNAME</code> file if the deployment process requires it.</li></ol>
+<p>The current canonical domain is <code>https://www.dkagboconstruction.com</code>, while the preview is served from a repository subpath. This mismatch should be resolved before serious SEO work.</p>
+<h2 id="14-5-netlify-and-cloudflare-pages">14.5 Netlify and Cloudflare Pages</h2>
+<p><code>netlify.toml</code> provides:</p>
+<ul><li>publish directory <code>.</code> with no build command;</li>
+<li>no-store caching for <code>js/config.js</code>;</li>
+<li>security headers;</li>
+<li>301 redirects from extensionless URLs to <code>.html</code>.</li></ul>
+<p>Because generated files are committed, a static host can deploy the repository as-is. Run <code>npm run build</code> locally after changing <code>.env</code> and commit the results.</p>
+<h2 id="14-6-other-static-hosts">14.6 Other static hosts</h2>
+<ol><li>Run <code>npm run build</code>.</li>
+<li>Upload everything except <code>node_modules/</code>, <code>.git/</code>, <code>server.js</code>, <code>data/</code> (unless using server mode), <code>supabase/</code>, <code>scripts/</code>, <code>src/</code>, <code>services/</code>, <code>lib/</code>, <code>types/</code> and <code>.env</code>.</li>
+<li>Ensure <code>js/config.js</code>, <code>js/dk-supabase.js</code> and <code>js/admin-app.js</code> are present.</li>
+<li>Configure HTTPS.</li>
+<li>Add SPA-style rewrites only if hash routing is replaced by path routing.</li></ol>
+<h2 id="14-7-node-hosting">14.7 Node hosting</h2>
+<p><code>server.js</code> is a zero-dependency static server with a JSON posts API. It is suitable for a small demo, not for multi-user production. If used:</p>
+<ul><li>set <code>ADMIN_PASSWORD</code>;</li>
+<li>set <code>PORT</code>;</li>
+<li>ensure <code>data/</code> is writable and backed up;</li>
+<li>place HTTPS in front;</li>
+<li>accept that sessions are in memory and reset on restart.</li></ul>
+<p>The Supabase portal does not depend on <code>server.js</code>.</p>
+<h2 id="14-8-rollback">14.8 Rollback</h2>
+<pre><code class="language-bash">git revert &lt;bad-commit&gt;
+git push origin main</code></pre>
+<p>Or use the GitHub <strong>Revert</strong> button. For database changes, restore from a Supabase backup or apply a forward fix. Avoid deleting columns or tables to undo an application deployment.</p>
+<h2 id="14-9-post-deployment-verification">14.9 Post-deployment verification</h2>
+<ul><li>Actions run is green.</li>
+<li>Homepage, products, projects and contact load.</li>
+<li>Mobile navigation opens and closes.</li>
+<li>One test form submission reaches Supabase.</li>
+<li>Staff portal signs in and shows counts.</li>
+<li>Settings and images load.</li>
+<li>No new console errors.</li>
+<li>The deployed <code>js/config.js</code> points to the intended project.</li></ul>
+<hr>
+<h1 id="15-maintenance-guide">15. Maintenance Guide</h1>
+<h2 id="15-1-routine-operations">15.1 Routine operations</h2>
+<table><thead><tr><th>Cadence</th><th>Task</th></tr></thead><tbody><tr><td>Daily</td><td>Triage new enquiries, confirm dispatches, check portal errors</td></tr>
+<tr><td>Weekly</td><td>Review open quotes/orders, verify catalogue accuracy, check storage usage</td></tr>
+<tr><td>Monthly</td><td>Export enquiry CSVs, review login activity, run <code>npm run check</code>, review dependency updates</td></tr>
+<tr><td>Quarterly</td><td>Review staff access, test backups, audit RLS, review image sizes and Lighthouse scores</td></tr>
+<tr><td>Annually</td><td>Renew domain and accounts, review privacy/retention, plan upgrades</td></tr></tbody></table>
+<h2 id="15-2-adding-a-staff-member">15.2 Adding a staff member</h2>
+<ol><li>Create the Auth user in Supabase with <strong>Auto Confirm User</strong> enabled.</li>
+<li>Insert the allowlist row:</li></ol>
+<pre><code class="language-sql">insert into public.staff (user_id, email)
+select id, email from auth.users
+where lower(email) = lower(&#39;new.staff@example.com&#39;)
+on conflict (user_id) do nothing;</code></pre>
+<ol><li>Confirm the row:</li></ol>
+<pre><code class="language-sql">select user_id, email, role, created_at
+from public.staff
+order by created_at;</code></pre>
+<ol><li>Ask the staff member to sign in and update their profile.</li>
+<li>Record the access grant in the company&#39;s access register.</li></ol>
+<h2 id="15-3-removing-a-staff-member">15.3 Removing a staff member</h2>
+<pre><code class="language-sql">delete from public.staff where email = &#39;leaving.staff@example.com&#39;;</code></pre>
+<p>Then disable or delete the Auth user. Review recent login events and content changes if the departure is not amicable.</p>
+<h2 id="15-4-schema-changes">15.4 Schema changes</h2>
+<ol><li>Create a new SQL migration file or append an idempotent block to the appropriate file.</li>
+<li>Test on a staging project.</li>
+<li>Update <code>types/database.ts</code>.</li>
+<li>Update services and UI.</li>
+<li>Run <code>npm run build</code>, <code>npx tsc --noEmit</code> and <code>npm run check</code>.</li>
+<li>Apply to production during a quiet period.</li>
+<li>Verify both public and staff flows.</li>
+<li>Commit the SQL and code together.</li></ol>
+<p>Do not edit the live schema only; the repository must remain reproducible.</p>
+<h2 id="15-5-updating-dependencies">15.5 Updating dependencies</h2>
+<pre><code class="language-bash">npm outdated
+npm update
+npm run build
+npx tsc --noEmit
+npm run check</code></pre>
+<p>Test the portal and forms after updating <code>@supabase/supabase-js</code> or esbuild. Commit <code>package-lock.json</code> with the rebuild.</p>
+<h2 id="15-6-rebuilding-after-credential-changes">15.6 Rebuilding after credential changes</h2>
+<pre><code class="language-bash">npm run build
+npm run check
+git add js/config.js js/dk-supabase.js js/admin-app.js
+git commit -m &quot;Rebuild bundles with updated Supabase config&quot;
+git push origin main</code></pre>
+<h2 id="15-7-backups-and-restore">15.7 Backups and restore</h2>
+<ul><li>Enable the strongest backup plan available in Supabase.</li>
+<li>Export enquiry and content tables to CSV monthly.</li>
+<li>Keep a copy of <code>images/</code> and the Git repository.</li>
+<li>Document the restore procedure and test it.</li>
+<li>For a full logical backup, use <code>pg_dump</code> with the database connection string from Supabase.</li></ul>
+<h2 id="15-8-monitoring">15.8 Monitoring</h2>
+<ul><li>Check GitHub Actions after every push.</li>
+<li>Use Supabase logs for API, auth and storage errors.</li>
+<li>Watch for spikes in failed logins or form inserts.</li>
+<li>Monitor storage usage against the plan limit.</li>
+<li>Add uptime monitoring for the public URL and the portal.</li>
+<li>Record incidents with time, symptom, cause, fix and follow-up.</li></ul>
+<h2 id="15-9-troubleshooting-reference">15.9 Troubleshooting reference</h2>
+<table><thead><tr><th>Error or symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>PGRST205</code> for <code>company_settings</code></td><td><code>admin.sql</code> not run</td><td>Run <code>supabase/admin.sql</code>, reload</td></tr>
+<tr><td>Login activity empty</td><td>Table missing or no events yet</td><td>Run <code>admin.sql</code>; sign out and in</td></tr>
+<tr><td><code>SUPABASE_NOT_CONFIGURED</code></td><td>Missing/placeholder config</td><td>Set <code>.env</code>, run <code>npm run build</code></td></tr>
+<tr><td><code>new row violates row-level security policy</code></td><td>Not staff, wrong policy, or missing grant</td><td>Check <code>staff</code> row, <code>is_staff()</code>, policy and grant</td></tr>
+<tr><td><code>permission denied for table</code></td><td>Grant missing for the role/column</td><td>Review <code>grant</code> statements</td></tr>
+<tr><td>Upload rejected</td><td>Type or size outside bucket limits</td><td>Use allowed format under 5 MB</td></tr>
+<tr><td>Image 404</td><td>Deleted file or wrong bucket/path</td><td>Re-upload or correct <code>image_url</code></td></tr>
+<tr><td>Admin signs in then returns to login</td><td>No <code>staff</code> row</td><td>Add allowlist entry</td></tr>
+<tr><td>Changes not visible</td><td>Cache, inactive item, or wrong environment</td><td>Hard refresh, check <code>is_active</code>, check config</td></tr>
+<tr><td>Action fails at <code>npm run check</code></td><td>Source and generated files out of sync</td><td>Run <code>npm run build</code> locally and commit</td></tr>
+<tr><td>GitHub Pages shows old content</td><td>Deployment still running or browser cache</td><td>Wait for Actions, hard refresh</td></tr>
+<tr><td>404 on extensionless URL</td><td>Static host rewrite missing</td><td>Use <code>.html</code> or configure redirects</td></tr></tbody></table>
+<h2 id="15-10-security-maintenance">15.10 Security maintenance</h2>
+<ul><li>Review Supabase Auth users and <code>staff</code> rows monthly.</li>
+<li>Remove unused storage objects.</li>
+<li>Rotate keys after any suspected exposure.</li>
+<li>Keep public sign-ups disabled.</li>
+<li>Review RLS whenever a table or column is added.</li>
+<li>Test that anon cannot select from enquiry tables.</li>
+<li>Keep the Supabase and GitHub owner accounts under company control.</li></ul>
+<hr>
+<h1 id="16-future-enhancements">16. Future Enhancements</h1>
+<table><thead><tr><th>Priority</th><th>Enhancement</th><th>Technical approach</th></tr></thead><tbody><tr><td>High</td><td>Custom domain and SEO cleanup</td><td>DNS + Pages custom domain; update canonical/OG/sitemap; add <code>LocalBusiness</code> JSON-LD</td></tr>
+<tr><td>High</td><td>Enquiry notifications</td><td>Supabase Edge Function or database webhook → Resend/Postmark/Twilio; store delivery status</td></tr>
+<tr><td>High</td><td>Privacy notice and consent</td><td>Static policy page; add consent copy and retention documentation</td></tr>
+<tr><td>Medium</td><td>CAPTCHA / rate limiting</td><td>Cloudflare Turnstile or hCaptcha; server-side verification via Edge Function</td></tr>
+<tr><td>Medium</td><td>WhatsApp Business API</td><td>Edge Function with approved templates; replace manual WhatsApp links</td></tr>
+<tr><td>Medium</td><td>Online payments</td><td>Paystack/Hubtel checkout; webhook updates order status; never store card data</td></tr>
+<tr><td>Medium</td><td>Delivery-fee calculator</td><td>Region/load matrix table; quote estimate; staff confirmation remains final</td></tr>
+<tr><td>Medium</td><td>Move news into Supabase</td><td><code>posts</code> table, RLS, staff editor, public renderer; retire <code>posts-store.js</code></td></tr>
+<tr><td>Medium</td><td>Image optimisation</td><td>Client-side compression before upload; Supabase image transformations on paid plans</td></tr>
+<tr><td>Low</td><td>Customer order tracking</td><td>Tokenised status page or magic link; avoid customer accounts initially</td></tr>
+<tr><td>Low</td><td>Inventory</td><td>Stock table and reservation logic; careful concurrency design</td></tr>
+<tr><td>Low</td><td>Analytics</td><td>Privacy-friendly analytics (Plausible/Umami); track quote and order conversions</td></tr>
+<tr><td>Low</td><td>PWA</td><td>Service worker, manifest, offline catalogue; cache strategy required</td></tr>
+<tr><td>Low</td><td>Multi-language</td><td>JSON message catalogues and language switcher; SEO <code>hreflang</code></td></tr>
+<tr><td>Low</td><td>Automated tests</td><td>Playwright for public forms and portal; SQL tests for RLS; Lighthouse CI</td></tr>
+<tr><td>Low</td><td>Accessibility audit</td><td>WCAG 2.2 AA review, keyboard and screen-reader testing</td></tr></tbody></table>
+<p><strong>Implementation notes</strong></p>
+<ul><li>Prefer Edge Functions for anything that needs a secret or third-party API.</li>
+<li>Keep the browser on the publishable key only.</li>
+<li>Add new tables with RLS enabled and explicit grants in the same migration.</li>
+<li>Update <code>scripts/check.mjs</code> when adding a critical integration so CI catches regressions.</li>
+<li>Add a staging Supabase project before making destructive schema changes.</li></ul>
+<hr>
+<h1 id="17-testing-performed">17. Testing Performed</h1>
+<h2 id="17-1-automated-checks">17.1 Automated checks</h2>
+<table><thead><tr><th>Command</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code>npx tsc --noEmit</code></td><td>Type-checks the TypeScript source against the schema types</td><td>Passed</td></tr>
+<tr><td><code>npm run build</code></td><td>Writes <code>js/config.js</code> and bundles <code>dk-supabase</code> and <code>admin-app</code></td><td>Passed</td></tr>
+<tr><td><code>npm run check</code></td><td>Verifies SQL, forms, bundles, dashboard, settings, profiles and activity wiring</td><td>Passed</td></tr></tbody></table>
+<p>The check script is intentionally credential-free and runs in CI before every deployment.</p>
+<h2 id="17-2-manual-test-matrix">17.2 Manual test matrix</h2>
+<table><thead><tr><th>Area</th><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>Public pages</td><td>Load every page on desktop and mobile widths</td><td>Passed</td></tr>
+<tr><td>Navigation</td><td>Header, mobile drawer, footer and in-page anchors</td><td>Passed</td></tr>
+<tr><td>Products</td><td>Category filters and database hydration</td><td>Passed</td></tr>
+<tr><td>Projects</td><td>Category filters and lightbox</td><td>Passed</td></tr>
+<tr><td>Updates</td><td>Feed, search, filters and detail dialog</td><td>Passed</td></tr>
+<tr><td>Quote form</td><td>Required fields, success reference, duplicate guard, WhatsApp handoff</td><td>Passed</td></tr>
+<tr><td>Order form</td><td>Product, quantity, delivery location, success state</td><td>Passed</td></tr>
+<tr><td>Contact form</td><td>Subject, message, success state</td><td>Passed</td></tr>
+<tr><td>Database writes</td><td>Rows visible in Supabase after submission</td><td>Passed</td></tr>
+<tr><td>Staff login</td><td>Valid, invalid and non-allowlisted accounts</td><td>Passed</td></tr>
+<tr><td>Session</td><td>Reload persistence and sign-out</td><td>Passed</td></tr>
+<tr><td>Inbox</td><td>Merge, search, filters, status, notes, delete</td><td>Passed</td></tr>
+<tr><td>Catalogue</td><td>Create, edit, hide/show, delete, image upload</td><td>Passed</td></tr>
+<tr><td>Settings</td><td>Save and public hydration</td><td>Passed</td></tr>
+<tr><td>Profile</td><td>Save fields and avatar</td><td>Passed</td></tr>
+<tr><td>Activity</td><td>Login, logout and failed-login events</td><td>Passed</td></tr>
+<tr><td>Responsive admin</td><td>Sidebar drawer and content layout on mobile</td><td>Passed</td></tr>
+<tr><td>Deployment</td><td>Actions success and live asset verification</td><td>Passed</td></tr>
+<tr><td>Security</td><td>Anon read of enquiries blocked; non-staff portal access blocked</td><td>Passed</td></tr></tbody></table>
+<h2 id="17-3-test-data">17.3 Test data</h2>
+<p>Test submissions were created during verification. They should be deleted from <code>quotes</code>, <code>orders</code> and <code>contacts</code> before handover, or clearly marked as test records. Do not leave real-looking customer data in the production database.</p>
+<h2 id="17-4-limitations">17.4 Limitations</h2>
+<ul><li>No automated E2E browser suite.</li>
+<li>No formal penetration test.</li>
+<li>No load or stress test.</li>
+<li>No WCAG audit.</li>
+<li>No visual regression testing.</li>
+<li>No payment, email or SMS integration to test.</li>
+<li>RLS is verified manually; policy regression tests are recommended.</li></ul>
+<h2 id="17-5-recommended-automation">17.5 Recommended automation</h2>
+<ol><li><strong>Playwright</strong> for public form submission, portal login and catalogue CRUD.</li>
+<li><strong>SQL test scripts</strong> that assert anon cannot select enquiries and non-staff cannot write content.</li>
+<li><strong>Lighthouse CI</strong> for performance, accessibility and SEO budgets.</li>
+<li><strong>Link checker</strong> for internal and external links.</li>
+<li><strong>Dependency audit</strong> in CI (<code>npm audit --omit=dev</code>).</li>
+<li><strong>Screenshot regression</strong> for key pages at mobile and desktop widths.</li></ol>
+<hr>
+<h1 id="18-screenshots">18. Screenshots</h1>
+<p>Technical handover screenshots should capture configuration and evidence, with secrets masked.</p>
+<table><thead><tr><th>ID</th><th>Screenshot</th><th>Purpose</th></tr></thead><tbody><tr><td>T01</td><td>Supabase project overview</td><td>Confirm the correct project</td></tr>
+<tr><td>T02</td><td>Table editor: <code>quotes</code></td><td>Show schema and sample rows</td></tr>
+<tr><td>T03</td><td>Table editor: <code>staff</code></td><td>Show allowlisted users</td></tr>
+<tr><td>T04</td><td>Table editor: <code>company_settings</code></td><td>Show the single settings row</td></tr>
+<tr><td>T05</td><td>Authentication users list</td><td>Show staff accounts, passwords masked</td></tr>
+<tr><td>T06</td><td>Storage buckets list</td><td>Show the four buckets and policies</td></tr>
+<tr><td>T07</td><td>RLS policies for <code>quotes</code></td><td>Evidence of staff-only access</td></tr>
+<tr><td>T08</td><td>RLS policies for storage</td><td>Evidence of staff-only uploads</td></tr>
+<tr><td>T09</td><td>SQL Editor with <code>schema.sql</code> executed</td><td>Evidence of setup</td></tr>
+<tr><td>T10</td><td>SQL Editor with <code>admin.sql</code> executed</td><td>Evidence of hardening</td></tr>
+<tr><td>T11</td><td>GitHub Actions successful run</td><td>Evidence of deployment</td></tr>
+<tr><td>T12</td><td>GitHub Pages settings</td><td>Custom domain and HTTPS status</td></tr>
+<tr><td>T13</td><td>Repository secrets list</td><td>Names only, values masked</td></tr>
+<tr><td>T14</td><td>Browser console on the live site</td><td>No errors</td></tr>
+<tr><td>T15</td><td>Network tab showing Supabase requests</td><td>Successful API calls</td></tr>
+<tr><td>T16</td><td>Admin overview on desktop</td><td>Portal health</td></tr>
+<tr><td>T17</td><td>Admin overview on mobile</td><td>Responsive behaviour</td></tr>
+<tr><td>T18</td><td>Failed login event in activity</td><td>Audit evidence</td></tr></tbody></table>
+<p><strong>Guidance</strong></p>
+<ul><li>Mask publishable keys only if policy requires it; never screenshot the <code>service_role</code> key or database password.</li>
+<li>Blur customer names, phone numbers and emails.</li>
+<li>Capture at a consistent browser width and zoom.</li>
+<li>Store screenshots with the release or handover record, not only in chat.</li></ul>
+<hr>
+<h1 id="19-technical-challenges-and-solutions">19. Technical Challenges and Solutions</h1>
+<h2 id="19-1-static-hosting-with-a-secure-backend">19.1 Static hosting with a secure backend</h2>
+<p><strong>Problem:</strong> GitHub Pages cannot run server code, so authentication and privileged writes need an external service.</p>
+<p><strong>Solution:</strong> Supabase provides Auth, Postgres, Storage and a REST API. The browser holds only the publishable key, and RLS enforces access.</p>
+<p><strong>Trade-off:</strong> Vendor dependency and plan limits, but no server to patch and very low hosting cost.</p>
+<h2 id="19-2-protecting-a-public-key">19.2 Protecting a public key</h2>
+<p><strong>Problem:</strong> Any key shipped to the browser can be copied.</p>
+<p><strong>Solution:</strong> Treat the publishable key as public. Enforce authorisation in Postgres with RLS and a staff allowlist. Never ship <code>service_role</code>.</p>
+<p><strong>Verification:</strong> Attempt anon reads of <code>quotes</code>, <code>orders</code> and <code>contacts</code>; they must return no rows. Attempt portal access with a valid non-staff account; it must be rejected.</p>
+<h2 id="19-3-public-inserts-without-public-reads">19.3 Public inserts without public reads</h2>
+<p><strong>Problem:</strong> Forms need to write, but reading the inserted row back would require a select policy that exposes submissions.</p>
+<p><strong>Solution:</strong> Generate the UUID in the browser with <code>crypto.randomUUID()</code>, insert it, and never read the row back. The success reference is derived from the known UUID.</p>
+<p><strong>Benefit:</strong> Anonymous users can submit but cannot enumerate or read other submissions.</p>
+<h2 id="19-4-preventing-anonymous-users-from-setting-internal-fields">19.4 Preventing anonymous users from setting internal fields</h2>
+<p><strong>Problem:</strong> A table-level insert grant would let a crafted request set <code>status</code>, <code>admin_notes</code> or timestamps.</p>
+<p><strong>Solution:</strong> Grant insert only on customer-facing columns. The database applies defaults for status and timestamps.</p>
+<p><strong>Verification:</strong> Attempt an insert containing <code>status</code> as anon; it must fail.</p>
+<h2 id="19-5-staff-only-access-without-recursive-policies">19.5 Staff-only access without recursive policies</h2>
+<p><strong>Problem:</strong> A policy on <code>staff</code> that queries <code>staff</code> can recurse.</p>
+<p><strong>Solution:</strong> Use a <code>security definer</code> function <code>public.is_staff()</code> with a fixed empty <code>search_path</code>, and call it from other policies. Grant execute only to <code>authenticated</code>.</p>
+<h2 id="19-6-no-server-side-email">19.6 No server-side email</h2>
+<p><strong>Problem:</strong> A static site cannot send transactional email without a third-party service or server function.</p>
+<p><strong>Solution:</strong> Save the enquiry, then offer a prefilled WhatsApp message or mailto link. Staff can respond immediately from the company phone or inbox.</p>
+<p><strong>Next step:</strong> Add an Edge Function or webhook for automatic notifications if volume justifies it.</p>
+<h2 id="19-7-content-fallback">19.7 Content fallback</h2>
+<p><strong>Problem:</strong> If Supabase is unavailable, database-driven sections could render empty.</p>
+<p><strong>Solution:</strong> Keep the original hard-coded content in the HTML. Hydration replaces it only when data loads successfully. Forms fall back to the original preview/WhatsApp flow.</p>
+<p><strong>Trade-off:</strong> Some duplication between static markup and seed data, but a resilient public site.</p>
+<h2 id="19-8-logo-and-typography-polish">19.8 Logo and typography polish</h2>
+<p><strong>Problem:</strong> The supplied logo had transparent padding, making it look small, and the sidebar used a condensed uppercase face that looked tall and cramped.</p>
+<p><strong>Solution:</strong> Crop the logo to its visible content and increase its displayed height. For sidebars, switch to the normal-width body font, remove uppercase transformation, reduce tracking and set a comfortable line height.</p>
+<p><strong>Benefit:</strong> Clear branding and more comfortable reading without changing layout widths.</p>
+<h2 id="19-9-dual-admin-generations">19.9 Dual admin generations</h2>
+<p><strong>Problem:</strong> The repository contains an older posts editor and a newer Supabase portal, which can confuse maintainers.</p>
+<p><strong>Solution:</strong> <code>admin.html</code> loads only <code>js/admin-app.js</code>. The legacy files remain for the optional Node news API and are documented as superseded. The Supabase portal is the primary admin tool.</p>
+<h2 id="19-10-github-pages-subpath">19.10 GitHub Pages subpath</h2>
+<p><strong>Problem:</strong> The preview is served from <code>/dk-agbo-construction/</code>, so root-absolute asset paths would break.</p>
+<p><strong>Solution:</strong> Use relative paths for CSS, JS, images and links. Verify deployed assets after each change. If a custom domain is added at the root, relative paths continue to work.</p>
+<h2 id="19-11-reproducible-configuration">19.11 Reproducible configuration</h2>
+<p><strong>Problem:</strong> Static hosts may not run a build, but the site needs Supabase credentials.</p>
+<p><strong>Solution:</strong> Commit the generated <code>js/config.js</code> and bundles, and optionally regenerate them in CI from repository secrets. <code>netlify.toml</code> disables caching for the config file.</p>
+<h2 id="19-12-schema-drift">19.12 Schema drift</h2>
+<p><strong>Problem:</strong> The live database can diverge from <code>types/database.ts</code> and the SQL files.</p>
+<p><strong>Solution:</strong> Treat SQL as the source of truth, update types with schema changes, run type checks and the check script, and use a staging project for risky migrations.</p>
+<hr>
+<h1 id="20-conclusion">20. Conclusion</h1>
+<p>The DK Agbo Construction Ltd website is a small, understandable system with a clear separation of concerns:</p>
+<ul><li>static pages for presentation and resilience;</li>
+<li>Supabase for data, authentication and storage;</li>
+<li>a typed service layer for data access;</li>
+<li>a staff portal for day-to-day operations;</li>
+<li>GitHub Actions for repeatable deployment;</li>
+<li>SQL files for reproducible database setup.</li></ul>
+<p>The most important security property is that the browser never holds a privileged key. Authorisation lives in Postgres, and the staff allowlist prevents ordinary authenticated accounts from reading enquiries. The most important operational property is that content changes do not require a deployment, while code changes are versioned and reversible.</p>
+<p><strong>Immediate follow-up items</strong></p>
+<ol><li>Confirm <code>supabase/admin.sql</code> has been run on the live project.</li>
+<li>Remove verification rows from <code>quotes</code>, <code>orders</code> and <code>contacts</code>.</li>
+<li>Decide on and connect the production domain.</li>
+<li>Capture and archive the screenshot set.</li>
+<li>Add a privacy notice and confirm data-retention practice.</li>
+<li>Schedule the first monthly backup and access review.</li>
+<li>Record ownership of Supabase, GitHub and DNS accounts.</li></ol>
+<p><strong>Definition of done for future changes</strong></p>
+<ul><li>Type check, build and integration check pass.</li>
+<li>Public and staff flows tested on desktop and mobile.</li>
+<li>RLS reviewed for any new table or column.</li>
+<li>Documentation updated.</li>
+<li>Deployment verified live.</li>
+<li>Rollback path understood.</li></ul>
+<hr>
+<h1 id="appendix-a-sql-execution-order-and-verification">Appendix A — SQL Execution Order and Verification</h1>
+<h2 id="a-1-order">A.1 Order</h2>
+<ol><li><code>supabase/schema.sql</code> — tables, indexes, triggers, RLS, grants, three storage buckets.</li>
+<li><code>supabase/seed.sql</code> — 8 products, 9 projects, 4 testimonials.</li>
+<li>Create staff users in Supabase Authentication.</li>
+<li><code>supabase/admin.sql</code> — staff allowlist, <code>is_staff()</code>, staff-only policies, settings, profile fields, login audit, avatar bucket.</li></ol>
+<p>All three files are idempotent. Run them in the SQL Editor one at a time and check for errors before continuing.</p>
+<h2 id="a-2-verification-queries">A.2 Verification queries</h2>
+<pre><code class="language-sql">-- Tables
+select table_name
+from information_schema.tables
+where table_schema = &#39;public&#39;
+order by table_name;
+
+-- Row counts
+select &#39;quotes&#39; as table_name, count(*) from public.quotes
+union all select &#39;orders&#39;, count(*) from public.orders
+union all select &#39;contacts&#39;, count(*) from public.contacts
+union all select &#39;products&#39;, count(*) from public.products
+union all select &#39;projects&#39;, count(*) from public.projects
+union all select &#39;testimonials&#39;, count(*) from public.testimonials;
+
+-- Staff allowlist
+select user_id, email, role, created_at
+from public.staff
+order by created_at;
+
+-- Settings
+select * from public.company_settings;
+
+-- Recent login events
+select created_at, email, event
+from public.admin_login_events
+order by created_at desc
+limit 20;
+
+-- RLS enabled
+select relname, relrowsecurity
+from pg_class
+where relname in (
+  &#39;quotes&#39;,&#39;orders&#39;,&#39;contacts&#39;,&#39;products&#39;,&#39;projects&#39;,
+  &#39;testimonials&#39;,&#39;staff&#39;,&#39;company_settings&#39;,&#39;admin_login_events&#39;
+);
+
+-- Policies
+select schemaname, tablename, policyname, roles, cmd
+from pg_policies
+where schemaname = &#39;public&#39;
+order by tablename, policyname;
+
+-- Storage buckets
+select id, name, public, file_size_limit, allowed_mime_types
+from storage.buckets
+order by id;</code></pre>
+<h2 id="a-3-negative-security-checks">A.3 Negative security checks</h2>
+<p>Run as an anonymous client (for example from the browser console with the publishable key, or <code>curl</code> with the anon key):</p>
+<ul><li><code>select * from quotes</code> must return no rows or a permission error.</li>
+<li><code>select * from orders</code> must return no rows or a permission error.</li>
+<li><code>select * from contacts</code> must return no rows or a permission error.</li>
+<li>A valid non-staff authenticated user must not read the above tables.</li>
+<li>Anon insert with <code>status</code> or <code>admin_notes</code> must fail.</li>
+<li>Anon upload to a storage bucket must fail.</li></ul>
+<hr>
+<h1 id="appendix-b-service-function-reference">Appendix B — Service Function Reference</h1>
+<h2 id="b-1-public-services">B.1 Public services</h2>
+<table><thead><tr><th>Function</th><th>Signature</th><th>Behaviour</th></tr></thead><tbody><tr><td><code>createQuote</code></td><td><code>(QuoteInsert) =&gt; Promise&lt;{id}&gt;</code></td><td>Trims fields, generates UUID, inserts</td></tr>
+<tr><td><code>createOrder</code></td><td><code>(OrderInsert) =&gt; Promise&lt;{id}&gt;</code></td><td>Trims fields, generates UUID, inserts</td></tr>
+<tr><td><code>createContact</code></td><td><code>(ContactInsert) =&gt; Promise&lt;{id}&gt;</code></td><td>Trims fields, generates UUID, inserts</td></tr>
+<tr><td><code>listProducts</code></td><td><code>() =&gt; Promise&lt;Product[]&gt;</code></td><td>Active products by sort order then name</td></tr>
+<tr><td><code>getProductBySlug</code></td><td>`(slug) =&gt; Promise&lt;Product</td><td>null&gt;`</td><td>Active product by slug</td></tr>
+<tr><td><code>listProjects</code></td><td><code>() =&gt; Promise&lt;Project[]&gt;</code></td><td>Active projects by sort order then title</td></tr>
+<tr><td><code>listTestimonials</code></td><td><code>() =&gt; Promise&lt;Testimonial[]&gt;</code></td><td>Active testimonials by sort order</td></tr>
+<tr><td><code>uploadPublicImage</code></td><td><code>(bucket, file, folder?) =&gt; Promise&lt;{path, publicUrl}&gt;</code></td><td>Validates type/size, uploads, returns URL</td></tr>
+<tr><td><code>removePublicImage</code></td><td><code>(bucket, path) =&gt; Promise&lt;void&gt;</code></td><td>Removes a stored object</td></tr>
+<tr><td><code>fetchCompanySettings</code></td><td><code>() =&gt; Promise&lt;CompanySettingsRow&gt;</code></td><td>Reads <code>main</code>; throws on missing table</td></tr>
+<tr><td><code>getCompanySettingsSafe</code></td><td><code>() =&gt; Promise&lt;CompanySettingsRow&gt;</code></td><td>Falls back to defaults</td></tr>
+<tr><td><code>saveCompanySettings</code></td><td><code>(patch) =&gt; Promise&lt;CompanySettingsRow&gt;</code></td><td>Updates <code>main</code></td></tr></tbody></table>
+<h2 id="b-2-admin-services">B.2 Admin services</h2>
+<table><thead><tr><th>Function</th><th>Purpose</th></tr></thead><tbody><tr><td><code>signIn</code></td><td>Email/password sign-in</td></tr>
+<tr><td><code>signOut</code></td><td>Clear the session</td></tr>
+<tr><td><code>hasSession</code></td><td>Check for an active session</td></tr>
+<tr><td><code>currentStaff</code></td><td>Return staff status, row and missing-table flag</td></tr>
+<tr><td><code>updateStaffProfile</code></td><td>Update own profile fields</td></tr>
+<tr><td><code>touchStaffPresence</code></td><td>Update <code>last_seen_at</code></td></tr>
+<tr><td><code>recordLoginEvent</code></td><td>Insert a login/logout/failed event</td></tr>
+<tr><td><code>listLoginEvents</code></td><td>Read recent events</td></tr>
+<tr><td><code>listQuotes</code> / <code>listOrders</code> / <code>listContacts</code></td><td>Read enquiries</td></tr>
+<tr><td><code>updateQuote</code> / <code>updateOrder</code> / <code>updateContact</code></td><td>Update status/notes</td></tr>
+<tr><td><code>deleteQuote</code> / <code>deleteOrder</code> / <code>deleteContact</code></td><td>Delete enquiries</td></tr>
+<tr><td><code>listAllProducts</code> / <code>listAllProjects</code> / <code>listAllTestimonials</code></td><td>Staff reads including inactive</td></tr>
+<tr><td><code>saveProduct</code> / <code>saveProject</code> / <code>saveTestimonial</code></td><td>Insert or update</td></tr>
+<tr><td><code>deleteProduct</code> / <code>deleteProject</code> / <code>deleteTestimonial</code></td><td>Delete</td></tr>
+<tr><td><code>setProductActive</code> / <code>setProjectActive</code> / <code>setTestimonialActive</code></td><td>Toggle visibility</td></tr></tbody></table>
+<h2 id="b-3-browser-globals">B.3 Browser globals</h2>
+<table><thead><tr><th>Global</th><th>Set by</th><th>Purpose</th></tr></thead><tbody><tr><td><code>window.DK_SUPABASE</code></td><td><code>js/config.js</code></td><td>URL and publishable key</td></tr>
+<tr><td><code>window.DKBackend</code></td><td><code>src/main.ts</code></td><td><code>{ configured, submit(form) }</code></td></tr>
+<tr><td><code>window.DKSite</code></td><td><code>js/main.js</code></td><td>Validation, status, message building and lightbox hooks</td></tr></tbody></table>
+<hr>
+<h1 id="appendix-c-rls-policy-summary">Appendix C — RLS Policy Summary</h1>
+<table><thead><tr><th>Policy</th><th>Table</th><th>Role</th><th>Command</th><th>Rule</th></tr></thead><tbody><tr><td><code>quotes_insert_public</code></td><td><code>quotes</code></td><td>anon, authenticated</td><td>insert</td><td><code>true</code> plus column grants</td></tr>
+<tr><td><code>orders_insert_public</code></td><td><code>orders</code></td><td>anon, authenticated</td><td>insert</td><td><code>true</code> plus column grants</td></tr>
+<tr><td><code>contacts_insert_public</code></td><td><code>contacts</code></td><td>anon, authenticated</td><td>insert</td><td><code>true</code> plus column grants</td></tr>
+<tr><td><code>products_read_active</code></td><td><code>products</code></td><td>anon, authenticated</td><td>select</td><td><code>is_active</code></td></tr>
+<tr><td><code>projects_read_active</code></td><td><code>projects</code></td><td>anon, authenticated</td><td>select</td><td><code>is_active</code></td></tr>
+<tr><td><code>testimonials_read_active</code></td><td><code>testimonials</code></td><td>anon, authenticated</td><td>select</td><td><code>is_active</code></td></tr>
+<tr><td><code>quotes_manage_staff</code></td><td><code>quotes</code></td><td>authenticated</td><td>all</td><td><code>is_staff()</code></td></tr>
+<tr><td><code>orders_manage_staff</code></td><td><code>orders</code></td><td>authenticated</td><td>all</td><td><code>is_staff()</code></td></tr>
+<tr><td><code>contacts_manage_staff</code></td><td><code>contacts</code></td><td>authenticated</td><td>all</td><td><code>is_staff()</code></td></tr>
+<tr><td><code>products_manage_staff</code></td><td><code>products</code></td><td>authenticated</td><td>all</td><td><code>is_staff()</code></td></tr>
+<tr><td><code>projects_manage_staff</code></td><td><code>projects</code></td><td>authenticated</td><td>all</td><td><code>is_staff()</code></td></tr>
+<tr><td><code>testimonials_manage_staff</code></td><td><code>testimonials</code></td><td>authenticated</td><td>all</td><td><code>is_staff()</code></td></tr>
+<tr><td><code>staff_read_self</code></td><td><code>staff</code></td><td>authenticated</td><td>select</td><td><code>user_id = auth.uid()</code></td></tr>
+<tr><td><code>staff_update_self</code></td><td><code>staff</code></td><td>authenticated</td><td>update</td><td><code>user_id = auth.uid()</code></td></tr>
+<tr><td><code>company_settings_read_public</code></td><td><code>company_settings</code></td><td>anon, authenticated</td><td>select</td><td><code>true</code></td></tr>
+<tr><td><code>company_settings_write_staff</code></td><td><code>company_settings</code></td><td>authenticated</td><td>all</td><td><code>is_staff()</code></td></tr>
+<tr><td><code>login_events_insert_failed</code></td><td><code>admin_login_events</code></td><td>anon</td><td>insert</td><td><code>event = &#39;failed_login&#39; and user_id is null</code></td></tr>
+<tr><td><code>login_events_insert_staff</code></td><td><code>admin_login_events</code></td><td>authenticated</td><td>insert</td><td><code>user_id = auth.uid() and is_staff()</code></td></tr>
+<tr><td><code>login_events_read_staff</code></td><td><code>admin_login_events</code></td><td>authenticated</td><td>select</td><td><code>is_staff()</code></td></tr>
+<tr><td><code>login_events_delete_staff</code></td><td><code>admin_login_events</code></td><td>authenticated</td><td>delete</td><td><code>is_staff()</code></td></tr>
+<tr><td><code>public_read_media</code></td><td><code>storage.objects</code></td><td>anon, authenticated</td><td>select</td><td>bucket in the three content buckets</td></tr>
+<tr><td><code>staff_manage_media</code></td><td><code>storage.objects</code></td><td>authenticated</td><td>all</td><td>bucket in the three content buckets and <code>is_staff()</code></td></tr>
+<tr><td><code>public_read_avatars</code></td><td><code>storage.objects</code></td><td>anon, authenticated</td><td>select</td><td><code>bucket_id = &#39;staff-avatars&#39;</code></td></tr>
+<tr><td><code>staff_manage_avatars</code></td><td><code>storage.objects</code></td><td>authenticated</td><td>all</td><td><code>bucket_id = &#39;staff-avatars&#39; and is_staff()</code></td></tr></tbody></table>
+<p><strong>Important:</strong> the <code>*_manage_staff</code> policies replace the blanket policies created by <code>schema.sql</code>. Running <code>admin.sql</code> is required for production.</p>
+<hr>
+<h1 id="appendix-d-glossary">Appendix D — Glossary</h1>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Anon key</td><td>Supabase&#39;s public browser key; access is limited by RLS</td></tr>
+<tr><td>Artifact</td><td>The packaged static files uploaded to GitHub Pages</td></tr>
+<tr><td>Bundle</td><td>A compiled JavaScript file containing the source and its imports</td></tr>
+<tr><td>CI/CD</td><td>Continuous integration and continuous deployment</td></tr>
+<tr><td>Commit</td><td>A recorded change in Git</td></tr>
+<tr><td>CORS</td><td>Cross-origin resource sharing rules enforced by browsers and APIs</td></tr>
+<tr><td>Edge Function</td><td>A server-side function hosted by Supabase</td></tr>
+<tr><td>esbuild</td><td>The JavaScript and TypeScript bundler used by this project</td></tr>
+<tr><td>IFFE</td><td>Immediately invoked function expression; the bundle format</td></tr>
+<tr><td>JWT</td><td>JSON Web Token used by Supabase Auth sessions</td></tr>
+<tr><td>Migration</td><td>A versioned database change</td></tr>
+<tr><td>PostgREST</td><td>The component that exposes Postgres tables as a REST API</td></tr>
+<tr><td>Publishable key</td><td>Another name for the browser-safe Supabase key</td></tr>
+<tr><td>RLS</td><td>Row Level Security; per-row database authorisation</td></tr>
+<tr><td>Service role key</td><td>A secret Supabase key that bypasses RLS; never used in the browser</td></tr>
+<tr><td>Slug</td><td>A URL-safe identifier such as <code>sharp-sand</code></td></tr>
+<tr><td>SPA</td><td>Single-page application; the staff portal uses hash routing</td></tr>
+<tr><td>Trigger</td><td>A database function that runs automatically on insert/update</td></tr>
+<tr><td>UUID</td><td>A universally unique identifier</td></tr>
+<tr><td>XSS</td><td>Cross-site scripting; mitigated by escaping rendered values</td></tr></tbody></table>
+<hr>
+<h1 id="appendix-e-developer-handover-checklist">Appendix E — Developer Handover Checklist</h1>
+<table><thead><tr><th>Done</th><th>Item</th></tr></thead><tbody><tr><td>☐</td><td>Repository access confirmed for the company and maintainer</td></tr>
+<tr><td>☐</td><td><code>main</code> branch protection and deployment permissions reviewed</td></tr>
+<tr><td>☐</td><td>Supabase owner account under company control</td></tr>
+<tr><td>☐</td><td><code>schema.sql</code>, <code>seed.sql</code> and <code>admin.sql</code> executed</td></tr>
+<tr><td>☐</td><td><code>staff</code> allowlist populated and tested</td></tr>
+<tr><td>☐</td><td>Public sign-ups disabled</td></tr>
+<tr><td>☐</td><td><code>.env</code> and GitHub secrets configured</td></tr>
+<tr><td>☐</td><td><code>npm ci</code>, <code>npm run build</code>, <code>npx tsc --noEmit</code> and <code>npm run check</code> pass</td></tr>
+<tr><td>☐</td><td>Live deployment verified</td></tr>
+<tr><td>☐</td><td>RLS negative tests passed</td></tr>
+<tr><td>☐</td><td>Test rows removed from production tables</td></tr>
+<tr><td>☐</td><td>Backups enabled and restore procedure documented</td></tr>
+<tr><td>☐</td><td>Screenshot set captured</td></tr>
+<tr><td>☐</td><td>Custom domain decision recorded</td></tr>
+<tr><td>☐</td><td>Client documentation delivered and walkthrough completed</td></tr>
+<tr><td>☐</td><td>Support and escalation contacts recorded</td></tr></tbody></table>
+</main>
+</body>
+</html>

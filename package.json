@@ -5,7 +5,8 @@
   "description": "DK Agbo Construction Ltd website — static frontend with Supabase integration",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "docs": "node scripts/build-docs.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1"

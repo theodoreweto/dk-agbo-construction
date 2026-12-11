@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Documentation — DK Agbo Construction Ltd</title>
+<style>
+  :root { --ink:#16202a; --muted:#5b6773; --line:#dde3ea; --accent:#b45309; --dark:#101820; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#f2f5f8; }
+  header { background:var(--dark); color:#fff; padding:52px 24px 44px; }
+  .wrap { max-width:900px; margin:0 auto; }
+  .brand { display:flex; align-items:center; gap:14px; margin-bottom:30px; }
+  .brand img { width:54px; height:54px; object-fit:contain; background:#fff; border-radius:8px; padding:5px; }
+  .brand span { font-size:13px; color:#cbd5e1; line-height:1.4; }
+  .brand strong { display:block; font-size:15px; color:#fff; letter-spacing:.04em; }
+  h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(2rem,5vw,3rem); margin:0 0 12px; line-height:1.1; }
+  header p { color:#cbd5e1; font-size:1.05rem; max-width:640px; margin:0; }
+  main { padding:36px 24px 70px; }
+  .grid { display:grid; gap:22px; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:28px; box-shadow:0 6px 20px rgba(15,23,42,.06); display:flex; flex-direction:column; }
+  .card__kicker { font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  .card h2 { font-family:Georgia,"Times New Roman",serif; font-size:1.35rem; margin:8px 0 10px; }
+  .card p { color:var(--muted); line-height:1.55; flex:1; }
+  .card__links { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  .button { display:inline-block; padding:10px 16px; border-radius:7px; background:var(--dark); color:#fff; text-decoration:none; font-size:.9rem; font-weight:600; }
+  .button--ghost { background:#fff; color:var(--dark); border:1px solid var(--line); }
+  .note { margin-top:32px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px 28px; }
+  .note h2 { margin-top:0; font-size:1.1rem; }
+  .note p, .note li { color:var(--muted); line-height:1.6; }
+  code { background:#eef2f6; padding:2px 5px; border-radius:3px; font-size:.9em; }
+  footer { border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; padding-top:20px; margin-top:34px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="../images/dk-agbo-logo.png" alt="">
+      <span><strong>DK AGBO CONSTRUCTION LTD</strong>Website &amp; staff portal handover</span>
+    </div>
+    <h1>Project Documentation</h1>
+    <p>Two companion reports covering the client handover and the technical reference for the DK Agbo Construction Ltd website, staff dashboard, database and deployment pipeline.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid">
+    
+      <article class="card">
+        <span class="card__kicker">Client Handover Documentation</span>
+        <h2>Website &amp; Staff Portal</h2>
+        <p>A plain-English guide to the DK Agbo Construction Ltd website, staff dashboard and day-to-day operations</p>
+        <div class="card__links">
+          <a class="button" href="./client-handover.html">Open report</a>
+          
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="card__kicker">Technical Documentation</span>
+        <h2>Website, Database &amp; Deployment</h2>
+        <p>Architecture, schema, security model, build pipeline and maintenance reference for developers</p>
+        <div class="card__links">
+          <a class="button" href="./technical-documentation.html">Open report</a>
+          <a class="button button--ghost" href="./technical-documentation.pdf">Download PDF</a>
+        </div>
+      </article>
+  </div>
+  <section class="note">
+    <h2>Exporting to Word or PDF</h2>
+    <p>The HTML reports are self-contained and print-ready. Open either report and use <strong>Print → Save as PDF</strong> for a fresh PDF, or use the PDF buttons above where a copy has already been generated.</p>
+    <p>To create a Word document, open the HTML file in Microsoft Word and choose <strong>File → Save As → Word Document (.docx)</strong>. Review the page breaks and table widths after conversion.</p>
+    <p>To regenerate everything from the Markdown sources, run <code>npm run docs</code>.</p>
+  </section>
+  <footer>
+    Generated from <code>docs/client-handover.md</code> and <code>docs/technical-documentation.md</code>. Version 1.0 · December 2026.
+  </footer>
+</main>
+</body>
+</html>
