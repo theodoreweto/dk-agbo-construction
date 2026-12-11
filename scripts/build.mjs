@@ -45,11 +45,14 @@ window.DK_SUPABASE = ${JSON.stringify({ url, anonKey }, null, 2)};
 fs.writeFileSync(configPath, configBody, "utf8");
 
 await build({
-  entryPoints: [path.join(root, "src", "main.ts")],
+  entryPoints: {
+    "dk-supabase": path.join(root, "src", "main.ts"),
+    "admin-app": path.join(root, "src", "admin.ts"),
+  },
   bundle: true,
   format: "iife",
   target: ["es2019"],
-  outfile: path.join(root, "js", "dk-supabase.js"),
+  outdir: path.join(root, "js"),
   minify: true,
   sourcemap: false,
   legalComments: "none",
@@ -65,6 +68,6 @@ console.log("");
 console.log("  DK Agbo build complete");
 console.log("  ----------------------");
 console.log(`  Config: ${configured ? "Supabase credentials written to js/config.js" : "no credentials — site runs in static/demo mode"}`);
-console.log("  Bundle: js/dk-supabase.js");
+console.log("  Bundle: js/dk-supabase.js + js/admin-app.js");
 console.log("  Next:   open the site, or run `npm run check`");
 console.log("");

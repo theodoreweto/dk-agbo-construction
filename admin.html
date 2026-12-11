@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin — Content Manager | DK Agbo Construction Ltd</title>
+  <title>Staff Admin | DK Agbo Construction Ltd</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#101215">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -18,240 +18,99 @@
 </head>
 <body class="admin-body">
 
+  <!-- BOOT -->
+  <div class="admin-boot" id="bootView">
+    <span class="admin-spinner" aria-hidden="true"></span>
+    <span>Checking your session…</span>
+  </div>
+
   <!-- LOGIN -->
-  <div class="admin-login" id="loginView">
+  <div class="admin-login" id="loginView" hidden>
     <div class="admin-login__card">
       <a class="admin-login__brand" href="index.html" aria-label="DK Agbo Construction Ltd — home">
         <img src="images/dk-agbo-logo.png" alt="DK Agbo Construction Ltd" width="500" height="500">
       </a>
-      <span class="admin-kicker"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Admin area</span>
-      <h1>Sign in to manage updates</h1>
-      <p class="admin-login__intro">Post company news, price changes, delivery notices and project updates to the public website.</p>
+      <span class="admin-kicker">Staff area</span>
+      <h1>Sign in to the dashboard</h1>
+      <p class="admin-login__intro">Manage quote requests, orders and contact messages, and keep the product catalogue, projects and testimonials up to date.</p>
 
       <form id="loginForm" novalidate>
         <div class="field">
-          <label for="adminPassword">Admin password</label>
-          <div class="admin-password">
-            <input id="adminPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-            <button class="admin-password__toggle" id="passwordToggle" type="button" aria-label="Show password" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></button>
-          </div>
-          <span class="field__error">Please enter the admin password.</span>
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+          <span class="field__error">Please enter your email address.</span>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+          <span class="field__error">Please enter your password.</span>
         </div>
         <div class="admin-error" id="loginError" role="alert" hidden></div>
-        <button class="btn btn--primary btn--block btn--lg" type="submit" id="loginSubmit">Sign in <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+        <button class="admin-btn admin-btn--brand admin-btn--block" id="loginSubmit" type="submit">
+          <span class="admin-btn__label">Sign in</span>
+        </button>
       </form>
 
-      <div class="admin-mode" id="loginMode"><span class="admin-mode__dot"></span> Checking connection…</div>
-      <p class="admin-demo" id="demoHint" hidden>Local preview password: <code>dkagbo2026</code>. Sign in works without a server; posts are saved in this browser.</p>
-      <a class="admin-back" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> Back to website</a>
+      <p class="admin-login__foot">Access is limited to accounts on the staff allowlist. If you have just been set up, use the email and password created for you in Supabase Authentication.</p>
+      <a class="admin-login__back" href="index.html">Back to website</a>
     </div>
-    <p class="admin-login__foot">&copy; <span data-year>2026</span> DK Agbo Construction Ltd · Content management</p>
   </div>
 
   <!-- APP -->
-  <div class="admin-app" id="appView" hidden>
-    <header class="admin-bar">
-      <div class="admin-bar__brand">
-        <a href="index.html" aria-label="DK Agbo Construction Ltd — home"><img src="images/dk-agbo-logo.png" alt="DK Agbo Construction Ltd" width="500" height="500"></a>
-        <span class="admin-bar__divider" aria-hidden="true"></span>
-        <div class="admin-bar__title"><strong>Content manager</strong><span>News &amp; updates</span></div>
+  <div class="admin-shell" id="appView" hidden>
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar__brand">
+        <img src="images/dk-agbo-logo.png" alt="" width="500" height="500">
+        <div>
+          <strong>DK Agbo</strong>
+          <span>Operations dashboard</span>
+        </div>
       </div>
-      <div class="admin-bar__actions">
-        <span class="admin-mode admin-mode--bar" id="appMode"><span class="admin-mode__dot"></span> Local preview</span>
-        <a class="btn btn--ghost-light" href="updates.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg> View updates</a>
-        <button class="btn btn--ghost-light" type="button" id="logoutBtn"><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg> Sign out</button>
+
+      <nav class="admin-nav" aria-label="Admin sections">
+        <a class="admin-nav__item" href="#/overview" data-view="overview">Overview</a>
+
+        <p class="admin-nav__label">Enquiries</p>
+        <a class="admin-nav__item" href="#/quotes" data-view="quotes">Quote requests <span class="admin-nav__count" data-count="quotes"></span></a>
+        <a class="admin-nav__item" href="#/orders" data-view="orders">Orders <span class="admin-nav__count" data-count="orders"></span></a>
+        <a class="admin-nav__item" href="#/contacts" data-view="contacts">Messages <span class="admin-nav__count" data-count="contacts"></span></a>
+
+        <p class="admin-nav__label">Website content</p>
+        <a class="admin-nav__item" href="#/products" data-view="products">Products</a>
+        <a class="admin-nav__item" href="#/projects" data-view="projects">Projects</a>
+        <a class="admin-nav__item" href="#/testimonials" data-view="testimonials">Testimonials</a>
+      </nav>
+
+      <div class="admin-sidebar__foot">
+        <span class="admin-db" id="dbStatus">Checking database…</span>
+        <span class="admin-user" id="userEmail"></span>
+        <a class="admin-link" href="index.html" target="_blank" rel="noopener">View website</a>
+        <button class="admin-btn admin-btn--ghost admin-btn--small" id="signOutBtn" type="button">Sign out</button>
       </div>
-    </header>
+    </aside>
 
-    <div class="admin-layout">
-      <aside class="admin-side">
-        <div class="admin-side__head">
-          <button class="btn btn--primary btn--block" type="button" id="newPostBtn"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> New post</button>
-          <div class="admin-stats">
-            <div><strong id="statTotal">0</strong><span>Total</span></div>
-            <div><strong id="statPublished">0</strong><span>Published</span></div>
-            <div><strong id="statDrafts">0</strong><span>Drafts</span></div>
-          </div>
-          <div class="news-search admin-search">
-            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
-            <label class="sr-only" for="adminSearch">Search posts</label>
-            <input id="adminSearch" type="search" placeholder="Search posts…" autocomplete="off">
-          </div>
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <button class="admin-menu" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="adminSidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="admin-topbar__text">
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageSub">Your enquiries and website content at a glance.</p>
         </div>
-        <div class="admin-list" id="postList" aria-live="polite"></div>
-        <div class="admin-side__foot">
-          <button class="text-link" type="button" id="resetDemoBtn" hidden><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg> Reset demo posts</button>
-          <a class="text-link" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> Back to website</a>
-        </div>
-      </aside>
+        <div class="admin-topbar__actions" id="topActions"></div>
+      </header>
 
-      <section class="admin-main">
-        <div class="admin-welcome" id="editorEmpty">
-          <div class="admin-welcome__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></div>
-          <h2>Manage your website updates</h2>
-          <p>Select a post on the left to edit it, or create a new one. Published posts appear on the <a href="updates.html" target="_blank" rel="noopener">Updates page</a> and the three latest show on the homepage.</p>
-          <button class="btn btn--primary" type="button" id="welcomeNewBtn"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Write a new post</button>
-          <ul class="admin-tips">
-            <li><strong>Categories</strong> power the public filters — keep them consistent (Price Update, Company News, Project Update, Announcement, Guides).</li>
-            <li><strong>Pinned</strong> posts become the featured story at the top of the Updates page.</li>
-            <li><strong>Drafts</strong> stay hidden from visitors until you tick Published.</li>
-          </ul>
-        </div>
-
-        <div class="admin-editor" id="editor" hidden>
-          <div class="admin-editor__head">
-            <div>
-              <span class="admin-kicker" id="editorKicker">New post</span>
-              <h2 id="editorTitle">Write a new update</h2>
-            </div>
-            <div class="admin-editor__state" id="editorState"></div>
-          </div>
-
-          <form id="postForm" novalidate>
-            <input type="hidden" id="postId">
-            <div class="form-grid">
-              <div class="field field--full">
-                <label for="postTitle">Title <span class="req">*</span></label>
-                <input id="postTitle" name="title" type="text" placeholder="e.g. New sand stock now available at our Spintex yard" maxlength="140" required>
-                <span class="field__error">Please enter a title.</span>
-              </div>
-
-              <div class="field">
-                <label for="postCategory">Category <span class="req">*</span></label>
-                <input id="postCategory" name="category" type="text" list="categoryOptions" placeholder="e.g. Price Update" maxlength="40" required>
-                <datalist id="categoryOptions">
-                  <option value="Price Update"></option>
-                  <option value="Company News"></option>
-                  <option value="Project Update"></option>
-                  <option value="Announcement"></option>
-                  <option value="Guides"></option>
-                </datalist>
-                <span class="field__error">Please choose a category.</span>
-              </div>
-
-              <div class="field">
-                <label for="postDate">Date <span class="req">*</span></label>
-                <input id="postDate" name="date" type="date" required>
-                <span class="field__error">Please choose a date.</span>
-              </div>
-
-              <div class="field">
-                <label for="postAuthor">Author</label>
-                <input id="postAuthor" name="author" type="text" placeholder="e.g. DK Agbo Dispatch" maxlength="60">
-              </div>
-
-              <div class="field field--full">
-                <label for="postExcerpt">Summary <span class="req">*</span></label>
-                <textarea id="postExcerpt" name="excerpt" rows="3" maxlength="240" placeholder="One or two sentences shown on cards and in search results." required></textarea>
-                <span class="field__error">Please write a short summary.</span>
-                <small class="field__hint"><span id="excerptCount">0</span>/240 characters</small>
-              </div>
-
-              <div class="field field--full">
-                <label for="postBody">Full update <span class="req">*</span></label>
-                <textarea id="postBody" name="body" rows="12" placeholder="Write the full update. Leave a blank line between paragraphs." required></textarea>
-                <span class="field__error">Please write the update text.</span>
-                <small class="field__hint">Plain text. Blank lines become paragraphs; single line breaks become line breaks.</small>
-              </div>
-
-              <div class="field field--full">
-                <label for="postImage">Image</label>
-                <div class="admin-image-row">
-                  <div class="admin-image-preview" id="imagePreview">
-                    <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>
-                  </div>
-                  <div class="admin-image-fields">
-                    <input id="postImage" name="image" type="text" list="imageOptions" placeholder="images/site.jpg or https://…">
-                    <datalist id="imageOptions">
-                      <option value="images/site.jpg"></option>
-                      <option value="images/site-2.jpg"></option>
-                      <option value="images/sand-winning.jpg"></option>
-                      <option value="images/delivery.jpg"></option>
-                      <option value="images/haulage.jpg"></option>
-                      <option value="images/quarry.jpg"></option>
-                      <option value="images/quarry-2.jpg"></option>
-                      <option value="images/hero.jpg"></option>
-                      <option value="images/workers.jpg"></option>
-                      <option value="images/about.jpg"></option>
-                      <option value="images/block-mould.jpg"></option>
-                      <option value="images/product-sharp-sand.jpg"></option>
-                      <option value="images/product-filling-sand.jpg"></option>
-                      <option value="images/product-washed-sand.jpg"></option>
-                      <option value="images/product-river-sand.jpg"></option>
-                      <option value="images/product-blocks.jpg"></option>
-                      <option value="images/product-chippings.jpg"></option>
-                      <option value="images/product-gravel.jpg"></option>
-                      <option value="images/product-quarry-dust.jpg"></option>
-                      <option value="images/project-labone.jpg"></option>
-                      <option value="images/project-tamale.jpg"></option>
-                      <option value="images/project-road.jpg"></option>
-                      <option value="images/project-tongo.jpg"></option>
-                      <option value="images/project-interchange.jpg"></option>
-                      <option value="images/project-airport.jpg"></option>
-                      <option value="images/project-mason.jpg"></option>
-                    </datalist>
-                    <small class="field__hint">Use a site image path from the list or paste a full image URL. Leave empty for a placeholder graphic.</small>
-                  </div>
-                </div>
-              </div>
-
-              <div class="field field--full admin-toggles">
-                <label class="switch">
-                  <input type="checkbox" id="postPublished" checked>
-                  <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
-                  <span class="switch__label"><strong>Published</strong><small>Visible to visitors on the Updates page.</small></span>
-                </label>
-                <label class="switch">
-                  <input type="checkbox" id="postPinned">
-                  <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
-                  <span class="switch__label"><strong>Pinned</strong><small>Feature this post at the top of the Updates page.</small></span>
-                </label>
-              </div>
-            </div>
-
-            <div class="admin-error" id="formError" role="alert" hidden></div>
-
-            <div class="admin-editor__actions">
-              <button class="btn btn--primary btn--lg" type="submit" id="saveBtn"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg> Save post</button>
-              <button class="btn btn--outline-dark" type="button" id="previewBtn"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg> Preview</button>
-              <button class="btn btn--danger" type="button" id="deleteBtn" hidden><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg> Delete</button>
-              <button class="btn btn--ghost-dark" type="button" id="cancelBtn">Cancel</button>
-              <span class="admin-saved" id="savedNote" hidden><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> Saved</span>
-            </div>
-            <p class="admin-updated" id="postUpdated"></p>
-          </form>
-        </div>
-      </section>
+      <main class="admin-main" id="adminMain" tabindex="-1"></main>
     </div>
+
+    <div class="admin-scrim" id="sidebarScrim" hidden></div>
   </div>
 
-  <!-- PREVIEW -->
-  <div class="admin-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" aria-hidden="true">
-    <div class="admin-modal__panel admin-modal__panel--wide">
-      <button class="admin-modal__close" type="button" data-close-modal aria-label="Close preview"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
-      <span class="admin-kicker">Preview — not yet published</span>
-      <div class="update-card__meta" id="previewMeta" style="margin-top:12px"></div>
-      <h2 id="previewTitle"></h2>
-      <div class="post-dialog__body" id="previewBody"></div>
-    </div>
-  </div>
+  <dialog class="admin-dialog" id="adminDialog" aria-label="Details"></dialog>
+  <div class="admin-toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- CONFIRM -->
-  <div class="admin-modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true">
-    <div class="admin-modal__panel">
-      <h2 id="confirmTitle">Delete this post?</h2>
-      <p id="confirmText">This action cannot be undone.</p>
-      <div class="admin-modal__actions">
-        <button class="btn btn--danger" type="button" id="confirmYes">Yes, delete</button>
-        <button class="btn btn--ghost-dark" type="button" id="confirmNo">Cancel</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
-
-  <script src="js/icons.js"></script>
-  <script src="js/posts-store.js"></script>
-  <script src="js/admin.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin-app.js"></script>
 </body>
 </html>

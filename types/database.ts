@@ -108,6 +108,14 @@ export type TestimonialRow = {
   is_active: boolean;
 };
 
+/** Staff allowlist — only these accounts may use the admin dashboard. */
+export type StaffRow = {
+  user_id: string;
+  email: string;
+  role: "admin" | "editor";
+  created_at: string;
+};
+
 type InsertOf<T, Required extends keyof T, Optional extends keyof T = never> =
   Pick<T, Required> & Partial<Pick<T, Optional>>;
 
@@ -194,6 +202,12 @@ export interface Database {
         Update: Partial<TestimonialRow>;
         Relationships: [];
       };
+      staff: {
+        Row: StaffRow;
+        Insert: { user_id: string; email: string; role?: StaffRow["role"]; created_at?: string };
+        Update: Partial<StaffRow>;
+        Relationships: [];
+      };
     };
     Views: {};
     Functions: {};
@@ -216,3 +230,4 @@ export type Contact = ContactRow;
 export type Product = ProductRow;
 export type Project = ProjectRow;
 export type Testimonial = TestimonialRow;
+export type Staff = StaffRow;

@@ -58,7 +58,9 @@ export function getSupabase(): SupabaseClient<Database> | null {
 
   const { url, anonKey } = getSupabaseConfig();
   cachedClient = createClient<Database>(url, anonKey, {
-    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    // Public pages never have a session; the admin dashboard relies on this
+    // to stay signed in across reloads. RLS still governs every query.
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
     global: { headers: { "x-application-name": "dk-agbo-website" } },
   });
   return cachedClient;

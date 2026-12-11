@@ -291,7 +291,7 @@
   /* ------------------------------------------------------------------ */
   /* Forms                                                              */
   /* ------------------------------------------------------------------ */
-  var WA_NUMBER = "233246158820";
+  var WA_NUMBER = "233553230369";
 
   function fieldLabel(field) {
     var wrap = field.closest(".field");
@@ -467,7 +467,7 @@
           finish();
         }).catch(function () {
           if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = originalLabel; }
-          showStatus(form, "We could not send that automatically. Please call +233 24 615 8820 or use WhatsApp.", true);
+          showStatus(form, "We could not send that automatically. Please call +233 55 323 0369 or use WhatsApp.", true);
         });
       } else {
         window.setTimeout(finish, 500);

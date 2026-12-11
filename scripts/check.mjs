@@ -35,6 +35,7 @@ const required = [
   ".gitignore",
   "supabase/schema.sql",
   "supabase/seed.sql",
+  "supabase/admin.sql",
   "lib/supabase.ts",
   "types/database.ts",
   "services/index.ts",
@@ -45,12 +46,17 @@ const required = [
   "services/projects.ts",
   "services/testimonials.ts",
   "services/storage.ts",
+  "services/admin.ts",
   "src/main.ts",
   "src/forms.ts",
   "src/render.ts",
+  "src/admin.ts",
   "scripts/build.mjs",
   "js/config.js",
   "js/dk-supabase.js",
+  "js/admin-app.js",
+  "admin.html",
+  "css/admin.css",
   "order.html",
 ];
 for (const file of required) {
@@ -83,6 +89,17 @@ for (const fragment of [
 const browserConfig = read("js/config.js");
 if (/service_role|SERVICE_ROLE_KEY/i.test(browserConfig)) {
   problems.push("Never put a service_role key in the browser config.");
+}
+
+const adminSql = read("supabase/admin.sql");
+for (const fragment of [
+  "create table if not exists public.staff",
+  "public.is_staff()",
+  "staff_read_self",
+  "staff_manage_media",
+  "product-images",
+]) {
+  if (!adminSql.includes(fragment)) problems.push(`supabase/admin.sql is missing: ${fragment}`);
 }
 
 const seed = read("supabase/seed.sql");
@@ -132,6 +149,16 @@ for (const hook of ["window.DKSite", "refreshLightbox", "DKBackend"]) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Admin dashboard                                                            */
+/* -------------------------------------------------------------------------- */
+const adminHtml = read("admin.html");
+if (!adminHtml.includes("js/config.js")) problems.push("admin.html is missing js/config.js");
+if (!adminHtml.includes("js/admin-app.js")) problems.push("admin.html is missing js/admin-app.js");
+for (const hook of ['id="loginForm"', 'id="adminMain"', 'id="signOutBtn"']) {
+  if (!adminHtml.includes(hook)) problems.push(`admin.html is missing ${hook}`);
+}
+
+/* -------------------------------------------------------------------------- */
 /* Bundle and config                                                          */
 /* -------------------------------------------------------------------------- */
 const config = read("js/config.js");
@@ -144,6 +171,12 @@ const bundle = read("js/dk-supabase.js");
 if (bundle.length < 50000) problems.push("js/dk-supabase.js looks too small — run `npm run build`.");
 if (!bundle.includes("SUPABASE_NOT_CONFIGURED")) {
   problems.push("js/dk-supabase.js does not look like the built integration bundle.");
+}
+
+const adminBundle = read("js/admin-app.js");
+if (adminBundle.length < 5000) problems.push("js/admin-app.js looks too small — run `npm run build`.");
+if (!adminBundle.includes("staff allowlist")) {
+  problems.push("js/admin-app.js does not look like the built admin bundle.");
 }
 
 /* -------------------------------------------------------------------------- */
@@ -161,7 +194,8 @@ if (problems.length) {
   process.exit(1);
 }
 console.log("  All checks passed.");
-console.log("  - SQL schema, seed, RLS and storage policies present");
+console.log("  - SQL schema, seed, staff allowlist, RLS and storage policies present");
 console.log("  - Quote, order and contact forms connected");
-console.log("  - Dynamic content, bundle and config in place");
+console.log("  - Dynamic content, bundles and config in place");
+console.log("  - Staff admin dashboard (auth, inbox, catalogue, uploads) wired up");
 console.log("");

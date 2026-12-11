@@ -10,8 +10,8 @@ import type { ContactInsert, OrderInsert, QuoteInsert } from "../types/database"
 type FormKind = "quote" | "order" | "contact";
 const KINDS: FormKind[] = ["quote", "order", "contact"];
 
-const PHONE_DISPLAY = "+233 24 615 8820";
-const WHATSAPP_NUMBER = "233246158820";
+const PHONE_DISPLAY = "+233 55 323 0369";
+const WHATSAPP_NUMBER = "233553230369";
 const GUARD_KEY = "dkagbo_submission_guard_v1";
 const GUARD_WINDOW_MS = 10 * 60 * 1000;
 const inFlight = new WeakSet<HTMLFormElement>();

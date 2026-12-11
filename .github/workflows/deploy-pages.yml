@@ -60,6 +60,7 @@ jobs:
             dist/
           test -f dist/js/config.js
           test -f dist/js/dk-supabase.js
+          test -f dist/js/admin-app.js
           grep -q "DK_SUPABASE" dist/js/config.js
 
       - name: Configure Pages

@@ -22,7 +22,7 @@ The site is plain HTML, CSS and JavaScript. An optional zero-dependency Node ser
 | `order.html` | Simple order request form (product, quantity, delivery location) |
 | `contact.html` | Contact details, message form, map, opening hours, FAQ |
 | `credits.html` | Image attribution and licences |
-| `admin.html` | Password-protected content manager for posting updates |
+| `admin.html` | Staff dashboard: Supabase Auth, enquiries inbox, product/project/testimonial editing, image uploads |
 
 ---
 
@@ -38,7 +38,9 @@ npx serve .
 python -m http.server 3000
 ```
 
-In static mode the admin area works as a **demo**: posts are saved in the browser's `localStorage` and the login password is `dkagbo2026`. Posts are not shared between browsers or devices.
+In static mode the public site works without a backend. The staff dashboard at `admin.html` needs configured Supabase credentials and a staff login — see [3.4 Staff admin dashboard](#34-staff-admin-dashboard).
+
+The old browser-only posts demo still powers the Updates page when no server or Supabase is present; its password (`dkagbo2026`) and `js/admin.js` editor are legacy and are no longer used by `admin.html`.
 
 ### Option B — Node server (recommended)
 
@@ -54,9 +56,7 @@ Then open:
 - Admin: <http://localhost:3000/admin.html>
 - Health check: <http://localhost:3000/api/health>
 
-Default admin password: `dkagbo2026`
-
-Change it before deploying:
+The Node server's posts API still uses the legacy password `dkagbo2026`. Change it before deploying:
 
 ```bash
 # Windows PowerShell
@@ -68,7 +68,7 @@ ADMIN_PASSWORD="your-strong-password" node server.js
 
 Set a custom port with `PORT=8080 node server.js`.
 
-In server mode, posts are saved to `data/posts.json` and are visible to every visitor. Login sessions last 8 hours and are held in memory (restarting the server signs everyone out).
+In server mode, posts are saved to `data/posts.json` and are visible to every visitor. The Supabase staff dashboard (`admin.html`) authenticates separately through Supabase Auth.
 
 ---
 
@@ -97,7 +97,7 @@ When Supabase is **not** configured, the original static content stays in place 
 | `project-images` | Project cover photos |
 | `gallery-images` | Additional gallery photos |
 
-Anonymous visitors can **insert** quotes, orders and contacts, and **select** active products, projects and testimonials. Insert grants are column-limited: anonymous users cannot set `status`, `admin_notes` or timestamps, and cannot read submissions back. The browser generates the submission UUID, so no read-back permission is needed. Authenticated staff (for a future dashboard) can manage everything. Uploads are limited to authenticated staff; public reads are allowed.
+Anonymous visitors can **insert** quotes, orders and contacts, and **select** active products, projects and testimonials. Insert grants are column-limited: anonymous users cannot set `status`, `admin_notes` or timestamps, and cannot read submissions back. The browser generates the submission UUID, so no read-back permission is needed. Staff on the Supabase Auth allowlist can manage everything. Uploads are limited to staff; public reads are allowed.
 
 ### 3.2 Configure and build
 
@@ -120,9 +120,9 @@ npm run build
 npm run check
 ```
 
-This writes `js/config.js` and `js/dk-supabase.js`. The anon key is intentionally public; RLS protects the database. **Never** use a `service_role` key in the browser.
+This writes `js/config.js`, `js/dk-supabase.js` and `js/admin-app.js`. The anon key is intentionally public; RLS protects the database. **Never** use a `service_role` key in the browser.
 
-If you cannot run a build, edit `js/config.js` directly and keep the existing `js/dk-supabase.js`.
+If you cannot run a build, edit `js/config.js` directly and keep the existing `js/dk-supabase.js` and `js/admin-app.js`.
 
 ### 3.3 Code layout
 
@@ -131,45 +131,56 @@ If you cannot run a build, edit `js/config.js` directly and keep the existing `j
 | `lib/supabase.ts` | Client singleton, config detection, storage URL helper |
 | `types/database.ts` | Row/insert types matching the SQL schema |
 | `services/` | Reusable queries: quotes, orders, contacts, products, projects, testimonials, storage |
+| `services/admin.ts` | Auth, enquiry inbox, catalogue CRUD and delete helpers |
 | `src/forms.ts` | Validated form submissions, duplicate guard, loading/success/error UI |
 | `src/render.ts` | Safe HTML rendering for dynamic cards and testimonials |
 | `src/main.ts` | Bootstraps hydration and exposes `window.DKBackend` |
+| `src/admin.ts` | Staff dashboard UI: login, inbox, content editors, image uploads |
 | `scripts/build.mjs` | Reads `.env`, writes `js/config.js`, bundles with esbuild |
 | `scripts/check.mjs` | Verifies wiring without needing credentials |
 | `supabase/schema.sql` | Tables, RLS, grants, triggers, storage buckets |
+| `supabase/admin.sql` | Staff allowlist + staff-only policies (run once, after creating your login) |
 | `supabase/seed.sql` | Current catalogue, projects and testimonials |
 
-### 3.4 Future admin dashboard
+### 3.4 Staff admin dashboard
 
-There is no Supabase admin UI yet. The structure is ready for one:
+`admin.html` is a live Supabase dashboard. It signs in with **Supabase Auth** (email + password) and only works for accounts on the `staff` allowlist.
 
-- submissions carry `status` and `admin_notes` columns (`quotes`, `orders`, `contacts`);
-- content tables have `is_active`, `sort_order` and `updated_at`;
-- `authenticated` staff policies and storage upload policies already exist;
-- `services/` functions can be reused directly from a dashboard;
-- `services/storage.ts` validates and uploads product/project/gallery images.
+**One-time setup:**
 
-Add Supabase Auth, restrict sign-ups, and build the dashboard against these tables. Do not replace the staff policies with anonymous write access.
+1. In Supabase, open **Authentication → Users → Add user**, enter the staff email and a strong password, and tick **Auto Confirm User**.
+2. Open **SQL Editor** and run `supabase/admin.sql`. It creates the `staff` table, the `is_staff()` helper, replaces the blanket `authenticated` policies with staff-only policies, and adds the first admin. The file matches `jagbo4828@gmail.com` and `theodoreweto@gmail.com`; add your own address there if you use a different one.
+3. In **Authentication → Sign In / Providers → Email**, turn **off** “Allow new users to sign up”. The anon key is public, so open sign-ups would let anyone create an account (the allowlist still blocks data access, but disabled sign-ups keep the project tidy).
+4. Open `admin.html`, sign in, and confirm the dashboard loads.
+
+The dashboard provides:
+
+- an **overview** with new quote, order and message counts;
+- **enquiries** (quotes, orders, messages) with search, status filters, internal notes, delete, WhatsApp/email shortcuts;
+- **products**, **projects** and **testimonials** with create, edit, hide/show and delete;
+- **image uploads** to the `product-images` / `project-images` buckets (JPG, PNG, WebP or AVIF, max 5 MB).
+
+All access is enforced by Row Level Security. The browser only ever holds the publishable key.
+
+To add another staff member later, create their Auth user and run:
+
+```sql
+insert into public.staff (user_id, email)
+select id, email from auth.users where lower(email) = lower('colleague@example.com')
+on conflict (user_id) do nothing;
+```
+
+To remove access: `delete from public.staff where email = 'colleague@example.com';`
 
 ---
 
-## 4. Admin area
+## 4. Admin access
 
-1. Go to `admin.html` and sign in.
-2. Click **New post**.
-3. Fill in title, category, date, author, summary and body.
-4. Optionally add an image path from the built-in list (or a full image URL).
-5. Choose **Published** (visible) and/or **Pinned** (featured at the top of the Updates page).
-6. **Save post**. The public Updates page and homepage update immediately.
+The live staff dashboard is `admin.html`. Setup and features are documented in [3.4 Staff admin dashboard](#34-staff-admin-dashboard). It manages enquiries, products, projects and testimonials in Supabase.
 
-Other actions:
+News and updates are still served by the optional Node server from `data/posts.json`. That legacy editor is not part of the Supabase dashboard; edit `data/posts.json` directly, or run `server.js` locally. The old browser-only posts demo (`js/posts-store.js`) remains as a fallback for the public Updates page.
 
-- **Preview** shows the post before publishing.
-- **Delete** asks for confirmation.
-- **Reset demo posts** restores the original six posts — only available in local/static mode.
-- **Sign out** ends the session.
-
-### API
+### API (optional Node server)
 
 | Method | Route | Auth | Description |
 | --- | --- | --- | --- |
@@ -203,9 +214,11 @@ The server also blocks direct access to `/data/`, `/server.js` and dotfiles.
 ├── src/
 │   ├── main.ts           Hydration bootstrap
 │   ├── forms.ts          Quote/order/contact submissions
-│   └── render.ts         Dynamic card markup
+│   ├── render.ts         Dynamic card markup
+│   └── admin.ts          Staff dashboard UI
 ├── supabase/
 │   ├── schema.sql        Tables, RLS, storage, triggers
+│   ├── admin.sql         Staff allowlist + staff-only policies
 │   └── seed.sql          Current content
 ├── scripts/
 │   ├── build.mjs         Config + esbuild bundle
@@ -221,10 +234,11 @@ The server also blocks direct access to `/data/`, `/server.js` and dotfiles.
 │   ├── icons.js          Inline SVG sprite
 │   ├── main.js           Navigation, reveals, sliders, filters, forms
 │   ├── config.js         Generated public Supabase config
-│   ├── dk-supabase.js    Generated integration bundle
+│   ├── dk-supabase.js    Generated public integration bundle
+│   ├── admin-app.js      Generated staff dashboard bundle
 │   ├── posts-store.js    API client + localStorage fallback
 │   ├── news.js           Public updates rendering
-│   └── admin.js          Admin authentication and post editor
+│   └── admin.js          Legacy post editor (superseded by admin-app.js)
 ├── images/               Photos, logo, favicons, CREDITS.md
 ├── data/posts.json       Server-mode post store (auto-created)
 ├── server.js             Static server + posts API
@@ -277,17 +291,17 @@ For richer search results, consider adding `LocalBusiness` JSON-LD with the real
 
 The content was built as a realistic demo. Confirm or replace:
 
-- **Address:** Plot 14, Spintex Road, Baatsona, Accra
-- **Phones:** +233 24 615 8820 and +233 20 415 7732
-- **Emails:** info@dkagboconstruction.com and quotes@dkagboconstruction.com
-- **WhatsApp number:** 233246158820 (used in every `wa.me` link)
+- **Address:** P.O Box HP 101, Ho
+- **Phone / WhatsApp:** +233 55 323 0369
+- **Email:** jagbo4828@gmail.com
+- **WhatsApp number:** 233553230369 (used in every `wa.me` link)
 - **Opening hours:** Mon–Fri 6:30am–6pm, Sat 7am–4pm
 - **Statistics:** founded 2012, 14+ years, 25 trucks, 1,800+ projects, 8 regions
 - **Team names, roles and bios**
 - **Testimonials, client names and project details**
 - **Project locations and descriptions**
 - **Social media links** (currently point to the platform homepages)
-- **Map** (currently an embedded Google Maps search for Spintex Road)
+- **Map** (currently an embedded Google Maps search for Ho)
 - **Admin password** (`ADMIN_PASSWORD` for server mode; the static demo password `dkagbo2026` is embedded in `js/posts-store.js`)
 - **Domain** in canonical tags, Open Graph URLs, `sitemap.xml`, `robots.txt`
 
