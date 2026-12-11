@@ -485,8 +485,8 @@ strong { color: var(--ink); font-weight: 600; }
   right: 0;
   bottom: 0;
   z-index: 200;
-  width: min(88vw, 380px);
-  padding: 28px 26px 34px;
+  width: min(80vw, 320px);
+  padding: 24px 20px 30px;
   background: var(--ink);
   color: rgba(255, 255, 255, 0.72);
   overflow-y: auto;
@@ -515,10 +515,10 @@ strong { color: var(--ink); font-weight: 600; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 2px;
+  padding: 12px 2px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
