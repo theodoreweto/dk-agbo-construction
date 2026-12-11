@@ -5,13 +5,13 @@
 /* ---------- Logo ---------- */
 .brand__logo {
   width: auto;
-  height: 76px;
+  height: 104px;
   max-width: none;
   object-fit: contain;
   transition: height 0.3s var(--ease);
 }
-.site-header.is-scrolled .brand__logo { height: 62px; }
-.mobile-nav .brand__logo { height: 60px; background: #fff; border-radius: 7px; padding: 4px; }
+.site-header.is-scrolled .brand__logo { height: 78px; }
+.mobile-nav .brand__logo { height: 78px; background: #fff; border-radius: 7px; padding: 4px; }
 .footer .brand__logo { height: 88px; width: auto; background: #fff; border-radius: 10px; padding: 7px; }
 
 /* ---------- Product cards ---------- */

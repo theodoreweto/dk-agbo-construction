@@ -40,7 +40,7 @@
 
   --container: 1220px;
   --container-wide: 1400px;
-  --header-h: 96px;
+  --header-h: 124px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -375,7 +375,7 @@ strong { color: var(--ink); font-weight: 600; }
   min-height: var(--header-h);
   transition: min-height 0.3s ease;
 }
-.site-header.is-scrolled .header__inner { min-height: 76px; }
+.site-header.is-scrolled .header__inner { min-height: 94px; }
 
 /* Logo */
 .brand { display: inline-flex; align-items: center; gap: 12px; flex: none; }
