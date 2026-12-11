@@ -94,6 +94,7 @@ export const STORAGE_BUCKETS = {
   products: "product-images",
   projects: "project-images",
   gallery: "gallery-images",
+  avatars: "staff-avatars",
 } as const;
 
 export type StorageBucket = (typeof STORAGE_BUCKETS)[keyof typeof STORAGE_BUCKETS];

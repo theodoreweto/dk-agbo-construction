@@ -12,6 +12,7 @@ import { isSupabaseConfigured } from "../lib/supabase";
 import { listProducts, listProjects, listTestimonials } from "../services";
 import type { Product } from "../types/database";
 import { handleBackendSubmit } from "./forms";
+import { loadSiteSettings } from "./site-settings";
 import {
   escapeHtml,
   galleryItem,
@@ -127,7 +128,9 @@ async function hydrateOrderForm(): Promise<void> {
 }
 
 async function hydrate(): Promise<void> {
-  const tasks: Array<Promise<void>> = [];
+  const tasks: Array<Promise<void>> = [
+    loadSiteSettings().then(() => undefined),
+  ];
   if (document.getElementById("productCatalog")) tasks.push(hydrateProducts());
   if (document.getElementById("projectGrid") || document.getElementById("homeGallery")) {
     tasks.push(hydrateProjects());

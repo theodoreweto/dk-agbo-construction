@@ -9,6 +9,9 @@
 --      "staff only" policies (defence in depth if sign-ups are ever enabled).
 --   3. Restricts storage uploads to staff.
 --
+-- It also adds the tables behind the dashboard's settings, profile and
+-- login-activity pages. Re-running this file is safe.
+--
 -- The site's anon key is public, so without an allowlist anyone who could
 -- create an account would inherit the authenticated role and see enquiries.
 --
@@ -137,3 +140,140 @@ on conflict (user_id) do nothing;
 --
 -- Also disable public sign-ups: Authentication → Sign In / Providers → Email →
 -- turn off "Allow new users to sign up".
+
+-- ----------------------------------------------------------------------------
+-- 5. Staff profile fields
+-- ----------------------------------------------------------------------------
+alter table public.staff add column if not exists full_name text;
+alter table public.staff add column if not exists job_title text;
+alter table public.staff add column if not exists phone text;
+alter table public.staff add column if not exists avatar_url text;
+alter table public.staff add column if not exists bio text;
+alter table public.staff add column if not exists last_seen_at timestamptz;
+alter table public.staff add column if not exists updated_at timestamptz not null default now();
+
+drop trigger if exists staff_set_updated_at on public.staff;
+create trigger staff_set_updated_at before update on public.staff
+  for each row execute function public.set_updated_at();
+
+-- Staff may update only their own profile columns, never role or email.
+revoke update on public.staff from authenticated;
+grant update (full_name, job_title, phone, avatar_url, bio, last_seen_at)
+  on public.staff to authenticated;
+
+drop policy if exists "staff_update_self" on public.staff;
+create policy "staff_update_self" on public.staff
+  for update to authenticated
+  using (user_id = auth.uid())
+  with check (user_id = auth.uid());
+
+-- ----------------------------------------------------------------------------
+-- 6. Company contact settings (public read, staff write)
+-- ----------------------------------------------------------------------------
+create table if not exists public.company_settings (
+  id           text primary key default 'main' check (id = 'main'),
+  company_name text not null default 'DK Agbo Construction Ltd',
+  email        text not null default 'jagbo4828@gmail.com',
+  phone        text not null default '+233 55 323 0369',
+  whatsapp     text not null default '233553230369',
+  address      text not null default 'P.O Box HP 101, Ho',
+  updated_by   uuid references auth.users(id) on delete set null,
+  updated_at   timestamptz not null default now()
+);
+
+comment on table public.company_settings is
+  'Contact details shown on the public website; edited from the admin settings page.';
+
+alter table public.company_settings enable row level security;
+
+revoke all on public.company_settings from anon, authenticated;
+grant select on public.company_settings to anon, authenticated;
+grant insert, update on public.company_settings to authenticated;
+
+drop policy if exists "company_settings_read_public" on public.company_settings;
+create policy "company_settings_read_public" on public.company_settings
+  for select to anon, authenticated
+  using (true);
+
+drop policy if exists "company_settings_write_staff" on public.company_settings;
+create policy "company_settings_write_staff" on public.company_settings
+  for all to authenticated
+  using (public.is_staff())
+  with check (public.is_staff());
+
+insert into public.company_settings (id)
+values ('main')
+on conflict (id) do nothing;
+
+drop trigger if exists company_settings_set_updated_at on public.company_settings;
+create trigger company_settings_set_updated_at before update on public.company_settings
+  for each row execute function public.set_updated_at();
+
+-- ----------------------------------------------------------------------------
+-- 7. Login activity monitoring
+-- ----------------------------------------------------------------------------
+create table if not exists public.admin_login_events (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid references auth.users(id) on delete set null,
+  email      text,
+  event      text not null check (event in ('login','logout','failed_login')),
+  user_agent text,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists admin_login_events_created_idx
+  on public.admin_login_events (created_at desc);
+
+comment on table public.admin_login_events is
+  'Audit trail of staff sign-ins, sign-outs and failed login attempts.';
+
+alter table public.admin_login_events enable row level security;
+
+revoke all on public.admin_login_events from anon, authenticated;
+grant insert on public.admin_login_events to anon;
+grant select, insert, delete on public.admin_login_events to authenticated;
+
+-- Failed attempts happen before a session exists, so anonymous inserts are
+-- allowed for that event only. Successful sign-ins and sign-outs must match
+-- the current authenticated staff user.
+drop policy if exists "login_events_insert_failed" on public.admin_login_events;
+create policy "login_events_insert_failed" on public.admin_login_events
+  for insert to anon
+  with check (event = 'failed_login' and user_id is null);
+
+drop policy if exists "login_events_insert_staff" on public.admin_login_events;
+create policy "login_events_insert_staff" on public.admin_login_events
+  for insert to authenticated
+  with check (user_id = auth.uid() and public.is_staff());
+
+drop policy if exists "login_events_read_staff" on public.admin_login_events;
+create policy "login_events_read_staff" on public.admin_login_events
+  for select to authenticated
+  using (public.is_staff());
+
+drop policy if exists "login_events_delete_staff" on public.admin_login_events;
+create policy "login_events_delete_staff" on public.admin_login_events
+  for delete to authenticated
+  using (public.is_staff());
+
+-- ----------------------------------------------------------------------------
+-- 8. Profile photo bucket
+-- ----------------------------------------------------------------------------
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('staff-avatars', 'staff-avatars', true, 5242880,
+  array['image/jpeg','image/png','image/webp','image/avif'])
+on conflict (id) do update
+  set public = excluded.public,
+      file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "public_read_avatars" on storage.objects;
+create policy "public_read_avatars" on storage.objects
+  for select to anon, authenticated
+  using (bucket_id = 'staff-avatars');
+
+drop policy if exists "staff_manage_avatars" on storage.objects;
+create policy "staff_manage_avatars" on storage.objects
+  for all to authenticated
+  using (bucket_id = 'staff-avatars' and public.is_staff())
+  with check (bucket_id = 'staff-avatars' and public.is_staff());

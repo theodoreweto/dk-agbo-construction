@@ -113,6 +113,37 @@ export type StaffRow = {
   user_id: string;
   email: string;
   role: "admin" | "editor";
+  full_name: string | null;
+  job_title: string | null;
+  phone: string | null;
+  avatar_url: string | null;
+  bio: string | null;
+  last_seen_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+/** Contact details managed from the admin settings page. */
+export type CompanySettingsRow = {
+  id: string;
+  company_name: string;
+  email: string;
+  phone: string;
+  whatsapp: string;
+  address: string;
+  updated_by: string | null;
+  updated_at: string;
+};
+
+export type LoginEventType = "login" | "logout" | "failed_login";
+
+/** Audit trail of staff sign-ins recorded by the admin dashboard. */
+export type LoginEventRow = {
+  id: string;
+  user_id: string | null;
+  email: string | null;
+  event: LoginEventType;
+  user_agent: string | null;
   created_at: string;
 };
 
@@ -204,8 +235,48 @@ export interface Database {
       };
       staff: {
         Row: StaffRow;
-        Insert: { user_id: string; email: string; role?: StaffRow["role"]; created_at?: string };
+        Insert: {
+          user_id: string;
+          email: string;
+          role?: StaffRow["role"];
+          full_name?: string | null;
+          job_title?: string | null;
+          phone?: string | null;
+          avatar_url?: string | null;
+          bio?: string | null;
+          last_seen_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
         Update: Partial<StaffRow>;
+        Relationships: [];
+      };
+      company_settings: {
+        Row: CompanySettingsRow;
+        Insert: {
+          id?: string;
+          company_name?: string;
+          email?: string;
+          phone?: string;
+          whatsapp?: string;
+          address?: string;
+          updated_by?: string | null;
+          updated_at?: string;
+        };
+        Update: Partial<CompanySettingsRow>;
+        Relationships: [];
+      };
+      admin_login_events: {
+        Row: LoginEventRow;
+        Insert: {
+          id?: string;
+          user_id?: string | null;
+          email?: string | null;
+          event: LoginEventType;
+          user_agent?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<LoginEventRow>;
         Relationships: [];
       };
     };

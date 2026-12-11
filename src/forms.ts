@@ -6,12 +6,24 @@
    ========================================================================== */
 import { createContact, createOrder, createQuote } from "../services";
 import type { ContactInsert, OrderInsert, QuoteInsert } from "../types/database";
+import { currentSiteSettings, phoneDigits } from "./site-settings";
 
 type FormKind = "quote" | "order" | "contact";
 const KINDS: FormKind[] = ["quote", "order", "contact"];
 
-const PHONE_DISPLAY = "+233 55 323 0369";
-const WHATSAPP_NUMBER = "233553230369";
+function phoneDisplay(): string {
+  return currentSiteSettings().phone;
+}
+
+function whatsappNumber(): string {
+  const settings = currentSiteSettings();
+  return phoneDigits(settings.whatsapp) || phoneDigits(settings.phone);
+}
+
+function contactEmail(): string {
+  return currentSiteSettings().email;
+}
+
 const GUARD_KEY = "dkagbo_submission_guard_v1";
 const GUARD_WINDOW_MS = 10 * 60 * 1000;
 const inFlight = new WeakSet<HTMLFormElement>();
@@ -225,7 +237,7 @@ function showSuccess(
   text.appendChild(ref);
 
   const wa = document.createElement("a");
-  wa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+  wa.href = `https://wa.me/${whatsappNumber()}?text=${encodeURIComponent(whatsappMessage)}`;
   wa.target = "_blank";
   wa.rel = "noopener";
   wa.className = "btn btn--wa btn--sm";
@@ -233,9 +245,17 @@ function showSuccess(
   wa.innerHTML =
     '<svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Send on WhatsApp';
 
+  const mail = document.createElement("a");
+  mail.href = `mailto:${contactEmail()}?subject=${encodeURIComponent("Website enquiry — DK Agbo Construction")}&body=${encodeURIComponent(whatsappMessage)}`;
+  mail.className = "btn btn--ghost btn--sm";
+  mail.style.marginTop = "10px";
+  mail.style.marginLeft = "8px";
+  mail.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> Email a copy';
+
   status.appendChild(icon);
   status.appendChild(text);
   status.appendChild(wa);
+  status.appendChild(mail);
   status.classList.add("is-visible");
   status.classList.remove("form-status--error");
   scrollToStatus(form);
@@ -244,18 +264,18 @@ function showSuccess(
 function friendlyError(error: unknown): string {
   const err = error as { message?: string; code?: string; name?: string };
   if (err?.message === "SUPABASE_NOT_CONFIGURED") {
-    return `Online requests are not set up yet. Please call ${PHONE_DISPLAY} or use WhatsApp.`;
+    return `Online requests are not set up yet. Please call ${phoneDisplay()} or use WhatsApp.`;
   }
   if (err?.code === "42501") {
-    return `Online requests are temporarily unavailable. Please call ${PHONE_DISPLAY}.`;
+    return `Online requests are temporarily unavailable. Please call ${phoneDisplay()}.`;
   }
   if (err?.code === "23514" || err?.code === "23502" || err?.code === "22P02") {
     return "Some details were not accepted. Please check the form and try again.";
   }
   if (err?.name === "TypeError" || /failed to fetch|network|load failed/i.test(err?.message || "")) {
-    return `We could not reach the server. Check your connection and try again, or call ${PHONE_DISPLAY}.`;
+    return `We could not reach the server. Check your connection and try again, or call ${phoneDisplay()}.`;
   }
-  return `Something went wrong while sending your request. Please try again or call ${PHONE_DISPLAY}.`;
+  return `Something went wrong while sending your request. Please try again or call ${phoneDisplay()}.`;
 }
 
 function nativeValidate(form: HTMLFormElement): boolean {
@@ -298,7 +318,7 @@ async function perform(form: HTMLFormElement, kind: FormKind): Promise<void> {
     inFlight.delete(form);
     showError(
       form,
-      `It looks like this request was already sent. Please wait a few minutes, or call ${PHONE_DISPLAY} if you need to add something.`,
+      `It looks like this request was already sent. Please wait a few minutes, or call ${phoneDisplay()} if you need to add something.`,
     );
     return;
   }

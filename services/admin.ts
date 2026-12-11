@@ -7,6 +7,8 @@ import { getSupabase } from "../lib/supabase";
 import type {
   Contact,
   ContactStatus,
+  LoginEventRow,
+  LoginEventType,
   Order,
   OrderStatus,
   Product,
@@ -15,6 +17,7 @@ import type {
   ProjectInsert,
   Quote,
   QuoteStatus,
+  StaffRow,
   Testimonial,
   TestimonialInsert,
 } from "../types/database";
@@ -47,8 +50,17 @@ export async function hasSession(): Promise<boolean> {
 }
 
 export interface StaffMember {
+  user_id: string;
   email: string;
   role: string;
+  full_name: string | null;
+  job_title: string | null;
+  phone: string | null;
+  avatar_url: string | null;
+  bio: string | null;
+  last_seen_at: string | null;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface StaffCheck {
@@ -59,12 +71,80 @@ export interface StaffCheck {
 
 /** Load the signed-in user's allowlist row. RLS returns nothing for non-staff. */
 export async function currentStaff(): Promise<StaffCheck> {
-  const { data, error } = await client().from("staff").select("email, role").maybeSingle();
+  const { data, error } = await client().from("staff").select("*").maybeSingle();
   if (error) {
     const missing = /does not exist|schema cache|relation/i.test(error.message);
     return { staff: null, missingTable: missing };
   }
-  return { staff: data ?? null, missingTable: false };
+  return { staff: (data as StaffMember | null) ?? null, missingTable: false };
+}
+
+export type StaffProfilePatch = Pick<
+  StaffRow,
+  "full_name" | "job_title" | "phone" | "avatar_url" | "bio"
+>;
+
+export async function updateStaffProfile(
+  userId: string,
+  patch: Partial<StaffProfilePatch>,
+): Promise<StaffMember> {
+  const { data, error } = await client()
+    .from("staff")
+    .update(patch)
+    .eq("user_id", userId)
+    .select("*")
+    .single();
+  if (error) throw error;
+  return data as StaffMember;
+}
+
+/** Update the "last seen" timestamp so the team can monitor dashboard use. */
+export async function touchStaffPresence(userId: string): Promise<void> {
+  const { error } = await client()
+    .from("staff")
+    .update({ last_seen_at: new Date().toISOString() })
+    .eq("user_id", userId);
+  if (error) {
+    const missing = /does not exist|schema cache|column/i.test(error.message);
+    if (!missing) throw error;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Login activity                                                            */
+/* -------------------------------------------------------------------------- */
+export async function recordLoginEvent(
+  event: LoginEventType,
+  email?: string | null,
+): Promise<void> {
+  const supabase = getSupabase();
+  if (!supabase) return;
+
+  let userId: string | null = null;
+  if (event !== "failed_login") {
+    const { data } = await supabase.auth.getSession();
+    userId = data.session?.user.id ?? null;
+    if (!userId) return;
+  }
+
+  const { error } = await supabase.from("admin_login_events").insert({
+    user_id: userId,
+    email: email?.trim() || null,
+    event,
+    user_agent:
+      typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 400) : null,
+  });
+  if (error) throw error;
+}
+
+export async function listLoginEvents(limit = 100): Promise<LoginEventRow[]> {
+  const { data, error } = await client()
+    .from("admin_login_events")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  if (error) throw error;
+  return data ?? [];
 }
 
 /* -------------------------------------------------------------------------- */

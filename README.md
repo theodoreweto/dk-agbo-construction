@@ -131,15 +131,17 @@ If you cannot run a build, edit `js/config.js` directly and keep the existing `j
 | `lib/supabase.ts` | Client singleton, config detection, storage URL helper |
 | `types/database.ts` | Row/insert types matching the SQL schema |
 | `services/` | Reusable queries: quotes, orders, contacts, products, projects, testimonials, storage |
-| `services/admin.ts` | Auth, enquiry inbox, catalogue CRUD and delete helpers |
+| `services/admin.ts` | Auth, enquiry inbox, catalogue CRUD, staff profile and login-activity helpers |
+| `services/settings.ts` | Company contact details shared by the public site and dashboard |
 | `src/forms.ts` | Validated form submissions, duplicate guard, loading/success/error UI |
 | `src/render.ts` | Safe HTML rendering for dynamic cards and testimonials |
 | `src/main.ts` | Bootstraps hydration and exposes `window.DKBackend` |
-| `src/admin.ts` | Staff dashboard UI: login, inbox, content editors, image uploads |
+| `src/site-settings.ts` | Applies saved contact details to public page markup |
+| `src/admin.ts` | Staff dashboard UI: login, inbox, content editors, settings, profile, activity |
 | `scripts/build.mjs` | Reads `.env`, writes `js/config.js`, bundles with esbuild |
 | `scripts/check.mjs` | Verifies wiring without needing credentials |
 | `supabase/schema.sql` | Tables, RLS, grants, triggers, storage buckets |
-| `supabase/admin.sql` | Staff allowlist + staff-only policies (run once, after creating your login) |
+| `supabase/admin.sql` | Staff allowlist, company settings, login audit, profile fields (safe to re-run) |
 | `supabase/seed.sql` | Current catalogue, projects and testimonials |
 
 ### 3.4 Staff admin dashboard
@@ -149,7 +151,7 @@ If you cannot run a build, edit `js/config.js` directly and keep the existing `j
 **One-time setup:**
 
 1. In Supabase, open **Authentication → Users → Add user**, enter the staff email and a strong password, and tick **Auto Confirm User**.
-2. Open **SQL Editor** and run `supabase/admin.sql`. It creates the `staff` table, the `is_staff()` helper, replaces the blanket `authenticated` policies with staff-only policies, and adds the first admin. The file matches `jagbo4828@gmail.com` and `theodoreweto@gmail.com`; add your own address there if you use a different one.
+2. Open **SQL Editor** and run `supabase/admin.sql`. It creates the `staff` table, the `is_staff()` helper, replaces the blanket `authenticated` policies with staff-only policies, and adds the first admin. It also creates the `company_settings` table, staff profile columns, the `admin_login_events` audit table and the `staff-avatars` storage bucket. The file matches `jagbo4828@gmail.com` and `theodoreweto@gmail.com`; add your own address there if you use a different one. **Re-run it after pulling this update**; the script is safe to run more than once.
 3. In **Authentication → Sign In / Providers → Email**, turn **off** “Allow new users to sign up”. The anon key is public, so open sign-ups would let anyone create an account (the allowlist still blocks data access, but disabled sign-ups keep the project tidy).
 4. Open `admin.html`, sign in, and confirm the dashboard loads.
 
@@ -158,7 +160,10 @@ The dashboard provides:
 - an **overview** with new quote, order and message counts;
 - **enquiries** (quotes, orders, messages) with search, status filters, internal notes, delete, WhatsApp/email shortcuts;
 - **products**, **projects** and **testimonials** with create, edit, hide/show and delete;
-- **image uploads** to the `product-images` / `project-images` buckets (JPG, PNG, WebP or AVIF, max 5 MB).
+- **image uploads** to the `product-images` / `project-images` buckets (JPG, PNG, WebP or AVIF, max 5 MB);
+- **company settings** to change the phone, WhatsApp number, email and postal address used across the public website;
+- **my profile** for each staff member's name, job title, phone, bio and profile photo (stored in `staff-avatars`);
+- **login activity** recording every successful sign-in, sign-out and failed attempt, plus each staff member's last active time.
 
 All access is enforced by Row Level Security. The browser only ever holds the publishable key.
 
@@ -291,10 +296,7 @@ For richer search results, consider adding `LocalBusiness` JSON-LD with the real
 
 The content was built as a realistic demo. Confirm or replace:
 
-- **Address:** P.O Box HP 101, Ho
-- **Phone / WhatsApp:** +233 55 323 0369
-- **Email:** jagbo4828@gmail.com
-- **WhatsApp number:** 233553230369 (used in every `wa.me` link)
+- **Address / phone / WhatsApp / email:** now editable from the dashboard's **Settings** page (defaults: P.O Box HP 101, Ho · +233 55 323 0369 · jagbo4828@gmail.com · WhatsApp 233553230369)
 - **Opening hours:** Mon–Fri 6:30am–6pm, Sat 7am–4pm
 - **Statistics:** founded 2012, 14+ years, 25 trucks, 1,800+ projects, 8 regions
 - **Team names, roles and bios**

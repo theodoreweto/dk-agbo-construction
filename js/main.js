@@ -292,6 +292,7 @@
   /* Forms                                                              */
   /* ------------------------------------------------------------------ */
   var WA_NUMBER = "233553230369";
+  var CONTACT_EMAIL = "jagbo4828@gmail.com";
 
   function fieldLabel(field) {
     var wrap = field.closest(".field");
@@ -446,9 +447,16 @@
           wa.className = "btn btn--wa btn--sm";
           wa.style.marginTop = "10px";
           wa.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Send on WhatsApp';
+          var mail = document.createElement("a");
+          mail.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Website enquiry — DK Agbo Construction") + "&body=" + encodeURIComponent(message);
+          mail.className = "btn btn--ghost btn--sm";
+          mail.style.marginTop = "10px";
+          mail.style.marginLeft = "8px";
+          mail.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> Email a copy';
           success.appendChild(icon);
           success.appendChild(text);
           success.appendChild(wa);
+          success.appendChild(mail);
           success.classList.add("is-visible");
           success.classList.remove("form-status--error");
           success.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });

@@ -47,9 +47,11 @@ const required = [
   "services/testimonials.ts",
   "services/storage.ts",
   "services/admin.ts",
+  "services/settings.ts",
   "src/main.ts",
   "src/forms.ts",
   "src/render.ts",
+  "src/site-settings.ts",
   "src/admin.ts",
   "scripts/build.mjs",
   "js/config.js",
@@ -96,8 +98,15 @@ for (const fragment of [
   "create table if not exists public.staff",
   "public.is_staff()",
   "staff_read_self",
+  "staff_update_self",
   "staff_manage_media",
   "product-images",
+  "public.company_settings",
+  "company_settings_read_public",
+  "public.admin_login_events",
+  "login_events_read_staff",
+  "staff-avatars",
+  "public_read_avatars",
 ]) {
   if (!adminSql.includes(fragment)) problems.push(`supabase/admin.sql is missing: ${fragment}`);
 }
@@ -154,8 +163,15 @@ for (const hook of ["window.DKSite", "refreshLightbox", "DKBackend"]) {
 const adminHtml = read("admin.html");
 if (!adminHtml.includes("js/config.js")) problems.push("admin.html is missing js/config.js");
 if (!adminHtml.includes("js/admin-app.js")) problems.push("admin.html is missing js/admin-app.js");
-for (const hook of ['id="loginForm"', 'id="adminMain"', 'id="signOutBtn"']) {
+for (const hook of ['id="loginForm"', 'id="adminMain"', 'id="signOutBtn"', 'data-view="settings"', 'data-view="profile"', 'data-view="activity"']) {
   if (!adminHtml.includes(hook)) problems.push(`admin.html is missing ${hook}`);
+}
+
+for (const page of ["about.html", "services.html", "credits.html", "updates.html"]) {
+  const html = read(page);
+  if (!html.includes("js/config.js") || !html.includes("js/dk-supabase.js")) {
+    problems.push(`${page} is missing the contact-settings bundle (js/config.js + js/dk-supabase.js)`);
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -178,6 +194,9 @@ if (adminBundle.length < 5000) problems.push("js/admin-app.js looks too small â€
 if (!adminBundle.includes("staff allowlist")) {
   problems.push("js/admin-app.js does not look like the built admin bundle.");
 }
+if (!adminBundle.includes("Company settings") || !adminBundle.includes("Login activity")) {
+  problems.push("js/admin-app.js is missing the settings/profile/login-activity screens â€” run `npm run build`.");
+}
 
 /* -------------------------------------------------------------------------- */
 /* Result                                                                     */
@@ -198,4 +217,5 @@ console.log("  - SQL schema, seed, staff allowlist, RLS and storage policies pre
 console.log("  - Quote, order and contact forms connected");
 console.log("  - Dynamic content, bundles and config in place");
 console.log("  - Staff admin dashboard (auth, inbox, catalogue, uploads) wired up");
+console.log("  - Company settings, staff profiles and login activity wired up");
 console.log("");

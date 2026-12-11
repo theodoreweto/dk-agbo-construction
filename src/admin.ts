@@ -4,7 +4,7 @@
    Vanilla TypeScript, no framework. Data access lives in services/admin.ts
    and is protected by Row Level Security + the staff allowlist.
    ========================================================================== */
-import { isSupabaseConfigured, type StorageBucket } from "../lib/supabase";
+import { isSupabaseConfigured, STORAGE_BUCKETS, type StorageBucket } from "../lib/supabase";
 import {
   currentStaff,
   deleteContact,
@@ -18,22 +18,29 @@ import {
   listAllProjects,
   listAllTestimonials,
   listContacts,
+  listLoginEvents,
   listOrders,
   listQuotes,
+  recordLoginEvent,
   saveProduct,
   saveProject,
   saveTestimonial,
   signIn,
   signOut,
+  touchStaffPresence,
   updateContact,
   updateOrder,
   updateQuote,
+  updateStaffProfile,
   type StaffMember,
 } from "../services/admin";
+import { fetchCompanySettings, saveCompanySettings } from "../services/settings";
 import { uploadPublicImage } from "../services/storage";
 import type {
+  CompanySettingsRow,
   Contact,
   ContactStatus,
+  LoginEventRow,
   Order,
   OrderStatus,
   Product,
@@ -137,18 +144,33 @@ function fieldChecked(form: HTMLFormElement, name: string): boolean {
 /* -------------------------------------------------------------------------- */
 /* Constants                                                                  */
 /* -------------------------------------------------------------------------- */
-type View = "overview" | "quotes" | "orders" | "contacts" | "products" | "projects" | "testimonials";
+type View =
+  | "overview"
+  | "requests"
+  | "quotes"
+  | "orders"
+  | "contacts"
+  | "products"
+  | "projects"
+  | "testimonials"
+  | "settings"
+  | "profile"
+  | "activity";
 type EnquiryKind = "quotes" | "orders" | "contacts";
 type CatalogueKind = "products" | "projects" | "testimonials";
 
 const VIEWS: Record<View, { title: string; sub: string }> = {
   overview: { title: "Overview", sub: "Your enquiries and website content at a glance." },
+  requests: { title: "All requests", sub: "Every quote, order and message in one inbox." },
   quotes: { title: "Quote requests", sub: "Every quote request from the homepage and quote page." },
   orders: { title: "Orders", sub: "Material orders waiting for confirmation and dispatch." },
   contacts: { title: "Messages", sub: "General enquiries from the contact page." },
   products: { title: "Products", sub: "The catalogue shown on the products page and order form." },
   projects: { title: "Projects", sub: "Completed and ongoing work shown in the project gallery." },
   testimonials: { title: "Testimonials", sub: "Client quotes shown on the homepage and projects page." },
+  settings: { title: "Company settings", sub: "The phone number, email and address shown across the website." },
+  profile: { title: "My profile", sub: "Your staff details and profile photo." },
+  activity: { title: "Login activity", sub: "Successful sign-ins, sign-outs and failed attempts." },
 };
 
 const STATUSES: Record<EnquiryKind, readonly string[]> = {
@@ -193,6 +215,8 @@ const filters: Record<EnquiryKind, { status: string; search: string }> = {
   orders: { status: "all", search: "" },
   contacts: { status: "all", search: "" },
 };
+
+const requestFilter = { type: "all" as "all" | EnquiryKind, search: "" };
 
 const catalogueFilters: Record<CatalogueKind, { search: string; visibility: string }> = {
   products: { search: "", visibility: "all" },
@@ -339,6 +363,11 @@ function updateCounts(): void {
       el.textContent = counts[kind] ? String(counts[kind]) : "";
     });
   });
+
+  const openRequests = counts.quotes + counts.orders + counts.contacts;
+  document.querySelectorAll<HTMLElement>('[data-count="requests"]').forEach((el) => {
+    el.textContent = openRequests ? String(openRequests) : "";
+  });
 }
 
 async function refreshCounts(): Promise<void> {
@@ -370,6 +399,10 @@ async function route(): Promise<void> {
   });
 
   if (view === "overview") await renderOverview();
+  else if (view === "requests") await renderRequests();
+  else if (view === "settings") await renderCompanySettings();
+  else if (view === "profile") await renderProfile();
+  else if (view === "activity") await renderActivity();
   else if (view === "products" || view === "projects" || view === "testimonials") await renderCatalogue(view);
   else await renderEnquiries(view);
 
@@ -442,7 +475,7 @@ async function renderOverview(): Promise<void> {
       <div class="admin-card">
         <div class="admin-card__head">
           <h2 class="admin-card__title">Latest enquiries</h2>
-          <a class="admin-btn admin-btn--ghost admin-btn--small" href="#/quotes">Open inbox</a>
+          <a class="admin-btn admin-btn--ghost admin-btn--small" href="#/requests">Open all requests</a>
         </div>
         <div class="admin-tablewrap">
           <table class="admin-table">
@@ -479,6 +512,130 @@ async function renderOverview(): Promise<void> {
     main.innerHTML = errorBlock(error);
     bindRetry();
   }
+}
+
+/* -------------------------------------------------------------------------- */
+/* All requests                                                               */
+/* -------------------------------------------------------------------------- */
+interface RequestEntry {
+  kind: EnquiryKind;
+  row: Quote | Order | Contact;
+}
+
+function requestEntries(): RequestEntry[] {
+  return [
+    ...cache.quotes.map((row) => ({ kind: "quotes" as const, row: row as Quote | Order | Contact })),
+    ...cache.orders.map((row) => ({ kind: "orders" as const, row: row as Quote | Order | Contact })),
+    ...cache.contacts.map((row) => ({ kind: "contacts" as const, row: row as Quote | Order | Contact })),
+  ].sort((a, b) => new Date(b.row.created_at).getTime() - new Date(a.row.created_at).getTime());
+}
+
+function requestContext(kind: EnquiryKind, row: Quote | Order | Contact): string {
+  if (kind === "quotes") {
+    const quote = row as Quote;
+    return `<span class="admin-cell-strong">${esc(quote.material)}</span><span class="admin-cell-sub">${esc(quote.quantity)} · ${esc(quote.location)}</span>`;
+  }
+  if (kind === "orders") {
+    const order = row as Order;
+    return `<span class="admin-cell-strong">${esc(order.product)}</span><span class="admin-cell-sub">${esc(order.quantity)} · ${esc(order.delivery_location)}</span>`;
+  }
+  const contact = row as Contact;
+  return `<span class="admin-cell-strong">${esc(contact.subject)}</span><span class="admin-cell-sub">${esc((contact.message ?? "").slice(0, 84))}</span>`;
+}
+
+async function renderRequests(): Promise<void> {
+  main.innerHTML = loadingBlock("Loading all requests…");
+  try {
+    const [quotes, orders, contacts] = await Promise.all([listQuotes(), listOrders(), listContacts()]);
+    cache.quotes = quotes;
+    cache.orders = orders;
+    cache.contacts = contacts;
+    updateCounts();
+
+    main.innerHTML = `
+      <div class="admin-toolbar">
+        <div class="admin-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input class="admin-input" id="requestSearch" type="search" placeholder="Search name, phone, email or details" value="${esc(requestFilter.search)}">
+        </div>
+        <select class="admin-select" id="requestType" aria-label="Filter by request type">
+          <option value="all"${requestFilter.type === "all" ? " selected" : ""}>All request types</option>
+          <option value="quotes"${requestFilter.type === "quotes" ? " selected" : ""}>Quote requests</option>
+          <option value="orders"${requestFilter.type === "orders" ? " selected" : ""}>Orders</option>
+          <option value="contacts"${requestFilter.type === "contacts" ? " selected" : ""}>Messages</option>
+        </select>
+        <span class="admin-count" id="requestCount"></span>
+      </div>
+      <div class="admin-card">
+        <div class="admin-tablewrap">
+          <table class="admin-table">
+            <thead><tr><th>Type</th><th>Received</th><th>Customer</th><th>Contact</th><th>Details</th><th>Status</th></tr></thead>
+            <tbody id="requestRows"></tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    renderRequestRows();
+
+    const search = q<HTMLInputElement>("#requestSearch");
+    search.addEventListener("input", () => {
+      requestFilter.search = search.value.trim().toLowerCase();
+      renderRequestRows();
+    });
+
+    const type = q<HTMLSelectElement>("#requestType");
+    type.addEventListener("change", () => {
+      requestFilter.type = type.value as typeof requestFilter.type;
+      renderRequestRows();
+    });
+
+    q<HTMLTableSectionElement>("#requestRows").addEventListener("click", (event) => {
+      const row = (event.target as Element).closest<HTMLTableRowElement>("tr[data-id]");
+      if (row) {
+        void openEnquiry(row.dataset.kind as EnquiryKind, row.dataset.id ?? "", false);
+      }
+    });
+  } catch (error) {
+    main.innerHTML = errorBlock(error);
+    bindRetry();
+  }
+}
+
+function renderRequestRows(): void {
+  const tbody = main.querySelector<HTMLTableSectionElement>("#requestRows");
+  if (!tbody) return;
+
+  const all = requestEntries();
+  const rows = all.filter(({ kind, row }) => {
+    if (requestFilter.type !== "all" && kind !== requestFilter.type) return false;
+    return matchesSearch(kind, row, requestFilter.search);
+  });
+
+  const count = main.querySelector<HTMLElement>("#requestCount");
+  if (count) count.textContent = `${rows.length} of ${all.length}`;
+
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="admin-empty">${
+      all.length ? "Nothing matches this filter." : "No requests yet. Website submissions will appear here."
+    }</div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows
+    .map(({ kind, row }) => {
+      const phone = (row as Quote | Order | Contact).phone ?? "";
+      const email = (row as Quote | Order | Contact).email ?? "";
+      return `<tr class="is-clickable" data-kind="${kind}" data-id="${esc(row.id)}">
+        <td class="admin-cell-nowrap">${ENQUIRY_LABEL[kind]}</td>
+        <td class="admin-cell-nowrap">${esc(fmtDate(row.created_at))}</td>
+        <td class="admin-cell-strong">${esc(rowName(kind, row))}</td>
+        <td class="admin-cell-nowrap">${esc(phone)}<span class="admin-cell-sub">${esc(email || "No email")}</span></td>
+        <td>${requestContext(kind, row)}</td>
+        <td><span class="admin-badge" data-status="${esc(row.status)}">${esc(row.status)}</span></td>
+      </tr>`;
+    })
+    .join("");
 }
 
 /* -------------------------------------------------------------------------- */
@@ -735,7 +892,286 @@ async function openEnquiry(kind: EnquiryKind, id: string, fromOverview: boolean)
 
 async function afterEnquiryChange(kind: EnquiryKind, fromOverview: boolean): Promise<void> {
   if (fromOverview && currentView === "overview") await renderOverview();
+  else if (currentView === "requests") await renderRequests();
   else if (currentView === kind) renderEnquiryRows(kind);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Company settings                                                           */
+/* -------------------------------------------------------------------------- */
+async function renderCompanySettings(): Promise<void> {
+  main.innerHTML = loadingBlock("Loading company settings…");
+  try {
+    const settings = await fetchCompanySettings();
+
+    main.innerHTML = `
+      <form id="settingsForm" class="admin-card" novalidate>
+        <div class="admin-card__head">
+          <div>
+            <h2 class="admin-card__title">Contact details used across the website</h2>
+            <p class="admin-card__sub">Changing these updates the header, footer, contact page, quote/order sidebars, WhatsApp links and form confirmations the next time a page loads.</p>
+          </div>
+        </div>
+        <div class="admin-card__body">
+          <div class="admin-form">
+            ${field("Company name", "company_name", { value: settings.company_name, required: true, full: true })}
+            ${field("Company email", "email", { value: settings.email, required: true, type: "email", help: "Enquiries and email-copy links use this address." })}
+            ${field("Phone number", "phone", { value: settings.phone, required: true, type: "tel", help: "Displayed on the site and used for click-to-call links." })}
+            ${field("WhatsApp number", "whatsapp", { value: settings.whatsapp, required: true, type: "tel", help: "Digits only or international format, e.g. 233553230369." })}
+            ${field("Postal address", "address", { value: settings.address, required: true, full: true, help: "Shown on the contact page and in the footer." })}
+          </div>
+          <div class="admin-settings-actions">
+            <button type="submit" class="admin-btn admin-btn--brand">Save settings</button>
+            <span class="admin-settings-note">Last updated ${esc(fmtDate(settings.updated_at) || "never")}.</span>
+          </div>
+        </div>
+      </form>
+    `;
+
+    const form = q<HTMLFormElement>("#settingsForm");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const submit = q<HTMLButtonElement>('button[type="submit"]', form);
+      const note = q<HTMLElement>(".admin-settings-note", form);
+      submit.disabled = true;
+      submit.textContent = "Saving…";
+      try {
+        const saved = await saveCompanySettings({
+          company_name: fieldValue(form, "company_name"),
+          email: fieldValue(form, "email"),
+          phone: fieldValue(form, "phone"),
+          whatsapp: fieldValue(form, "whatsapp"),
+          address: fieldValue(form, "address"),
+          updated_by: staff?.user_id ?? null,
+        });
+        note.textContent = `Last updated ${fmtDate(saved.updated_at)}.`;
+        toast("Company contact details saved", "ok");
+      } catch (error) {
+        toast(errorMessage(error), "error");
+      } finally {
+        submit.disabled = false;
+        submit.textContent = "Save settings";
+      }
+    });
+  } catch (error) {
+    main.innerHTML = errorBlock(error);
+    bindRetry();
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Staff profile                                                              */
+/* -------------------------------------------------------------------------- */
+function profileName(member: StaffMember): string {
+  return member.full_name?.trim() || member.email.split("@")[0] || "Staff member";
+}
+
+function avatarMarkup(member: StaffMember): string {
+  if (member.avatar_url) {
+    return `<img src="${esc(member.avatar_url)}" alt="Profile photo of ${esc(profileName(member))}">`;
+  }
+  return `<span class="admin-avatar__fallback">${esc(initials(profileName(member)) || "DK")}</span>`;
+}
+
+async function renderProfile(): Promise<void> {
+  main.innerHTML = loadingBlock("Loading your profile…");
+  try {
+    const check = await currentStaff();
+    if (!check.staff) {
+      showLogin("Your staff session has ended. Sign in again to update your profile.");
+      return;
+    }
+    staff = check.staff;
+    const member = staff;
+
+    main.innerHTML = `
+      <div class="admin-profile-layout">
+        <aside class="admin-card admin-profile-card">
+          <div class="admin-card__body">
+            <div class="admin-avatar" id="profileAvatar">${avatarMarkup(member)}</div>
+            <h2 class="admin-profile-card__name">${esc(profileName(member))}</h2>
+            <p class="admin-profile-card__email">${esc(member.email)}</p>
+            <span class="admin-pill admin-pill--on">${esc(member.role)}</span>
+            <label class="admin-btn admin-btn--ghost admin-btn--small admin-avatar__upload">
+              Change photo
+              <input id="profileAvatarInput" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+            </label>
+            <p class="admin-avatar__hint" id="avatarHint">JPG, PNG, WebP or AVIF, up to 5 MB.</p>
+            <dl class="admin-profile-meta">
+              <dt>Member since</dt>
+              <dd>${esc(fmtDate(member.created_at) || "—")}</dd>
+              <dt>Last active</dt>
+              <dd>${esc(fmtDate(member.last_seen_at) || "—")}</dd>
+            </dl>
+          </div>
+        </aside>
+
+        <div class="admin-card">
+          <div class="admin-card__head">
+            <div>
+              <h2 class="admin-card__title">Your details</h2>
+              <p class="admin-card__sub">This information identifies you inside the dashboard. It is not shown on the public website.</p>
+            </div>
+          </div>
+          <div class="admin-card__body">
+            <form id="profileForm" novalidate>
+              <div class="admin-form">
+                ${field("Full name", "full_name", { value: member.full_name ?? "", required: true, placeholder: "Theodore Agbo" })}
+                ${field("Job title", "job_title", { value: member.job_title ?? "", placeholder: "Operations Manager" })}
+                ${field("Phone number", "phone", { value: member.phone ?? "", type: "tel", placeholder: "+233 55 323 0369" })}
+                <div class="field">
+                  <label for="profileEmail">Email address</label>
+                  <input id="profileEmail" type="email" value="${esc(member.email)}" disabled>
+                  <span class="field__hint">Managed by Supabase Authentication.</span>
+                </div>
+                ${field("About you", "bio", { value: member.bio ?? "", rows: 4, full: true, placeholder: "Responsibilities, working hours or anything the team should know." })}
+              </div>
+              <div class="admin-settings-actions">
+                <button type="submit" class="admin-btn admin-btn--brand">Save profile</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const avatarInput = q<HTMLInputElement>("#profileAvatarInput");
+    const avatarPreview = q<HTMLElement>("#profileAvatar");
+    const avatarHint = q<HTMLElement>("#avatarHint");
+
+    avatarInput.addEventListener("change", async () => {
+      const file = avatarInput.files?.[0];
+      if (!file || !staff) return;
+
+      avatarInput.disabled = true;
+      avatarHint.textContent = "Uploading…";
+      try {
+        const upload = await uploadPublicImage(STORAGE_BUCKETS.avatars, file, staff.user_id);
+        const updated = await updateStaffProfile(staff.user_id, { avatar_url: upload.publicUrl });
+        staff = updated;
+        avatarPreview.innerHTML = avatarMarkup(updated);
+        avatarHint.textContent = "Photo updated.";
+        toast("Profile photo updated", "ok");
+      } catch (error) {
+        avatarHint.textContent = "JPG, PNG, WebP or AVIF, up to 5 MB.";
+        toast(errorMessage(error), "error");
+      } finally {
+        avatarInput.disabled = false;
+        avatarInput.value = "";
+      }
+    });
+
+    const form = q<HTMLFormElement>("#profileForm");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity() || !staff) return;
+
+      const submit = q<HTMLButtonElement>('button[type="submit"]', form);
+      submit.disabled = true;
+      submit.textContent = "Saving…";
+      try {
+        const updated = await updateStaffProfile(staff.user_id, {
+          full_name: fieldValue(form, "full_name"),
+          job_title: fieldValue(form, "job_title") || null,
+          phone: fieldValue(form, "phone") || null,
+          bio: fieldValue(form, "bio") || null,
+        });
+        staff = updated;
+        userEmail.textContent = profileName(updated);
+        main.querySelector<HTMLElement>(".admin-profile-card__name")!.textContent = profileName(updated);
+        toast("Profile saved", "ok");
+      } catch (error) {
+        toast(errorMessage(error), "error");
+      } finally {
+        submit.disabled = false;
+        submit.textContent = "Save profile";
+      }
+    });
+  } catch (error) {
+    main.innerHTML = errorBlock(error);
+    bindRetry();
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Login activity                                                             */
+/* -------------------------------------------------------------------------- */
+function loginEventLabel(event: LoginEventRow["event"]): string {
+  if (event === "login") return "Signed in";
+  if (event === "logout") return "Signed out";
+  return "Failed attempt";
+}
+
+function deviceLabel(userAgent: string | null): string {
+  if (!userAgent) return "Unknown device";
+  const browser = /Edg\//.test(userAgent)
+    ? "Edge"
+    : /OPR\//.test(userAgent)
+      ? "Opera"
+      : /Firefox\//.test(userAgent)
+        ? "Firefox"
+        : /Chrome\//.test(userAgent)
+          ? "Chrome"
+          : /Safari\//.test(userAgent)
+            ? "Safari"
+            : "Browser";
+  const system = /Windows/i.test(userAgent)
+    ? "Windows"
+    : /Android/i.test(userAgent)
+      ? "Android"
+      : /iPhone|iPad|iPod/i.test(userAgent)
+        ? "iOS"
+        : /Mac OS X/i.test(userAgent)
+          ? "macOS"
+          : /Linux/i.test(userAgent)
+            ? "Linux"
+            : "";
+  return system ? `${browser} · ${system}` : browser;
+}
+
+async function renderActivity(): Promise<void> {
+  main.innerHTML = loadingBlock("Loading login activity…");
+  try {
+    const events = await listLoginEvents(200);
+
+    main.innerHTML = `
+      <div class="admin-card">
+        <div class="admin-card__head">
+          <div>
+            <h2 class="admin-card__title">Admin sign-in history</h2>
+            <p class="admin-card__sub">Every successful sign-in, sign-out and failed attempt from this dashboard is recorded automatically.</p>
+          </div>
+          <span class="admin-pill">${events.length} ${events.length === 1 ? "event" : "events"}</span>
+        </div>
+        <div class="admin-tablewrap">
+          <table class="admin-table">
+            <thead><tr><th>When</th><th>Event</th><th>Account</th><th>Device</th></tr></thead>
+            <tbody>
+              ${
+                events.length
+                  ? events
+                      .map(
+                        (event) => `<tr>
+                <td class="admin-cell-nowrap">${esc(fmtDate(event.created_at))}</td>
+                <td><span class="admin-badge" data-event="${esc(event.event)}">${esc(loginEventLabel(event.event))}</span></td>
+                <td class="admin-cell-strong">${esc(event.email || "Not recorded")}</td>
+                <td><span class="admin-cell-strong">${esc(deviceLabel(event.user_agent))}</span><span class="admin-cell-sub">${esc((event.user_agent ?? "").slice(0, 90))}</span></td>
+              </tr>`,
+                      )
+                      .join("")
+                  : `<tr><td colspan="4"><div class="admin-empty">No sign-in activity yet. Future logins will appear here.</div></td></tr>`
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  } catch (error) {
+    main.innerHTML = errorBlock(error);
+    bindRetry();
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1297,12 +1733,16 @@ async function enterApp(): Promise<void> {
   }
 
   staff = check.staff;
-  userEmail.textContent = staff.email;
+  userEmail.textContent = profileName(staff);
   dbStatus.textContent = "Database connected";
   dbStatus.className = "admin-db is-ok";
   bootView.hidden = true;
   loginView.hidden = true;
   appView.hidden = false;
+
+  void touchStaffPresence(staff.user_id).catch(() => {
+    /* last_seen_at is optional monitoring; never block the dashboard for it. */
+  });
 
   if (!location.hash || location.hash === "#") history.replaceState(null, "", "#/overview");
   await route();
@@ -1343,8 +1783,18 @@ loginForm.addEventListener("submit", async (event) => {
   setLoginBusy(true);
   try {
     await signIn(email, password);
+    try {
+      await recordLoginEvent("login", email);
+    } catch {
+      /* Activity logging must never block a valid sign-in. */
+    }
     await enterApp();
   } catch (error) {
+    try {
+      await recordLoginEvent("failed_login", email);
+    } catch {
+      /* The table may not exist yet; show the authentication error instead. */
+    }
     setLoginError(authMessage(error));
   } finally {
     setLoginBusy(false);
@@ -1352,6 +1802,11 @@ loginForm.addEventListener("submit", async (event) => {
 });
 
 q<HTMLButtonElement>("#signOutBtn").addEventListener("click", async () => {
+  try {
+    await recordLoginEvent("logout", staff?.email ?? null);
+  } catch {
+    /* Keep signing out even if activity logging is unavailable. */
+  }
   await signOut();
   staff = null;
   appView.hidden = true;
