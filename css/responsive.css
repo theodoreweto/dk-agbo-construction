@@ -153,8 +153,10 @@
   .topbar__inner { justify-content: center; }
   .topbar__group:first-child { gap: 14px; }
   .topbar__socials, .topbar__group--right { display: none; }
-  .brand__logo { height: 50px; }
-  .site-header.is-scrolled .brand__logo { height: 43px; }
+  .header__inner { min-height: 84px; }
+  .site-header.is-scrolled .header__inner { min-height: 72px; }
+  .brand__logo { height: 60px; }
+  .site-header.is-scrolled .brand__logo { height: 52px; }
 
   .hero h1 { font-size: clamp(2.65rem, 9vw, 4rem); }
   .hero__actions { gap: 9px; }
@@ -215,10 +217,10 @@
 }
 
 @media (max-width: 560px) {
-  .brand__logo { height: 46px; }
-  .site-header.is-scrolled .brand__logo { height: 41px; }
-  .header__inner { min-height: 66px; }
-  .site-header.is-scrolled .header__inner { min-height: 60px; }
+  .brand__logo { height: 54px; }
+  .site-header.is-scrolled .brand__logo { height: 47px; }
+  .header__inner { min-height: 76px; }
+  .site-header.is-scrolled .header__inner { min-height: 66px; }
   .nav-toggle { width: 42px; height: 40px; }
 
   .products__grid { grid-template-columns: 1fr; }
