@@ -572,7 +572,7 @@ strong { color: var(--ink); font-weight: 600; }
   top: 0;
   right: 0;
   bottom: 0;
-  z-index: 200;
+  z-index: 1200;
   width: min(80vw, 320px);
   padding: 24px 20px 30px;
   background: var(--ink);
@@ -659,7 +659,7 @@ strong { color: var(--ink); font-weight: 600; }
 .menu-overlay {
   position: fixed;
   inset: 0;
-  z-index: 150;
+  z-index: 1100;
   background: rgba(8, 9, 10, 0.6);
   opacity: 0;
   visibility: hidden;
