@@ -54,9 +54,9 @@ jobs:
           mkdir -p dist
           cp -R \
             index.html about.html services.html products.html projects.html \
-            updates.html quote.html order.html contact.html credits.html \
+            media.html updates.html quote.html order.html contact.html credits.html \
             admin.html 404.html robots.txt sitemap.xml .nojekyll \
-            css images js data \
+            css images js data media \
             dist/
           test -f dist/js/config.js
           test -f dist/js/dk-supabase.js
