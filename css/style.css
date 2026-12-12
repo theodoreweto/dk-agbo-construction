@@ -397,6 +397,8 @@ strong { color: var(--ink); font-weight: 600; }
 
 /* ---------- Top bar ---------- */
 .topbar {
+  position: sticky;
+  top: 0;
   background: var(--ink);
   color: rgba(255, 255, 255, 0.68);
   font-size: 0.78rem;
@@ -445,9 +447,9 @@ strong { color: var(--ink); font-weight: 600; }
 
 /* ---------- Header ---------- */
 .site-header {
-  position: fixed;
+  position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 0;
   background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line-soft);
