@@ -445,9 +445,9 @@ strong { color: var(--ink); font-weight: 600; }
 
 /* ---------- Header ---------- */
 .site-header {
-  position: static;
+  position: sticky;
   top: 0;
-  z-index: 0;
+  z-index: 1000;
   background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line-soft);
