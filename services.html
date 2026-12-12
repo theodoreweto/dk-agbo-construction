@@ -24,6 +24,14 @@
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="page-loader__inner">
+      <img class="page-loader__logo" src="images/dk-agbo-logo.png" alt="" width="500" height="500" fetchpriority="high">
+      <span class="page-loader__name">DK Agbo</span>
+      <span class="page-loader__bar"><span></span></span>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="topbar">
     <div class="container topbar__inner">
@@ -53,7 +61,6 @@
           <li><a class="nav__link is-active" href="services.html" aria-current="page">Services</a></li>
           <li><a class="nav__link" href="products.html">Products</a></li>
           <li><a class="nav__link" href="projects.html">Projects</a></li>
-          <li><a class="nav__link" href="media.html">Media</a></li>
           <li><a class="nav__link" href="updates.html">Updates</a></li>
           <li><a class="nav__link" href="contact.html">Contact</a></li>
         </ul>
@@ -72,14 +79,14 @@
       <a class="brand" href="index.html"><img class="brand__logo" src="images/dk-agbo-logo.png" alt="DK Agbo Construction Ltd" width="500" height="500"></a>
       <button class="mobile-close" id="mobileClose" type="button" aria-label="Close menu">&times;</button>
     </div>
+    <p class="mobile-nav__current"><span>You are here</span> Services</p>
     <nav>
       <ul class="mobile-nav__list">
         <li><a href="index.html">Home <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="about.html">About us <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
-        <li><a href="services.html">Services <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+        <li><a class="is-active" href="services.html" aria-current="page">Services <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="products.html">Products <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="projects.html">Projects <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
-        <li><a href="media.html">Media gallery <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="updates.html">Updates <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="quote.html">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="contact.html">Contact <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
@@ -120,7 +127,7 @@
 
         <article class="service-detail" id="sand">
           <div class="service-detail__media" data-reveal="left">
-            <img src="images/sand-winning.jpg" alt="Sand winning site in Ghana with stockpiles ready for loading" width="1500" height="1000" loading="lazy">
+            <img src="media/photos/operations-02.jpg" alt="Sand stockpiled and screened at the DK Agbo yard in Ho, Ghana" width="1200" height="900" loading="lazy">
             <span class="service-detail__num">01</span>
           </div>
           <div class="service-detail__body" data-reveal="right">
@@ -168,7 +175,7 @@
 
         <article class="service-detail" id="aggregates">
           <div class="service-detail__media" data-reveal="left">
-            <img src="images/quarry.jpg" alt="Tipper truck loaded with sand for delivery to a Ghana project" width="1400" height="933" loading="lazy">
+            <img src="media/photos/operations-03.jpg" alt="Aggregates prepared for concrete and base works at the DK Agbo yard" width="1200" height="900" loading="lazy">
             <span class="service-detail__num">03</span>
           </div>
           <div class="service-detail__body" data-reveal="right">
@@ -192,7 +199,9 @@
 
         <article class="service-detail service-detail--reverse" id="haulage">
           <div class="service-detail__media" data-reveal="right">
-            <img src="images/haulage.jpg" alt="DK Agbo tipper truck hauling materials in Ghana" width="1500" height="1125" loading="lazy">
+            <video autoplay muted loop playsinline preload="auto" poster="media/videos/operations-01-poster.jpg" aria-label="A loaded DK Agbo tipper leaving the yard for a delivery">
+              <source src="media/videos/operations-01.mp4" type="video/mp4">
+            </video>
             <span class="service-detail__num">04</span>
           </div>
           <div class="service-detail__body" data-reveal="left">
@@ -264,33 +273,6 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-top">
-          <div class="section-head" data-reveal>
-            <p class="eyebrow">Behind the service</p>
-            <h2>The work behind every delivery</h2>
-            <p class="lead">Loading, haulage and site support are all handled by our own team and fleet — so you deal with one accountable supplier from source to site gate.</p>
-          </div>
-          <a class="btn btn--outline-dark" href="media.html" data-reveal>See the media gallery <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-        </div>
-        <div class="photo-strip" data-reveal>
-          <button type="button" data-lightbox data-gallery="services-media" data-full="media/photos/operations-03.jpg" data-caption="Aggregates prepared for concrete, base works and site filling.">
-            <img src="media/photos/operations-03.jpg" alt="Aggregates prepared at the DK Agbo yard" loading="lazy">
-            <span class="photo-strip__caption">Aggregates prepared for concrete, base works and site filling.</span>
-          </button>
-          <button type="button" data-lightbox data-gallery="services-media" data-full="media/photos/fleet-03.jpg" data-caption="A haulage truck prepared for a scheduled materials run.">
-            <img src="media/photos/fleet-03.jpg" alt="DK Agbo haulage truck ready for a delivery run" loading="lazy">
-            <span class="photo-strip__caption">A haulage truck prepared for a scheduled materials run.</span>
-          </button>
-          <button type="button" data-lightbox data-gallery="services-media" data-full="media/photos/site-01.jpg" data-caption="Materials delivery and site works supported by DK Agbo.">
-            <img src="media/photos/site-01.jpg" alt="Materials delivered to a project site in Ghana" loading="lazy">
-            <span class="photo-strip__caption">Materials delivery and site works supported by DK Agbo.</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
     <section class="section section--paper">
       <div class="container">
         <div class="section-head section-head--center" data-reveal>
@@ -323,8 +305,8 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a class="brand" href="index.html" aria-label="DK Agbo Construction Ltd — home"><img class="brand__logo" src="images/dk-agbo-logo.png" alt="DK Agbo Construction Ltd" width="500" height="500" loading="lazy"></a>
-          <span class="footer__meaning"><strong>DK</strong> stands for <strong>Divine Kingdom</strong></span>
-          <p class="footer__desc">Divine Kingdom (DK) Agbo Construction Ltd is a Ghanaian-owned sand winning and building materials supplier. Sharp sand, blocks, chippings, gravel, clay, laterite and haulage — delivered reliably to all 16 regions of Ghana.</p>
+          <span class="footer__signature"><span>Divine Kingdom Agbo</span><em>Est. 2012</em></span>
+          <p class="footer__desc">Divine Kingdom Agbo Construction Ltd is a Ghanaian-owned sand winning and building materials supplier. Sharp sand, blocks, chippings, gravel, clay, laterite and haulage — delivered reliably to all 16 regions of Ghana.</p>
           <span class="footer__badge"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> Licensed winning operations</span>
           <div class="footer__newsletter">
             <form data-newsletter novalidate>
@@ -346,7 +328,6 @@
           <ul class="footer__links">
             <li><a href="about.html">About us</a></li>
             <li><a href="projects.html">Projects</a></li>
-            <li><a href="media.html">Media gallery</a></li>
             <li><a href="updates.html">News &amp; updates</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="quote.html">Request a quote</a></li>

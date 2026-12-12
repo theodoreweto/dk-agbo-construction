@@ -11,6 +11,63 @@
   function on(el, evt, fn, opts) { if (el) el.addEventListener(evt, fn, opts || false); }
 
   /* ------------------------------------------------------------------ */
+  /* Ambient video: autoplay everywhere and resume if paused            */
+  /* ------------------------------------------------------------------ */
+  var ambientVideos = $$("video[autoplay]");
+
+  function playAmbientVideos() {
+    if (document.hidden) return;
+    ambientVideos.forEach(function (video) {
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      var attempt = video.play();
+      if (attempt && attempt.catch) attempt.catch(function () {});
+    });
+  }
+
+  if (ambientVideos.length) {
+    ambientVideos.forEach(function (video) {
+      video.addEventListener("pause", function () {
+        if (!document.hidden) setTimeout(playAmbientVideos, 400);
+      });
+    });
+    on(document, "visibilitychange", playAmbientVideos);
+    on(window, "load", playAmbientVideos);
+    playAmbientVideos();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Page loader                                                        */
+  /* ------------------------------------------------------------------ */
+  var pageLoader = document.getElementById("pageLoader");
+  if (pageLoader) {
+    document.body.classList.add("is-loading");
+    var loaderStart = performance.now();
+    var loaderHidden = false;
+
+    function hidePageLoader(immediate) {
+      if (loaderHidden && !immediate) return;
+      loaderHidden = true;
+      var wait = immediate ? 0 : Math.max(0, 500 - (performance.now() - loaderStart));
+      setTimeout(function () {
+        pageLoader.classList.add("is-done");
+        document.body.classList.remove("is-loading");
+      }, wait);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { hidePageLoader(false); });
+    } else {
+      hidePageLoader(false);
+    }
+    setTimeout(function () { hidePageLoader(false); }, 3000);
+    on(window, "pageshow", function (event) {
+      if (event.persisted) hidePageLoader(true);
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Header, mobile navigation                                          */
   /* ------------------------------------------------------------------ */
   var header = $("#siteHeader");

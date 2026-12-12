@@ -53,6 +53,14 @@
   </script>
 </head>
 <body>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="page-loader__inner">
+      <img class="page-loader__logo" src="images/dk-agbo-logo.png" alt="" width="500" height="500" fetchpriority="high">
+      <span class="page-loader__name">DK Agbo</span>
+      <span class="page-loader__bar"><span></span></span>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="topbar">
@@ -85,7 +93,6 @@
           <li><a class="nav__link" href="services.html">Services</a></li>
           <li><a class="nav__link" href="products.html">Products</a></li>
           <li><a class="nav__link" href="projects.html">Projects</a></li>
-          <li><a class="nav__link" href="media.html">Media</a></li>
           <li><a class="nav__link" href="updates.html">Updates</a></li>
           <li><a class="nav__link" href="contact.html">Contact</a></li>
         </ul>
@@ -111,14 +118,14 @@
       </a>
       <button class="mobile-close" id="mobileClose" type="button" aria-label="Close menu">&times;</button>
     </div>
+    <p class="mobile-nav__current"><span>You are here</span> Home</p>
     <nav>
       <ul class="mobile-nav__list">
-        <li><a href="index.html">Home <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+        <li><a class="is-active" href="index.html" aria-current="page">Home <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="about.html">About us <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="services.html">Services <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="products.html">Products <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="projects.html">Projects <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
-        <li><a href="media.html">Media gallery <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="updates.html">Updates <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="quote.html">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="contact.html">Contact <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
@@ -192,6 +199,20 @@
       </div>
     </section>
 
+    <!-- FEATURE FILM -->
+    <section class="film-band" aria-label="Video from the DK Agbo yard in Ho">
+      <video autoplay muted loop playsinline preload="auto" poster="media/videos/operations-04-poster.jpg" aria-label="Materials handling and loading at the DK Agbo yard in Ho, Ghana">
+        <source src="media/videos/operations-04.mp4" type="video/mp4">
+      </video>
+      <div class="film-band__caption">
+        <div>
+          <p><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> Playing now · DK Agbo yard, Ho</p>
+          <h3>Materials handled, loads checked, deliveries on the move</h3>
+        </div>
+        <span class="film-band__meta"><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg> Divine Kingdom (DK) Agbo</span>
+      </div>
+    </section>
+
     <!-- INTRO -->
     <section class="section">
       <div class="container intro__grid">
@@ -200,7 +221,7 @@
             <img src="images/about.jpg" alt="Ghanaian construction team reviewing progress on an Accra building site" loading="lazy" width="1400" height="933">
           </div>
           <div class="intro__media-small">
-            <img src="images/site.jpg" alt="Blockwork rising on a residential project in Ghana" loading="lazy" width="1500" height="1114">
+            <img src="media/photos/site-01.jpg" alt="Construction site supported by DK Agbo materials in Ghana" loading="lazy" width="1800" height="1350">
           </div>
           <div class="intro__badge">
             <strong>14+</strong>
@@ -585,7 +606,7 @@
           </div>
         </div>
         <div class="coverage__media" data-reveal="right">
-          <img src="media/photos/fleet-01.jpg" alt="DK Agbo tipper trucks ready for nationwide materials delivery in Ghana" width="1200" height="800" loading="lazy">
+          <img src="media/photos/fleet-01.jpg" alt="DK Agbo tipper trucks ready for nationwide materials delivery in Ghana" width="810" height="1080" loading="lazy">
           <div class="coverage__label"><strong>16 regions</strong><span>one supplier, nationwide</span></div>
         </div>
       </div>
@@ -655,91 +676,6 @@
       </div>
     </section>
 
-
-    <!-- MEDIA / VIDEO SHOWCASE -->
-    <section class="section" id="media">
-      <div class="container">
-        <div class="section-top">
-          <div class="section-head" data-reveal>
-            <p class="eyebrow">See us in motion</p>
-            <h2>From the yard to the site gate</h2>
-            <p class="lead">Real footage from our daily operations — loading in the yard, tippers on the road and materials arriving on site. More videos and photos are in our media gallery.</p>
-          </div>
-          <a class="btn btn--outline-dark" href="media.html" data-reveal>Open the media gallery <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-        </div>
-
-        <div class="video-grid">
-          <article class="video-card" data-reveal>
-            <div class="video-card__media">
-              <span class="video-card__badge"><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg> Yard operations</span>
-              <video controls preload="none" playsinline poster="media/videos/operations-01-poster.jpg">
-                <source src="media/videos/operations-01.mp4" type="video/mp4">
-                Your browser does not support HTML5 video. <a href="media/videos/operations-01.mp4">Download the clip</a>.
-              </video>
-            </div>
-            <div class="video-card__body">
-              <h3>Loading and dispatch</h3>
-              <p>A tipper load checked, loaded and sent out from the yard — the start of every DK delivery.</p>
-            </div>
-          </article>
-
-          <article class="video-card" data-reveal style="--d:.06s">
-            <div class="video-card__media">
-              <span class="video-card__badge"><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg> Haulage</span>
-              <video controls preload="none" playsinline poster="media/videos/operations-02-poster.jpg">
-                <source src="media/videos/operations-02.mp4" type="video/mp4">
-                Your browser does not support HTML5 video. <a href="media/videos/operations-02.mp4">Download the clip</a>.
-              </video>
-            </div>
-            <div class="video-card__body">
-              <h3>Leaving for site</h3>
-              <p>A loaded tipper heads out for a scheduled project delivery in Greater Accra.</p>
-            </div>
-          </article>
-
-          <article class="video-card" data-reveal style="--d:.12s">
-            <div class="video-card__media">
-              <span class="video-card__badge"><svg class="icon" aria-hidden="true"><use href="#i-shovel"></use></svg> Materials handling</span>
-              <video controls preload="none" playsinline poster="media/videos/operations-04-poster.jpg">
-                <source src="media/videos/operations-04.mp4" type="video/mp4">
-                Your browser does not support HTML5 video. <a href="media/videos/operations-04.mp4">Download the clip</a>.
-              </video>
-            </div>
-            <div class="video-card__body">
-              <h3>Handling the load</h3>
-              <p>Careful materials handling keeps every load clean and ready for the site team.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="photo-strip" data-reveal>
-          <button type="button" data-lightbox data-gallery="home-media" data-full="media/photos/fleet-02.jpg" data-caption="Driver checks a loaded tipper before leaving the DK Agbo yard in Ho.">
-            <img src="media/photos/fleet-02.jpg" alt="Loaded DK Agbo tipper truck at the yard in Ho, Ghana" loading="lazy">
-            <span class="photo-strip__caption">Loaded and checked before dispatch</span>
-          </button>
-          <button type="button" data-lightbox data-gallery="home-media" data-full="media/photos/site-01.jpg" data-caption="Materials delivery and site works supported by the DK Agbo team.">
-            <img src="media/photos/site-01.jpg" alt="Construction site supported by DK Agbo materials in Ghana" loading="lazy">
-            <span class="photo-strip__caption">Materials arriving on a project site</span>
-          </button>
-          <button type="button" data-lightbox data-gallery="home-media" data-full="media/photos/operations-10.jpg" data-caption="Chippings graded for concrete and road base applications at the DK Agbo yard.">
-            <img src="media/photos/operations-10.jpg" alt="Chippings stockpiled at the DK Agbo yard" loading="lazy">
-            <span class="photo-strip__caption">Chippings graded for concrete and roads</span>
-          </button>
-          <button type="button" data-lightbox data-gallery="home-media" data-full="media/photos/fleet-01.jpg" data-caption="Tipper trucks lined up at the DK Agbo yard, ready for the day’s dispatch.">
-            <img src="media/photos/fleet-01.jpg" alt="DK Agbo tipper fleet lined up at the yard" loading="lazy">
-            <span class="photo-strip__caption">Our tipper fleet, ready for the day</span>
-          </button>
-          <button type="button" data-lightbox data-gallery="home-media" data-full="media/photos/site-03.jpg" data-caption="Project site supplied with construction materials and tipper haulage by DK Agbo.">
-            <img src="media/photos/site-03.jpg" alt="Ghana construction project supplied by DK Agbo" loading="lazy">
-            <span class="photo-strip__caption">Keeping a project supplied</span>
-          </button>
-          <button type="button" data-lightbox data-gallery="home-media" data-full="media/photos/operations-03.jpg" data-caption="Aggregates prepared for concrete, base works and site filling.">
-            <img src="media/photos/operations-03.jpg" alt="Aggregates prepared at the DK Agbo yard" loading="lazy">
-            <span class="photo-strip__caption">Aggregates prepared for the next load</span>
-          </button>
-        </div>
-      </div>
-    </section>
 
     <!-- TESTIMONIALS -->
     <section class="section testimonials">
@@ -958,8 +894,8 @@
           <a class="brand" href="index.html" aria-label="DK Agbo Construction Ltd — home">
             <img class="brand__logo" src="images/dk-agbo-logo.png" alt="DK Agbo Construction Ltd" width="500" height="500" loading="lazy">
           </a>
-          <span class="footer__meaning"><strong>DK</strong> stands for <strong>Divine Kingdom</strong></span>
-          <p class="footer__desc">Divine Kingdom (DK) Agbo Construction Ltd is a Ghanaian-owned sand winning and building materials supplier. Sharp sand, blocks, chippings, gravel, clay, laterite and haulage — delivered reliably to all 16 regions of Ghana.</p>
+          <span class="footer__signature"><span>Divine Kingdom Agbo</span><em>Est. 2012</em></span>
+          <p class="footer__desc">Divine Kingdom Agbo Construction Ltd is a Ghanaian-owned sand winning and building materials supplier. Sharp sand, blocks, chippings, gravel, clay, laterite and haulage — delivered reliably to all 16 regions of Ghana.</p>
           <span class="footer__badge"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> Licensed winning operations</span>
           <div class="footer__newsletter">
             <form data-newsletter novalidate>
@@ -981,7 +917,6 @@
           <ul class="footer__links">
             <li><a href="about.html">About us</a></li>
             <li><a href="projects.html">Projects</a></li>
-            <li><a href="media.html">Media gallery</a></li>
             <li><a href="updates.html">News &amp; updates</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="quote.html">Request a quote</a></li>

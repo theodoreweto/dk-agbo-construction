@@ -76,9 +76,31 @@
     .links a { color: var(--brand-deep); text-decoration: none; font-weight: 600; }
     .links a:hover { text-decoration: underline; }
     @media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+
+    body.is-loading { overflow: hidden; }
+    .page-loader {
+      position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+      background: var(--ink); color: #fff; transition: opacity .45s ease, visibility .45s ease;
+    }
+    .page-loader.is-done { opacity: 0; visibility: hidden; }
+    .page-loader__inner { display: flex; flex-direction: column; align-items: center; gap: 15px; padding: 24px; }
+    .page-loader__logo { width: 68px; height: 68px; object-fit: contain; border-radius: 50%; animation: loader-pulse 1.8s ease-in-out infinite; }
+    .page-loader__name { font-family: "Barlow Condensed", sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.72); }
+    .page-loader__bar { width: 132px; height: 2px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; }
+    .page-loader__bar span { display: block; width: 38%; height: 100%; border-radius: inherit; background: var(--brand); animation: loader-slide 1.15s cubic-bezier(.65,0,.35,1) infinite; }
+    @keyframes loader-slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(360%); } }
+    @keyframes loader-pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.97); opacity: .85; } }
+    @media (prefers-reduced-motion: reduce) { .page-loader__logo, .page-loader__bar span { animation: none; } .page-loader__bar span { width: 100%; } }
   </style>
 </head>
 <body>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="page-loader__inner">
+      <img class="page-loader__logo" src="images/dk-agbo-logo.png" alt="" width="500" height="500" fetchpriority="high">
+      <span class="page-loader__name">DK Agbo</span>
+      <span class="page-loader__bar"><span></span></span>
+    </div>
+  </div>
   <main class="wrap">
     <img class="logo" src="images/dk-agbo-logo.png" alt="DK Agbo Construction Ltd" width="72" height="72">
     <p class="code" aria-hidden="true">404</p>
@@ -96,5 +118,19 @@
       <a href="contact.html">Contact</a>
     </nav>
   </main>
+  <script>
+    (function () {
+      var loader = document.getElementById("pageLoader");
+      if (!loader) return;
+      document.body.classList.add("is-loading");
+      function hide() {
+        loader.classList.add("is-done");
+        document.body.classList.remove("is-loading");
+      }
+      if (document.readyState === "complete") setTimeout(hide, 420);
+      else window.addEventListener("load", function () { setTimeout(hide, 420); });
+      setTimeout(hide, 2600);
+    })();
+  </script>
 </body>
 </html>

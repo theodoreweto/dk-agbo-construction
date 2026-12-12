@@ -228,7 +228,8 @@
 .service-detail:last-of-type { border-bottom: 0; padding-bottom: 0; }
 .service-detail--reverse .service-detail__media { order: 2; }
 .service-detail__media { position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
-.service-detail__media img { width: 100%; aspect-ratio: 4 / 3.1; object-fit: cover; }
+.service-detail__media img,
+.service-detail__media video { width: 100%; aspect-ratio: 4 / 3.1; object-fit: cover; }
 .service-detail__num {
   position: absolute;
   top: 15px;

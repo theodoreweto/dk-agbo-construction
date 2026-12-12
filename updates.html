@@ -24,6 +24,14 @@
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="page-loader__inner">
+      <img class="page-loader__logo" src="images/dk-agbo-logo.png" alt="" width="500" height="500" fetchpriority="high">
+      <span class="page-loader__name">DK Agbo</span>
+      <span class="page-loader__bar"><span></span></span>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="topbar">
     <div class="container topbar__inner">
@@ -53,7 +61,6 @@
           <li><a class="nav__link" href="services.html">Services</a></li>
           <li><a class="nav__link" href="products.html">Products</a></li>
           <li><a class="nav__link" href="projects.html">Projects</a></li>
-          <li><a class="nav__link" href="media.html">Media</a></li>
           <li><a class="nav__link is-active" href="updates.html" aria-current="page">Updates</a></li>
           <li><a class="nav__link" href="contact.html">Contact</a></li>
         </ul>
@@ -72,6 +79,7 @@
       <a class="brand" href="index.html"><img class="brand__logo" src="images/dk-agbo-logo.png" alt="DK Agbo Construction Ltd" width="500" height="500"></a>
       <button class="mobile-close" id="mobileClose" type="button" aria-label="Close menu">&times;</button>
     </div>
+    <p class="mobile-nav__current"><span>You are here</span> Updates</p>
     <nav>
       <ul class="mobile-nav__list">
         <li><a href="index.html">Home <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
@@ -79,8 +87,7 @@
         <li><a href="services.html">Services <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="products.html">Products <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="projects.html">Projects <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
-        <li><a href="media.html">Media gallery <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
-        <li><a href="updates.html">Updates <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+        <li><a class="is-active" href="updates.html" aria-current="page">Updates <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="quote.html">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="contact.html">Contact <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
       </ul>
@@ -177,8 +184,8 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a class="brand" href="index.html" aria-label="DK Agbo Construction Ltd — home"><img class="brand__logo" src="images/dk-agbo-logo.png" alt="DK Agbo Construction Ltd" width="500" height="500" loading="lazy"></a>
-          <span class="footer__meaning"><strong>DK</strong> stands for <strong>Divine Kingdom</strong></span>
-          <p class="footer__desc">Divine Kingdom (DK) Agbo Construction Ltd is a Ghanaian-owned sand winning and building materials supplier. Sharp sand, blocks, chippings, gravel, clay, laterite and haulage — delivered reliably to all 16 regions of Ghana.</p>
+          <span class="footer__signature"><span>Divine Kingdom Agbo</span><em>Est. 2012</em></span>
+          <p class="footer__desc">Divine Kingdom Agbo Construction Ltd is a Ghanaian-owned sand winning and building materials supplier. Sharp sand, blocks, chippings, gravel, clay, laterite and haulage — delivered reliably to all 16 regions of Ghana.</p>
           <span class="footer__badge"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> Licensed winning operations</span>
           <div class="footer__newsletter">
             <form data-newsletter novalidate>
@@ -200,7 +207,6 @@
           <ul class="footer__links">
             <li><a href="about.html">About us</a></li>
             <li><a href="projects.html">Projects</a></li>
-            <li><a href="media.html">Media gallery</a></li>
             <li><a href="updates.html">News &amp; updates</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="quote.html">Request a quote</a></li>

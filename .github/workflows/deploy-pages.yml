@@ -54,7 +54,7 @@ jobs:
           mkdir -p dist
           cp -R \
             index.html about.html services.html products.html projects.html \
-            media.html updates.html quote.html order.html contact.html credits.html \
+            updates.html quote.html order.html contact.html credits.html \
             admin.html 404.html robots.txt sitemap.xml .nojekyll \
             css images js data media \
             dist/

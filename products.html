@@ -24,6 +24,14 @@
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="page-loader__inner">
+      <img class="page-loader__logo" src="images/dk-agbo-logo.png" alt="" width="500" height="500" fetchpriority="high">
+      <span class="page-loader__name">DK Agbo</span>
+      <span class="page-loader__bar"><span></span></span>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="topbar">
     <div class="container topbar__inner">
@@ -53,7 +61,6 @@
           <li><a class="nav__link" href="services.html">Services</a></li>
           <li><a class="nav__link is-active" href="products.html" aria-current="page">Products</a></li>
           <li><a class="nav__link" href="projects.html">Projects</a></li>
-          <li><a class="nav__link" href="media.html">Media</a></li>
           <li><a class="nav__link" href="updates.html">Updates</a></li>
           <li><a class="nav__link" href="contact.html">Contact</a></li>
         </ul>
@@ -72,14 +79,14 @@
       <a class="brand" href="index.html"><img class="brand__logo" src="images/dk-agbo-logo.png" alt="DK Agbo Construction Ltd" width="500" height="500"></a>
       <button class="mobile-close" id="mobileClose" type="button" aria-label="Close menu">&times;</button>
     </div>
+    <p class="mobile-nav__current"><span>You are here</span> Products</p>
     <nav>
       <ul class="mobile-nav__list">
         <li><a href="index.html">Home <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="about.html">About us <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="services.html">Services <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
-        <li><a href="products.html">Products <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+        <li><a class="is-active" href="products.html" aria-current="page">Products <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="projects.html">Projects <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
-        <li><a href="media.html">Media gallery <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="updates.html">Updates <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="quote.html">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
         <li><a href="contact.html">Contact <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
@@ -97,7 +104,7 @@
 
   <main id="main">
     <section class="page-hero">
-      <div class="page-hero__media"><img src="images/product-blocks.jpg" alt="Concrete blocks and building materials at the DK Agbo yard" width="1100" height="733"></div>
+      <div class="page-hero__media"><img src="media/products/concrete-blocks.jpg" alt="Concrete blocks and building materials at the DK Agbo yard" width="900" height="600"></div>
       <div class="container page-hero__inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <a href="index.html">Home</a><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg><span aria-current="page">Products</span>
@@ -126,7 +133,7 @@
 
         <div class="catalog-grid" id="productCatalog">
           <article class="catalog-card" id="sand" data-category="sand">
-            <div class="catalog-card__media"><img src="images/product-sharp-sand.jpg" alt="Sharp sand stockpile" width="1100" height="619" loading="lazy"></div>
+            <div class="catalog-card__media"><img src="media/products/sharp-sand.jpg" alt="Sharp sand stockpiled at the DK Agbo yard" width="900" height="600" loading="lazy"></div>
             <div class="catalog-card__body">
               <div class="catalog-card__top"><span>Sand</span><span class="product-card__chip">Concrete grade</span></div>
               <h3>Sharp sand</h3>
@@ -177,7 +184,7 @@
           </article>
 
           <article class="catalog-card" data-category="sand">
-            <div class="catalog-card__media"><img src="images/product-river-sand.jpg" alt="River sand for plastering" width="1100" height="825" loading="lazy"></div>
+            <div class="catalog-card__media"><img src="media/products/river-sand.jpg" alt="River sand screened for plastering" width="900" height="600" loading="lazy"></div>
             <div class="catalog-card__body">
               <div class="catalog-card__top"><span>Sand</span><span class="product-card__chip">Plastering</span></div>
               <h3>River sand</h3>
@@ -194,7 +201,7 @@
           </article>
 
           <article class="catalog-card" id="blocks" data-category="blocks">
-            <div class="catalog-card__media"><img src="images/product-blocks.jpg" alt="Concrete blocks at the DK Agbo block yard" width="1100" height="733" loading="lazy"></div>
+            <div class="catalog-card__media"><img src="media/products/concrete-blocks.jpg" alt="Concrete blocks cured at the DK Agbo block yard" width="900" height="600" loading="lazy"></div>
             <div class="catalog-card__body">
               <div class="catalog-card__top"><span>Blocks</span><span class="product-card__chip">Yard direct</span></div>
               <h3>Concrete blocks</h3>
@@ -211,7 +218,7 @@
           </article>
 
           <article class="catalog-card" id="aggregates" data-category="aggregates">
-            <div class="catalog-card__media"><img src="images/product-chippings.jpg" alt="Chippings aggregate" width="1100" height="619" loading="lazy"></div>
+            <div class="catalog-card__media"><img src="media/products/chippings.jpg" alt="Chippings graded for concrete and road works" width="900" height="600" loading="lazy"></div>
             <div class="catalog-card__body">
               <div class="catalog-card__top"><span>Aggregates</span><span class="product-card__chip">Quarry direct</span></div>
               <h3>Chippings</h3>
@@ -228,7 +235,7 @@
           </article>
 
           <article class="catalog-card" data-category="aggregates">
-            <div class="catalog-card__media"><img src="images/product-gravel.jpg" alt="Gravel aggregate" width="1100" height="619" loading="lazy"></div>
+            <div class="catalog-card__media"><img src="media/products/gravel.jpg" alt="Gravel stockpiled for base and drainage works" width="900" height="600" loading="lazy"></div>
             <div class="catalog-card__body">
               <div class="catalog-card__top"><span>Aggregates</span><span class="product-card__chip">All grades</span></div>
               <h3>Gravel</h3>
@@ -279,7 +286,7 @@
           </article>
 
           <article class="catalog-card" id="laterite" data-category="aggregates">
-            <div class="catalog-card__media"><img src="images/quarry-2.jpg" alt="Laterite gravel for road base and compacted fill" width="1200" height="800" loading="lazy"></div>
+            <div class="catalog-card__media"><img src="media/products/laterite.jpg" alt="Laterite stockpiled for road base and compacted fill" width="900" height="600" loading="lazy"></div>
             <div class="catalog-card__body">
               <div class="catalog-card__top"><span>Aggregates &amp; earth</span><span class="product-card__chip">Road base</span></div>
               <h3>Laterite</h3>
@@ -340,65 +347,22 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-top">
-          <div class="section-head" data-reveal>
-            <p class="eyebrow">From the stockpile</p>
-            <h2>Our materials, up close</h2>
-            <p class="lead">Sand, blocks and aggregates photographed at our yard. Tap any image to view it full size.</p>
+    <section class="section section--paper">
+      <div class="container video-split video-split--wide">
+        <div class="video-split__media" data-reveal="left">
+          <div class="video-frame">
+            <span class="video-frame__tag"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> Stockpile</span>
+            <video autoplay muted loop playsinline preload="auto" poster="media/videos/operations-02-poster.jpg" aria-label="Sand stockpiles and loading at the DK Agbo yard in Ho, Ghana">
+              <source src="media/videos/operations-02.mp4" type="video/mp4">
+            </video>
           </div>
-          <a class="btn btn--outline-dark" href="media.html" data-reveal>More photos &amp; video <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
         </div>
-        <div class="gallery-grid" data-reveal>
-          <button class="gallery-item" type="button" data-lightbox data-gallery="product-shots" data-full="media/products/sharp-sand.jpg" data-caption="Sharp sand stockpiled at the DK Agbo yard, Ho.">
-            <img src="media/products/sharp-sand.jpg" alt="Sharp sand stockpiled at the DK Agbo yard, Ho." loading="lazy">
-            <span class="gallery-item__overlay">
-              <span class="gallery-item__cat">Materials</span>
-              <span class="gallery-item__title">Sharp sand</span>
-            </span>
-            <span class="gallery-item__zoom"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span>
-          </button>
-          <button class="gallery-item" type="button" data-lightbox data-gallery="product-shots" data-full="media/products/river-sand.jpg" data-caption="River sand screened for plastering and fine mortar.">
-            <img src="media/products/river-sand.jpg" alt="River sand screened for plastering and fine mortar." loading="lazy">
-            <span class="gallery-item__overlay">
-              <span class="gallery-item__cat">Materials</span>
-              <span class="gallery-item__title">River sand</span>
-            </span>
-            <span class="gallery-item__zoom"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span>
-          </button>
-          <button class="gallery-item" type="button" data-lightbox data-gallery="product-shots" data-full="media/products/concrete-blocks.jpg" data-caption="Concrete blocks moulded and cured at our block yard.">
-            <img src="media/products/concrete-blocks.jpg" alt="Concrete blocks moulded and cured at our block yard." loading="lazy">
-            <span class="gallery-item__overlay">
-              <span class="gallery-item__cat">Materials</span>
-              <span class="gallery-item__title">Concrete blocks</span>
-            </span>
-            <span class="gallery-item__zoom"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span>
-          </button>
-          <button class="gallery-item" type="button" data-lightbox data-gallery="product-shots" data-full="media/products/chippings.jpg" data-caption="Chippings graded for concrete and road works.">
-            <img src="media/products/chippings.jpg" alt="Chippings graded for concrete and road works." loading="lazy">
-            <span class="gallery-item__overlay">
-              <span class="gallery-item__cat">Materials</span>
-              <span class="gallery-item__title">Chippings</span>
-            </span>
-            <span class="gallery-item__zoom"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span>
-          </button>
-          <button class="gallery-item" type="button" data-lightbox data-gallery="product-shots" data-full="media/products/gravel.jpg" data-caption="Gravel stockpiled for base, drainage and access works.">
-            <img src="media/products/gravel.jpg" alt="Gravel stockpiled for base, drainage and access works." loading="lazy">
-            <span class="gallery-item__overlay">
-              <span class="gallery-item__cat">Materials</span>
-              <span class="gallery-item__title">Gravel</span>
-            </span>
-            <span class="gallery-item__zoom"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span>
-          </button>
-          <button class="gallery-item" type="button" data-lightbox data-gallery="product-shots" data-full="media/products/laterite.jpg" data-caption="Laterite stockpiled for fill and access road works.">
-            <img src="media/products/laterite.jpg" alt="Laterite stockpiled for fill and access road works." loading="lazy">
-            <span class="gallery-item__overlay">
-              <span class="gallery-item__cat">Materials</span>
-              <span class="gallery-item__title">Laterite</span>
-            </span>
-            <span class="gallery-item__zoom"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span>
-          </button>
+        <div class="video-split__copy" data-reveal="right">
+          <p class="video-split__meta"><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg> From the stockpile</p>
+          <h3>See the material before it reaches your site</h3>
+          <p>Every grade we sell is stockpiled, screened and checked at our yard in Ho before it is loaded. Sharp sand for structural concrete, river sand for plastering, graded chippings and clean gravel — the same material you see here is what arrives at your gate.</p>
+          <p>Order by the trip or the tonne, with delivery confirmed to any of Ghana's 16 regions.</p>
+          <a class="btn btn--dark" href="order.html">Place an order <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
         </div>
       </div>
     </section>
@@ -419,8 +383,8 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a class="brand" href="index.html" aria-label="DK Agbo Construction Ltd — home"><img class="brand__logo" src="images/dk-agbo-logo.png" alt="DK Agbo Construction Ltd" width="500" height="500" loading="lazy"></a>
-          <span class="footer__meaning"><strong>DK</strong> stands for <strong>Divine Kingdom</strong></span>
-          <p class="footer__desc">Divine Kingdom (DK) Agbo Construction Ltd is a Ghanaian-owned sand winning and building materials supplier. Sharp sand, blocks, chippings, gravel, clay, laterite and haulage — delivered reliably to all 16 regions of Ghana.</p>
+          <span class="footer__signature"><span>Divine Kingdom Agbo</span><em>Est. 2012</em></span>
+          <p class="footer__desc">Divine Kingdom Agbo Construction Ltd is a Ghanaian-owned sand winning and building materials supplier. Sharp sand, blocks, chippings, gravel, clay, laterite and haulage — delivered reliably to all 16 regions of Ghana.</p>
           <span class="footer__badge"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> Licensed winning operations</span>
           <div class="footer__newsletter">
             <form data-newsletter novalidate>
@@ -442,7 +406,6 @@
           <ul class="footer__links">
             <li><a href="about.html">About us</a></li>
             <li><a href="projects.html">Projects</a></li>
-            <li><a href="media.html">Media gallery</a></li>
             <li><a href="updates.html">News &amp; updates</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="quote.html">Request a quote</a></li>
