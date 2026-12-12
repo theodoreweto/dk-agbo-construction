@@ -296,7 +296,7 @@ For richer search results, consider adding `LocalBusiness` JSON-LD with the real
 
 The content was built as a realistic demo. Confirm or replace:
 
-- **Address / phone / WhatsApp / email:** now editable from the dashboard's **Settings** page (defaults: P.O Box HP 101, Ho · +233 55 323 0369 · jagbo4828@gmail.com · WhatsApp 233553230369)
+- **Address / phone / WhatsApp / email:** now editable from the dashboard's **Settings** page (defaults: P.O Box HP 101, Ho · GPS VA-2656-6053 · +233 55 323 0369 · jagbo4828@gmail.com · WhatsApp 233553230369)
 - **Opening hours:** Mon–Fri 6:30am–6pm, Sat 7am–4pm
 - **Statistics:** founded 2012, 14+ years, 25 trucks, 1,800+ projects, 8 regions
 - **Team names, roles and bios**

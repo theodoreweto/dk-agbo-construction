@@ -112,7 +112,7 @@ for (const fragment of [
 }
 
 const seed = read("supabase/seed.sql");
-for (const slug of ["sharp-sand", "concrete-blocks", "chippings", "quarry-dust"]) {
+for (const slug of ["sharp-sand", "concrete-blocks", "chippings", "quarry-dust", "clay", "laterite"]) {
   if (!seed.includes(slug)) problems.push(`supabase/seed.sql is missing product ${slug}`);
 }
 for (const name of ["Kwame Asante", "Abena Mensah", "Joseph Okine", "Esi Frimpong"]) {

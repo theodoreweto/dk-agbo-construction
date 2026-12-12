@@ -626,7 +626,7 @@ Purpose: single source of truth for public contact details.
 | `email` | text | Default `jagbo4828@gmail.com` |
 | `phone` | text | Default `+233 55 323 0369` |
 | `whatsapp` | text | Default `233553230369` |
-| `address` | text | Default `P.O Box HP 101, Ho` |
+| `address` | text | Default `P.O Box HP 101, Ho` (GPS address `VA-2656-6053` is shown separately) |
 | `updated_by` | uuid | References `auth.users`, `on delete set null` |
 | `updated_at` | timestamptz | Trigger-maintained |
 
@@ -1647,7 +1647,7 @@ The most important security property is that the browser never holds a privilege
 ## A.1 Order
 
 1. `supabase/schema.sql` — tables, indexes, triggers, RLS, grants, three storage buckets.
-2. `supabase/seed.sql` — 8 products, 9 projects, 4 testimonials.
+2. `supabase/seed.sql` — 10 products (including clay and laterite), 9 projects, 4 testimonials.
 3. Create staff users in Supabase Authentication.
 4. `supabase/admin.sql` — staff allowlist, `is_staff()`, staff-only policies, settings, profile fields, login audit, avatar bucket.
 

@@ -535,7 +535,7 @@ function coverHtml(config) {
     </div>
   </div>
   <div class="cover__footer">
-    DK Agbo Construction Ltd · P.O Box HP 101, Ho · +233 55 323 0369 · jagbo4828@gmail.com
+    DK Agbo Construction Ltd · P.O Box HP 101, Ho · GPS VA-2656-6053 · +233 55 323 0369 · jagbo4828@gmail.com
   </div>
 </section>`;
 }

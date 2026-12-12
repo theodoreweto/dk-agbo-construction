@@ -274,7 +274,7 @@ tbody tr:nth-child(even) td { background: #fafbfc; }
     </div>
   </div>
   <div class="cover__footer">
-    DK Agbo Construction Ltd · P.O Box HP 101, Ho · +233 55 323 0369 · jagbo4828@gmail.com
+    DK Agbo Construction Ltd · P.O Box HP 101, Ho · GPS VA-2656-6053 · +233 55 323 0369 · jagbo4828@gmail.com
   </div>
 </section>
 <section class="toc-page">
@@ -864,7 +864,7 @@ public.contacts        public.testimonials</code></pre>
 <tr><td><code>email</code></td><td>text</td><td>Default <code>jagbo4828@gmail.com</code></td></tr>
 <tr><td><code>phone</code></td><td>text</td><td>Default <code>+233 55 323 0369</code></td></tr>
 <tr><td><code>whatsapp</code></td><td>text</td><td>Default <code>233553230369</code></td></tr>
-<tr><td><code>address</code></td><td>text</td><td>Default <code>P.O Box HP 101, Ho</code></td></tr>
+<tr><td><code>address</code></td><td>text</td><td>Default <code>P.O Box HP 101, Ho</code> (GPS address <code>VA-2656-6053</code> is shown separately)</td></tr>
 <tr><td><code>updated_by</code></td><td>uuid</td><td>References <code>auth.users</code>, <code>on delete set null</code></td></tr>
 <tr><td><code>updated_at</code></td><td>timestamptz</td><td>Trigger-maintained</td></tr></tbody></table>
 <p>The row is inserted with defaults by <code>admin.sql</code> and can be read anonymously.</p>
@@ -1566,7 +1566,7 @@ git push origin main</code></pre>
 <h1 id="appendix-a-sql-execution-order-and-verification">Appendix A — SQL Execution Order and Verification</h1>
 <h2 id="a-1-order">A.1 Order</h2>
 <ol><li><code>supabase/schema.sql</code> — tables, indexes, triggers, RLS, grants, three storage buckets.</li>
-<li><code>supabase/seed.sql</code> — 8 products, 9 projects, 4 testimonials.</li>
+<li><code>supabase/seed.sql</code> — 10 products (including clay and laterite), 9 projects, 4 testimonials.</li>
 <li>Create staff users in Supabase Authentication.</li>
 <li><code>supabase/admin.sql</code> — staff allowlist, <code>is_staff()</code>, staff-only policies, settings, profile fields, login audit, avatar bucket.</li></ol>
 <p>All three files are idempotent. Run them in the SQL Editor one at a time and check for errors before continuing.</p>
