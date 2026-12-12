@@ -152,6 +152,7 @@
   .container, .container--wide { width: min(100% - 2rem, var(--container)); }
   .topbar__inner { justify-content: center; }
   .topbar__group:first-child { gap: 14px; }
+  .topbar__notice { padding: 4px 9px; font-size: 0.66rem; }
   .topbar__socials, .topbar__group--right { display: none; }
   .header__inner { min-height: 104px; }
   .site-header.is-scrolled .header__inner { min-height: 84px; }

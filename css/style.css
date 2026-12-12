@@ -340,6 +340,21 @@ strong { color: var(--ink); font-weight: 600; }
 .topbar__link { display: inline-flex; align-items: center; gap: 7px; transition: color 0.2s; }
 .topbar__link:hover { color: var(--accent); }
 .topbar__link .icon { width: 15px; height: 15px; color: var(--brand); }
+.topbar__notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 199, 44, 0.12);
+  border: 1px solid rgba(255, 199, 44, 0.28);
+  color: var(--brand);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.topbar__notice .icon { width: 14px; height: 14px; color: var(--brand); }
 .topbar__hours { display: inline-flex; align-items: center; gap: 7px; }
 .topbar__hours .icon { width: 15px; height: 15px; color: var(--brand); }
 .topbar__socials { display: flex; align-items: center; gap: 6px; }
@@ -565,6 +580,19 @@ strong { color: var(--ink); font-weight: 600; }
 .footer__brand .brand__name { color: #fff; }
 .footer__brand .brand__tag { color: rgba(255, 255, 255, 0.4); }
 .footer__brand .brand__mark { background: #1a1d21; }
+.footer__meaning {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+  padding: 7px 13px;
+  border: 1px solid rgba(255, 199, 44, 0.32);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.72);
+}
+.footer__meaning strong { color: var(--brand); font-weight: 800; }
 .footer__desc { margin: 20px 0; max-width: 330px; font-size: 0.9rem; line-height: 1.8; color: rgba(255, 255, 255, 0.55); }
 .footer__badge {
   display: inline-flex;

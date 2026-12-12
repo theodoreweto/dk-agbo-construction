@@ -52,7 +52,7 @@ function listItems(items: string[] | null | undefined): string {
 /* Products                                                                   */
 /* -------------------------------------------------------------------------- */
 export function productCard(product: Product): string {
-  const image = resolveImageUrl(product.image_url, STORAGE_BUCKETS.products) || "images/site-2.jpg";
+  const image = resolveImageUrl(product.image_url, STORAGE_BUCKETS.products) || "images/site-2.jpeg";
   const category = PRODUCT_CATEGORY_LABELS[product.category] || product.category;
   const quoteHref = `quote.html?material=${encodeURIComponent(product.name)}`;
   const orderHref = `order.html?product=${encodeURIComponent(product.slug)}`;

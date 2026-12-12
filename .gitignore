@@ -6,3 +6,8 @@ npm-debug.log*
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Local source media kept out of the published repo
+/new/
+/nul
+/.vscode/
